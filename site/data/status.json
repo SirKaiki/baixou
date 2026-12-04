@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-04T07:21+00:00",
+ "gerado_em": "2026-12-04T16:06+00:00",
  "modo": "demonstração",
  "duracao_s": 0.0,
  "afiliado_configurado": true,
@@ -73,28 +73,28 @@
   "exemplos": {
    "excepcional": [
     {
+     "id": "DEMO0001",
+     "titulo": "Smartphone Motorola Moto G85 5G 256GB",
+     "preco": 1319.34,
+     "mediana": 1979.01,
+     "queda": 33.3,
+     "percentil": 0.0,
+     "dias": 40
+    },
+    {
      "id": "DEMO0000",
      "titulo": "Smartphone Samsung Galaxy A35 5G 128GB",
-     "preco": 1609.3,
+     "preco": 1563.32,
      "mediana": 2276.01,
-     "queda": 29.3,
+     "queda": 31.3,
      "percentil": 0.013,
      "dias": 40
     },
     {
      "id": "DEMO0017",
      "titulo": "Mochila Adidas Classic 3 listras",
-     "preco": 160.3,
+     "preco": 164.88,
      "mediana": 226.71,
-     "queda": 29.3,
-     "percentil": 0.0,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0001",
-     "titulo": "Smartphone Motorola Moto G85 5G 256GB",
-     "preco": 1439.28,
-     "mediana": 1979.01,
      "queda": 27.3,
      "percentil": 0.0,
      "dias": 40
@@ -113,65 +113,65 @@
     {
      "id": "DEMO0011",
      "titulo": "Jogo de panelas Tramontina 5 peças antiaderente",
-     "preco": 289.42,
+     "preco": 299.4,
      "mediana": 494.01,
-     "queda": 41.4,
+     "queda": 39.4,
      "percentil": 0.037,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0018",
-     "titulo": "Kit halteres ajustáveis 2 a 10kg",
-     "preco": 218.99,
-     "mediana": 351.82,
-     "queda": 37.8,
-     "percentil": 0.1,
      "dias": 40
     },
     {
      "id": "DEMO0014",
      "titulo": "Secador de cabelo Taiff Black 2000W",
-     "preco": 185.38,
+     "preco": 179.4,
      "mediana": 294.51,
-     "queda": 37.1,
+     "queda": 39.1,
+     "percentil": 0.1,
+     "dias": 40
+    },
+    {
+     "id": "DEMO0018",
+     "titulo": "Kit halteres ajustáveis 2 a 10kg",
+     "preco": 226.17,
+     "mediana": 351.82,
+     "queda": 35.7,
+     "percentil": 0.1,
+     "dias": 40
+    },
+    {
+     "id": "DEMO0007",
+     "titulo": "Caixa de som JBL Go 4",
+     "preco": 247.79,
+     "mediana": 345.51,
+     "queda": 28.3,
      "percentil": 0.1,
      "dias": 40
     },
     {
      "id": "DEMO0022",
      "titulo": "Furadeira de impacto Bosch GSB 550 RE",
-     "preco": 267.33,
+     "preco": 283.29,
      "mediana": 395.01,
-     "queda": 32.3,
+     "queda": 28.3,
      "percentil": 0.025,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0007",
-     "titulo": "Caixa de som JBL Go 4",
-     "preco": 240.81,
-     "mediana": 345.51,
-     "queda": 30.3,
-     "percentil": 0.1,
      "dias": 40
     }
    ],
    "comum": [
     {
-     "id": "DEMO0006",
-     "titulo": "Fone de ouvido JBL Tune 520BT",
-     "preco": 227.43,
-     "mediana": 393.01,
-     "queda": 42.1,
+     "id": "DEMO0016",
+     "titulo": "Tênis Olympikus Corre 4 masculino",
+     "preco": 299.4,
+     "mediana": 491.51,
+     "queda": 39.1,
      "percentil": 0.125,
      "dias": 40
     },
     {
-     "id": "DEMO0016",
-     "titulo": "Tênis Olympikus Corre 4 masculino",
-     "preco": 289.42,
-     "mediana": 491.51,
-     "queda": 41.1,
+     "id": "DEMO0006",
+     "titulo": "Fone de ouvido JBL Tune 520BT",
+     "preco": 243.39,
+     "mediana": 393.01,
+     "queda": 38.1,
      "percentil": 0.125,
      "dias": 40
     },
@@ -185,20 +185,20 @@
      "dias": 40
     },
     {
-     "id": "DEMO0013",
-     "titulo": "Perfume Natura Kaiak Masculino 100ml",
-     "preco": 125.37,
-     "mediana": 195.02,
-     "queda": 35.7,
-     "percentil": 0.138,
-     "dias": 40
-    },
-    {
      "id": "DEMO0002",
      "titulo": "Smartwatch Amazfit Bip 6",
      "preco": 447.36,
      "mediana": 688.51,
      "queda": 35.0,
+     "percentil": 0.138,
+     "dias": 40
+    },
+    {
+     "id": "DEMO0013",
+     "titulo": "Perfume Natura Kaiak Masculino 100ml",
+     "preco": 129.35,
+     "mediana": 195.02,
+     "queda": 33.7,
      "percentil": 0.138,
      "dias": 40
     }
@@ -218,6 +218,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-04T16:06+00:00",
+   "publicadas": 26,
+   "quarentena": 1,
+   "alertas": 0
+  },
   {
    "em": "2026-12-04T07:21+00:00",
    "publicadas": 26,
@@ -388,12 +394,6 @@
   },
   {
    "em": "2026-11-26T03:44+00:00",
-   "publicadas": 26,
-   "quarentena": 1,
-   "alertas": 0
-  },
-  {
-   "em": "2026-11-25T21:35+00:00",
    "publicadas": 26,
    "quarentena": 1,
    "alertas": 0
