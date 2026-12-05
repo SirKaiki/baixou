@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-05T04:25+00:00",
+ "gerado_em": "2026-12-05T13:39+00:00",
  "modo": "demonstração",
  "duracao_s": 0.0,
  "afiliado_configurado": true,
@@ -59,35 +59,35 @@
    },
    {
     "queda_min": 20,
-    "ofertas": 14
+    "ofertas": 15
    },
    {
     "queda_min": 25,
-    "ofertas": 11
+    "ofertas": 9
    },
    {
     "queda_min": 30,
-    "ofertas": 7
+    "ofertas": 4
    }
   ],
   "exemplos": {
    "excepcional": [
     {
-     "id": "DEMO0000",
-     "titulo": "Smartphone Samsung Galaxy A35 5G 128GB",
-     "preco": 1563.32,
-     "mediana": 2276.01,
-     "queda": 31.3,
-     "percentil": 0.013,
+     "id": "DEMO0001",
+     "titulo": "Smartphone Motorola Moto G85 5G 256GB",
+     "preco": 1399.3,
+     "mediana": 1979.01,
+     "queda": 29.3,
+     "percentil": 0.0,
      "dias": 40
     },
     {
-     "id": "DEMO0001",
-     "titulo": "Smartphone Motorola Moto G85 5G 256GB",
-     "preco": 1359.32,
-     "mediana": 1979.01,
-     "queda": 31.3,
-     "percentil": 0.0,
+     "id": "DEMO0000",
+     "titulo": "Smartphone Samsung Galaxy A35 5G 128GB",
+     "preco": 1655.28,
+     "mediana": 2276.01,
+     "queda": 27.3,
+     "percentil": 0.013,
      "dias": 40
     },
     {
@@ -113,36 +113,27 @@
     {
      "id": "DEMO0014",
      "titulo": "Secador de cabelo Taiff Black 2000W",
-     "preco": 179.4,
+     "preco": 173.42,
      "mediana": 294.51,
-     "queda": 39.1,
-     "percentil": 0.1,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0018",
-     "titulo": "Kit halteres ajustáveis 2 a 10kg",
-     "preco": 218.99,
-     "mediana": 351.82,
-     "queda": 37.8,
+     "queda": 41.1,
      "percentil": 0.1,
      "dias": 40
     },
     {
      "id": "DEMO0011",
      "titulo": "Jogo de panelas Tramontina 5 peças antiaderente",
-     "preco": 319.36,
+     "preco": 309.38,
      "mediana": 494.01,
-     "queda": 35.4,
+     "queda": 37.4,
      "percentil": 0.037,
      "dias": 40
     },
     {
-     "id": "DEMO0007",
-     "titulo": "Caixa de som JBL Go 4",
-     "preco": 240.81,
-     "mediana": 345.51,
-     "queda": 30.3,
+     "id": "DEMO0018",
+     "titulo": "Kit halteres ajustáveis 2 a 10kg",
+     "preco": 226.17,
+     "mediana": 351.82,
+     "queda": 35.7,
      "percentil": 0.1,
      "dias": 40
     },
@@ -154,15 +145,24 @@
      "queda": 30.3,
      "percentil": 0.025,
      "dias": 40
+    },
+    {
+     "id": "DEMO0019",
+     "titulo": "Bicicleta ergométrica Dream Fitness",
+     "preco": 1109.26,
+     "mediana": 1484.01,
+     "queda": 25.3,
+     "percentil": 0.1,
+     "dias": 40
     }
    ],
    "comum": [
     {
      "id": "DEMO0006",
      "titulo": "Fone de ouvido JBL Tune 520BT",
-     "preco": 219.45,
+     "preco": 227.43,
      "mediana": 393.01,
-     "queda": 44.2,
+     "queda": 42.1,
      "percentil": 0.125,
      "dias": 40
     },
@@ -176,20 +176,11 @@
      "dias": 40
     },
     {
-     "id": "DEMO0009",
-     "titulo": "Air Fryer Mondial 4L 1500W",
-     "preco": 278.38,
-     "mediana": 444.51,
-     "queda": 37.4,
-     "percentil": 0.125,
-     "dias": 40
-    },
-    {
      "id": "DEMO0002",
      "titulo": "Smartwatch Amazfit Bip 6",
-     "preco": 433.38,
+     "preco": 447.36,
      "mediana": 688.51,
-     "queda": 37.1,
+     "queda": 35.0,
      "percentil": 0.138,
      "dias": 40
     },
@@ -199,6 +190,15 @@
      "preco": 168.35,
      "mediana": 253.82,
      "queda": 33.7,
+     "percentil": 0.125,
+     "dias": 40
+    },
+    {
+     "id": "DEMO0009",
+     "titulo": "Air Fryer Mondial 4L 1500W",
+     "preco": 296.34,
+     "mediana": 444.51,
+     "queda": 33.3,
      "percentil": 0.125,
      "dias": 40
     }
@@ -218,6 +218,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-05T13:39+00:00",
+   "publicadas": 26,
+   "quarentena": 1,
+   "alertas": 0
+  },
   {
    "em": "2026-12-05T04:25+00:00",
    "publicadas": 26,
@@ -388,12 +394,6 @@
   },
   {
    "em": "2026-11-26T13:14+00:00",
-   "publicadas": 26,
-   "quarentena": 1,
-   "alertas": 0
-  },
-  {
-   "em": "2026-11-26T11:32+00:00",
    "publicadas": 26,
    "quarentena": 1,
    "alertas": 0
