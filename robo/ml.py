@@ -188,3 +188,46 @@ def normalizar(bruto: dict, categoria_nome: str, reputacao: str | None) -> dict:
         "catalogo": bruto.get("catalog_product_id"),
         "categoria_ml": bruto.get("category_id"),
     }
+
+
+def melhor_oferta(ofertas: list[dict]) -> dict | None:
+    """Entre os anúncios de um produto do catálogo, o mais barato que é novo e tem preço."""
+    validas = [o for o in ofertas if o.get("item_id") and o.get("price") and o.get("condition", "new") == "new"]
+    return min(validas, key=lambda o: float(o["price"]), default=None)
+
+
+def normalizar_catalogo(produto: dict, oferta: dict, categoria_nome: str, reputacao: str | None) -> dict:
+    """Monta a oferta a partir do produto do catálogo (nome, fotos) e de um anúncio dele (preço, vendedor, frete).
+    Usado quando o Mercado Livre fecha /items para o app mas libera /products/ID/items."""
+    fotos = [(f.get("secure_url") or f.get("url") or "").replace("http://", "https://")
+             for f in produto.get("pictures") or [] if isinstance(f, dict)]
+    fotos = [f for f in fotos if f]
+    frete = oferta.get("shipping") or {}
+    parc = oferta.get("installments") or {}
+    pid, iid = produto.get("id") or "", oferta.get("item_id") or ""
+    base = produto.get("permalink") or f"https://www.mercadolivre.com.br/p/{pid}"
+    permalink = f"{base.split('?')[0]}?{urllib.parse.urlencode({'pdp_filters': f'item_id:{iid}'})}"
+    marca = next((a.get("value_name") for a in produto.get("attributes") or []
+                  if isinstance(a, dict) and a.get("id") == "BRAND"), None)
+    return {
+        "id": iid,
+        "titulo": produto.get("name", ""),
+        "categoria": categoria_nome,
+        "preco": float(oferta.get("price") or 0),
+        "preco_cheio": float(oferta["original_price"]) if oferta.get("original_price") else None,
+        "condicao": oferta.get("condition", "new"),
+        "estoque": oferta.get("available_quantity", 1),
+        "status": "active",
+        "vendedor_id": oferta.get("seller_id"),
+        "reputacao": reputacao or ("ml_loja_oficial" if oferta.get("official_store_id") else None),
+        "frete_gratis": bool(frete.get("free_shipping")),
+        "full": frete.get("logistic_type") == "fulfillment",
+        "parcelas": parc.get("quantity") or 0,
+        "sem_juros": (parc.get("rate") == 0) if parc else False,
+        "foto": fotos[0] if fotos else "",
+        "fotos": fotos[:4],
+        "marca": marca,
+        "permalink": permalink,
+        "catalogo": pid,
+        "categoria_ml": oferta.get("category_id") or produto.get("category_id"),
+    }

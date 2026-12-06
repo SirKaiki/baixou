@@ -22,7 +22,7 @@ CATEGORIA = "MLB1055"  # Celulares e Smartphones
 CATEGORIA_FOLHA_DOC = "MLB432825"  # a categoria usada no exemplo da documentação dos mais vendidos
 CATEGORIA_TOPO = "MLB1246"  # Beleza: categoria de primeiro nível, como as do config.json
 ITEM_CONHECIDO = "MLB5441069615"  # um anúncio público qualquer, para testar as consultas de preço mesmo sem achar outro
-VERSAO = 2  # mudou a lista de testes? roda de novo na hora, sem esperar as 6 horas
+VERSAO = 3  # mudou a lista de testes? roda de novo na hora, sem esperar as 6 horas
 
 
 def _teste(cliente: ClienteML, nome: str, caminho: str, resumo) -> tuple[dict, object]:
@@ -77,7 +77,15 @@ def rodar(cliente: ClienteML) -> list[dict]:
         p = add("produto de catálogo (/products/ID)", f"/products/{produto}",
                 lambda r: {"tem_buy_box": bool(r.get("buy_box_winner")), "tem_preco": bool((r.get("buy_box_winner") or {}).get("price")),
                            "tem_preco_original": bool((r.get("buy_box_winner") or {}).get("original_price"))})
-        ofertas = add("ofertas do produto (/products/ID/items)", f"/products/{produto}/items", lista("results"))
+        ofertas = add("ofertas do produto (/products/ID/items)", f"/products/{produto}/items",
+                      lambda r: {"quantidade": len(r.get("results") or []),
+                                 "tem_preco": any(x.get("price") for x in r.get("results") or []),
+                                 "tem_preco_original": any(x.get("original_price") for x in r.get("results") or []),
+                                 "campos": sorted({k for x in (r.get("results") or [])[:3] for k in x})[:30]})
+        vendedor = next((o.get("seller_id") for o in (ofertas or {}).get("results") or [] if o.get("seller_id")), None)
+        if vendedor:
+            add("reputação do vendedor (/users/ID)", f"/users/{int(vendedor)}",
+                lambda r: {"tem_reputacao": bool((r.get("seller_reputation") or {}).get("level_id"))})
         item = item or ((p or {}).get("buy_box_winner") or {}).get("item_id") \
             or next((o.get("item_id") for o in (ofertas or {}).get("results") or []), None)
     item = item or ITEM_CONHECIDO

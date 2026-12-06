@@ -446,10 +446,54 @@ class TestRoboSemBusca(BaseRoboML):
         cliente = FakeClienteSemBusca()
         estado = {"produtos": True, "ofertas_produto": True, "tentativas": 0, "achados": 0}
         alertas = []
-        ids = robo.anuncios_mais_vendidos(cliente, {"id": "MLB1000", "nome": "Som"}, estado, alertas)
-        self.assertEqual(len(ids), 10)  # só os que já são anúncio
+        ids, prontos = robo.anuncios_mais_vendidos(cliente, {"id": "MLB1000", "nome": "Som"}, estado, alertas)
+        self.assertEqual((len(ids), prontos), (10, []))  # só os que já são anúncio
         self.assertEqual(cliente.consultas_produto, 5)  # desistiu depois de 5 produtos sem anúncio
         self.assertEqual(cliente.bloqueios, 1)  # a consulta bloqueada não foi repetida
+
+
+class FakeClienteCatalogo(FakeClienteSemBusca):
+    """Como o app com a permissão funcional certa: /items fechado, mas /products/ID/items traz os preços."""
+
+    def produto(self, pid):
+        self.consultas_produto += 1
+        return {"id": pid, "name": f"Fone modelo {pid}", "permalink": f"https://www.mercadolivre.com.br/fone/p/{pid}",
+                "pictures": [{"url": f"http://http2.mlstatic.com/D_{pid}_{k}-O.jpg"} for k in range(5)],
+                "attributes": [{"id": "BRAND", "value_name": "JBL"}]}
+
+    def ofertas_produto(self, pid):
+        n = pid[3:]
+        return [{"item_id": f"MLB{n}7", "price": 120.0, "original_price": 200.0, "condition": "new", "seller_id": 9,
+                 "shipping": {"free_shipping": True, "logistic_type": "fulfillment"}, "category_id": "MLB3835"},
+                {"item_id": f"MLB{n}8", "price": 99.0, "original_price": 199.0, "condition": "used", "seller_id": 9},
+                {"item_id": f"MLB{n}9", "price": 130.0, "original_price": 200.0, "condition": "new", "seller_id": 9}]
+
+    def itens(self, ids):
+        if ids:
+            raise robo.ErroBloqueio("HTTP 403 access_denied em /items/bulk")
+        return []
+
+
+class TestRoboCatalogo(BaseRoboML):
+    def setUp(self):
+        super().setUp()
+        self.p = mock.patch.object(robo, "ClienteML", FakeClienteCatalogo)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        super().tearDown()
+
+    def test_oferta_montada_pelo_catalogo_com_link_de_afiliado(self):
+        self.assertEqual(robo.main(), 0)
+        ofertas = {o["id"]: o for o in self.ler("ofertas.json")["ofertas"]}
+        o = ofertas["MLB91007"]  # o mais barato NOVO (o usado de 99 fica de fora)
+        self.assertEqual((o["preco"], o["preco_cheio"], o["desconto"]), (120.0, 200.0, 40))
+        self.assertTrue(o["link"].startswith("https://www.mercadolivre.com.br/fone/p/MLB9100?pdp_filters=item_id"))
+        self.assertIn("matt_word=afiliado", o["link"])
+        self.assertTrue(o["foto"].startswith("https://") and len(o["fotos"]) == 4)
+        self.assertEqual(o["marca"], "JBL")
+        self.assertFalse(self.ler("status.json")["freio"])
 
 
 class TestClienteML(unittest.TestCase):

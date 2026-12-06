@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import demo  # noqa: E402
 import guardiao as g  # noqa: E402
-from ml import ClienteML, ErroBloqueio, ErroML, normalizar  # noqa: E402
+from ml import ClienteML, ErroBloqueio, ErroML, melhor_oferta, normalizar, normalizar_catalogo  # noqa: E402
 import shopee as sp  # noqa: E402
 import modelo  # noqa: E402
 import aprendiz  # noqa: E402
@@ -124,8 +124,11 @@ def coletar_real(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict]
             except ErroML as e:
                 alertas.append(f"Falha ao buscar a categoria {cat['nome']} ({e}).")
                 continue
-        for item_id in anuncios_mais_vendidos(cliente, cat, estado, alertas):
+        ids, prontos = anuncios_mais_vendidos(cliente, cat, estado, alertas)
+        for item_id in ids:
             por_destaque.setdefault(item_id, cat["nome"])
+        for item in prontos:
+            itens.setdefault(item["id"], item)
     if por_destaque:
         try:
             for bruto in cliente.itens([i for i in por_destaque if i not in itens]):
@@ -153,18 +156,19 @@ def coletar_real(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict]
     return _finalizar_ml(cliente, itens, regras), cliente
 
 
-def anuncios_mais_vendidos(cliente: ClienteML, cat: dict, estado: dict, alertas: list) -> list[str]:
-    """IDs de anúncios a partir dos 20 mais vendidos da categoria.
-    Os mais vendidos vêm como anúncio (ITEM) ou como produto do catálogo (PRODUCT); para o produto, o anúncio
-    que vende é o "buy_box_winner" ou, se ele não vier, o primeiro da lista de ofertas do produto.
+def anuncios_mais_vendidos(cliente: ClienteML, cat: dict, estado: dict, alertas: list) -> tuple[list[str], list[dict]]:
+    """Garimpo pelos 20 mais vendidos da categoria. Devolve (ids de anúncios para consultar, ofertas já prontas).
+    Os mais vendidos vêm como anúncio (ITEM) ou como produto do catálogo (PRODUCT). Para o produto, o preço vem
+    da lista de anúncios dele (/products/ID/items), e a oferta é montada direto do catálogo; se essa lista não
+    vier, tenta o anúncio do "buy_box_winner".
     Consulta que o Mercado Livre bloqueia (403) não é repetida na mesma rodada, e se os primeiros produtos
-    não trouxerem anúncio nenhum o robô desiste deles (economiza chamadas)."""
+    não trouxerem preço nenhum o robô desiste deles (economiza chamadas)."""
     try:
         conteudo = cliente.mais_vendidos(cat["id"])
     except ErroML as e:
         alertas.append(f"Falha ao buscar os mais vendidos de {cat['nome']} ({e}).")
-        return []
-    ids = []
+        return [], []
+    ids, prontos = [], []
     for c in conteudo:
         if c.get("type") == "ITEM":
             ids.append(c["id"])
@@ -172,25 +176,31 @@ def anuncios_mais_vendidos(cliente: ClienteML, cat: dict, estado: dict, alertas:
         if c.get("type") != "PRODUCT" or not estado["produtos"] or not g.id_seguro(c["id"]):
             continue
         estado["tentativas"] += 1
-        achado = None
         try:
-            achado = (cliente.produto(c["id"]).get("buy_box_winner") or {}).get("item_id")
+            produto = cliente.produto(c["id"])
         except ErroML:
-            pass
-        if not achado and estado["ofertas_produto"]:
+            produto = {}
+        oferta = None
+        if estado["ofertas_produto"]:
             try:
-                achado = next((o.get("item_id") for o in cliente.ofertas_produto(c["id"]) if o.get("item_id")), None)
+                oferta = melhor_oferta(cliente.ofertas_produto(c["id"]))
             except ErroBloqueio:
                 estado["ofertas_produto"] = False
             except ErroML:
                 pass
-        if achado:
+        if oferta and produto and g.id_seguro(oferta.get("item_id")):
+            estado["achados"] += 1
+            rep = cliente.reputacao(oferta["seller_id"]) if oferta.get("seller_id") else None
+            prontos.append(normalizar_catalogo(produto, oferta, cat["nome"], rep))
+            continue
+        achado = (produto.get("buy_box_winner") or {}).get("item_id")
+        if achado and g.id_seguro(achado):
             estado["achados"] += 1
             ids.append(achado)
         elif estado["tentativas"] >= 5 and not estado["achados"]:
             estado["produtos"] = False
             alertas.append("Os produtos do catálogo vêm sem anúncio nem preço para o app: só os mais vendidos que já são anúncios entram.")
-    return [i for i in ids if g.id_seguro(i)]
+    return [i for i in ids if g.id_seguro(i)], prontos
 
 
 def _finalizar_ml(cliente: ClienteML, itens: dict, regras: dict) -> list[dict]:
@@ -377,7 +387,7 @@ def main() -> int:
     marcas: dict[str, str] = {}
     if cliente and aprovadas and not freio:
         try:
-            for bruto in cliente.itens([i["id"] for i in aprovadas if (i.get("loja") or "Mercado Livre") == "Mercado Livre"]):
+            for bruto in cliente.itens([i["id"] for i in aprovadas if (i.get("loja") or "Mercado Livre") == "Mercado Livre" and not i.get("fotos")]):
                 urls = [(f.get("secure_url") or f.get("url") or "").replace("http://", "https://") for f in bruto.get("pictures", [])]
                 fotos[bruto["id"]] = [u for u in urls if u][:4]
                 marca = next((a.get("value_name") for a in bruto.get("attributes", []) if a.get("id") == "BRAND"), None)
@@ -412,7 +422,7 @@ def main() -> int:
                 "desconto": g.desconto(item["preco"], item["preco_cheio"]),
                 "parcelas": item["parcelas"], "sem_juros": item["sem_juros"],
                 "frete_gratis": item["frete_gratis"], "full": item["full"],
-                "foto": g.foto_segura(item["foto"]), "fotos": [f for f in map(g.foto_segura, fotos.get(item["id"], [])) if f],
+                "foto": g.foto_segura(item["foto"]), "fotos": [f for f in map(g.foto_segura, fotos.get(item["id"]) or item.get("fotos") or []) if f],
                 "marca": marcas.get(item["id"]) or item.get("marca"),
                 "link": item["link"], "loja": item.get("loja") or cfg["loja"],
                 "menor_30d": g.menor_preco_periodo(historico.get(item["id"], []), item["preco"]),
