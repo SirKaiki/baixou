@@ -1,36 +1,27 @@
 {
- "gerado_em": "2026-12-06T01:40+00:00",
+ "gerado_em": "2026-12-06T01:51+00:00",
  "modo": "real",
- "duracao_s": 0.6,
+ "duracao_s": 2.2,
  "afiliado_configurado": true,
- "freio": true,
+ "freio": false,
  "contagem": {
   "candidatos": 0,
-  "publicadas": 0,
+  "publicadas": 26,
   "quarentena": 0,
   "reprovadas": 0
  },
  "motivos": {},
  "alertas": [
-  "FREIO ACIONADO: o site manteve as ofertas anteriores. Muitas falhas na API (12 de 13 chamadas).",
-  "Falha ao buscar a categoria Beleza (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Esportes e fitness (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Moda e calçados (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Casa e decoração (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Brinquedos (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Bebês (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Games (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Ferramentas (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Celulares (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Informática (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Eletrônicos (HTTP 403 forbidden em /sites/MLB/search).",
-  "Falha ao buscar a categoria Eletrodomésticos (HTTP 403 forbidden em /sites/MLB/search)."
+  "Nenhuma loja entregou produtos nesta rodada: o site manteve as ofertas anteriores.",
+  "A busca do Mercado Livre está fechada para o app: garimpando pelos mais vendidos de cada categoria.",
+  "Os produtos do catálogo vêm sem anúncio nem preço para o app: só os mais vendidos que já são anúncios entram."
  ],
  "quarentena": [],
  "removidas": [],
  "api": {
-  "chamadas": 13,
-  "erros": 12
+  "chamadas": 21,
+  "erros": 0,
+  "bloqueios": 2
  },
  "lojas": [
   "Mercado Livre"
@@ -93,6 +84,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-06T01:51+00:00",
+   "publicadas": 26,
+   "quarentena": 0,
+   "alertas": 3
+  },
   {
    "em": "2026-12-06T01:40+00:00",
    "publicadas": 0,
@@ -263,12 +260,6 @@
   },
   {
    "em": "2026-11-26T18:56+00:00",
-   "publicadas": 26,
-   "quarentena": 1,
-   "alertas": 0
-  },
-  {
-   "em": "2026-11-26T18:51+00:00",
    "publicadas": 26,
    "quarentena": 1,
    "alertas": 0

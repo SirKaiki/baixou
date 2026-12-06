@@ -1,5 +1,6 @@
 {
- "em": "2026-12-06T01:40+00:00",
+ "em": "2026-12-06T01:51+00:00",
+ "versao": 2,
  "resultados": [
   {
    "teste": "token do aplicativo",
@@ -17,6 +18,20 @@
    "tipos": [
     "PRODUCT"
    ]
+  },
+  {
+   "teste": "mais vendidos de categoria de primeiro nível (/highlights)",
+   "ok": true,
+   "quantidade": 20,
+   "tipos": [
+    "PRODUCT",
+    "USER_PRODUCT"
+   ]
+  },
+  {
+   "teste": "busca por palavra (/sites/MLB/search?q=)",
+   "ok": false,
+   "erro": "HTTP 403 forbidden"
   },
   {
    "teste": "árvore de categorias (/categories/ID)",
@@ -49,6 +64,24 @@
    "teste": "ofertas do produto (/products/ID/items)",
    "ok": false,
    "erro": "HTTP 403 PA_UNAUTHORIZED_RESULT_FROM_POLICIES"
+  },
+  {
+   "teste": "vários itens (/items/bulk)",
+   "ok": true,
+   "quantidade": 1,
+   "codigo": 403,
+   "tem_preco": false,
+   "tem_preco_original": false
+  },
+  {
+   "teste": "um item (/items/ID)",
+   "ok": false,
+   "erro": "HTTP 403 access_denied"
+  },
+  {
+   "teste": "preço do item (/items/ID/prices)",
+   "ok": false,
+   "erro": "HTTP 403 access_denied"
   }
  ]
 }
