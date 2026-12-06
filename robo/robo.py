@@ -40,6 +40,7 @@ ARQ_RELACIONADOS = RAIZ / "site" / "data" / "relacionados.json"
 ARQ_ENCERRADAS = RAIZ / "site" / "data" / "encerradas.json"
 ARQ_MV = RAIZ / "site" / "data" / "mais_vendidos.json"
 ARQ_PRODUTOS_ML = RAIZ / "dados" / "produtos_ml.json"
+ARQ_LINKS = RAIZ / "dados" / "links_produtos.txt"
 DIAS_ENCERRADAS = 7  # quanto tempo a página de uma oferta que saiu do ar continua mostrando o último preço
 
 
@@ -401,6 +402,7 @@ def main() -> int:
             if novo["categorias"]:
                 mv = novo
                 gravar(ARQ_MV, mv, compacto=True)
+                ARQ_LINKS.write_text(mais_vendidos.lista_txt(mv), encoding="utf-8")
         except Exception as e:  # a vitrine nunca derruba o robô
             alertas.append(f"Mais vendidos do Mercado Livre indisponível ({type(e).__name__}).")
     tem_mv = any(c.get("itens") for c in mv.get("categorias", []) if isinstance(c, dict))

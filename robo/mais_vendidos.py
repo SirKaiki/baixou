@@ -19,7 +19,8 @@ from __future__ import annotations
 import re
 import time
 import unicodedata
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit, urlunsplit
 
 import guardiao as g
 from ml import ClienteML, ErroML
@@ -173,3 +174,27 @@ def podar_cache(cache: dict, agora: datetime) -> None:
     limite = agora - timedelta(days=VALIDADE_PRODUTO_D * 4)
     for pid in [p for p, d in cache.items() if not isinstance(d, dict) or d.get("em", "") < limite.isoformat(timespec="minutes")]:
         cache.pop(pid, None)
+
+
+BRASILIA = timezone(timedelta(hours=-3))
+
+
+def lista_txt(mv: dict) -> str:
+    """Lista em texto de todos os produtos da vitrine, com o link limpo (sem código de afiliado),
+    para conferir os preços à mão, um por um."""
+    try:
+        quando = datetime.fromisoformat(mv["gerado_em"]).astimezone(BRASILIA).strftime("%d/%m/%Y %H:%M")
+    except (KeyError, TypeError, ValueError):
+        quando = "?"
+    cats = [c for c in mv.get("categorias") or [] if isinstance(c, dict) and c.get("itens")]
+    total = sum(len(c["itens"]) for c in cats)
+    linhas = ["Baixou: produtos mais vendidos do Mercado Livre",
+              f"Atualizado em {quando} (horário de Brasília). {total} produtos.",
+              "Links sem código de afiliado, só para conferir o preço.", ""]
+    for c in cats:
+        linhas += [f"== {c.get('nome')} ({len(c['itens'])}) ==", ""]
+        for i in c["itens"]:
+            p = urlsplit(str(i.get("link") or ""))
+            link = urlunsplit(("https", p.netloc, p.path, "", ""))
+            linhas += [f"{i.get('pos')}º em {i.get('sub') or c.get('nome')} | {i.get('titulo')}", link, ""]
+    return "\n".join(linhas)

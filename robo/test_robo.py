@@ -323,6 +323,7 @@ class BaseRoboML(unittest.TestCase):
             mock.patch.object(robo, "ARQ_APRENDIZ", raiz / "aprendiz.json"),
             mock.patch.object(robo, "ARQ_MV", raiz / "mais_vendidos.json"),
             mock.patch.object(robo, "ARQ_PRODUTOS_ML", raiz / "produtos_ml.json"),
+            mock.patch.object(robo, "ARQ_LINKS", raiz / "links_produtos.txt"),
             mock.patch.object(robo, "ClienteML", FakeCliente),
             mock.patch.dict(os.environ, {"ML_CLIENT_ID": "x", "ML_CLIENT_SECRET": "y",
                                          "ML_MATT_WORD": "afiliado", "ML_MATT_TOOL": "999"}),
@@ -534,6 +535,15 @@ class FakeVitrine:
 class TestMaisVendidos(unittest.TestCase):
     CFG = {"guardiao": REGRAS, "categorias": [{"id": "MLB1246", "nome": "Beleza"}]}
 
+    def test_lista_de_links_em_texto(self):
+        mv = mvmod.coletar(FakeVitrine(), self.CFG, {}, AGORA, [], "afiliado", "999")
+        txt = mvmod.lista_txt(mv)
+        self.assertIn("3 produtos", txt)
+        self.assertIn("== Beleza (3) ==", txt)
+        self.assertIn("1º em Perfumes | Batom Matte Vermelho\nhttps://www.mercadolivre.com.br/produto/p/MLB101\n", txt)
+        self.assertNotIn("matt_", txt)  # sem código de afiliado
+        self.assertIn("?", mvmod.lista_txt({}))
+
     def test_caracteristicas_que_viram_filtro(self):
         bruto = {"attributes": [
             {"id": "BRAND", "name": "Marca", "value_name": "Sony"},           # já tem filtro próprio
@@ -647,6 +657,7 @@ class TestRoboVitrine(BaseRoboML):
         status = self.ler("status.json")
         self.assertFalse(status["freio"])
         self.assertEqual(status["mais_vendidos"]["produtos"], 3)
+        self.assertIn("3 produtos", robo.ARQ_LINKS.read_text(encoding="utf-8"))  # lista para conferir preços à mão
 
 
 class TestClienteML(unittest.TestCase):
@@ -775,7 +786,7 @@ class TestRoboShopee(unittest.TestCase):
             ("ARQ_HIST", "historico.json"), ("ARQ_OFERTAS", "ofertas.json"), ("ARQ_STATUS", "status.json"),
             ("ARQ_PRECOS", "precos.json"), ("ARQ_CATS", "categorias.json"), ("ARQ_ENCERRADAS", "encerradas.json"),
             ("ARQ_RELACIONADOS", "relacionados.json"), ("ARQ_CONTADOR", "contador.json"),
-            ("ARQ_APRENDIZ", "aprendiz.json"), ("ARQ_MV", "mais_vendidos.json"), ("ARQ_PRODUTOS_ML", "produtos_ml.json"))]
+            ("ARQ_APRENDIZ", "aprendiz.json"), ("ARQ_MV", "mais_vendidos.json"), ("ARQ_PRODUTOS_ML", "produtos_ml.json"), ("ARQ_LINKS", "links_produtos.txt"))]
         self.patches += [mock.patch.object(robo.sp, "ClienteShopee", FakeShopee),
                          mock.patch.dict(os.environ, {"SHOPEE_APP_ID": "1", "SHOPEE_APP_SECRET": "2"}, clear=True)]
         for p in self.patches:
