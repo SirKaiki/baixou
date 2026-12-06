@@ -1172,6 +1172,10 @@ class TestListaCompleta(unittest.TestCase):
         self.assertNotIn("matt_", t)
         self.assertLess(t.index("== Casa"), t.index(f"== {lc.EM_ALTA}"))  # termos em alta no fim
         self.assertIn("volta 1 completa", t)
+        lista = lc.montar(e, mv, AGORA)
+        self.assertEqual((lista["total"], lista["volta"], lista["faltam"]), (4, 1, 0))
+        self.assertEqual(lista["grupos"][0]["itens"][0], {"origem": "2º em Maquiagem", "nome": "Batom", "link": "https://www.mercadolivre.com.br/p/MLB5"})
+        self.assertEqual(lc.texto(e, {}, AGORA, lista=lista), t)
         e["cats"]["MLBZ1"] = {"nome": "Beleza e Cuidado Pessoal", "raiz": "Beleza e Cuidado Pessoal", "volta": 1}
         self.assertIn("== Beleza e Cuidado Pessoal (1) ==", lc.texto(e, mv, AGORA, {"Beleza": "MLBZ1"}))  # nome do Mercado Livre
 

@@ -30,6 +30,7 @@ from ml import ClienteML, ErroBloqueio, ErroML  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 ARQ_ESTADO = RAIZ / "dados" / "lista_estado.json"
 ARQ_LISTA = RAIZ / "dados" / "links_produtos.txt"
+ARQ_JSON = RAIZ / "dados" / "lista_produtos.json"  # a mesma lista, para outros programas (ex.: o repositório banco_ML)
 ARQ_MV = RAIZ / "site" / "data" / "mais_vendidos.json"
 
 TEMPO_MAX_S = 480
@@ -187,8 +188,8 @@ def _link(pid: str) -> str:
     return f"https://www.mercadolivre.com.br/p/{pid}"
 
 
-def texto(estado: dict, mv: dict, agora: datetime, ids_site: dict | None = None) -> str:
-    """A lista em texto, por categoria. Cadastros diferentes com o mesmo nome aparecem uma vez só."""
+def montar(estado: dict, mv: dict, agora: datetime, ids_site: dict | None = None) -> dict:
+    """A lista por categoria. Cadastros diferentes com o mesmo nome aparecem uma vez só."""
     grupos: dict[str, list[tuple[int, str, str, str]]] = {}
     vistos_id, vistos_nome = set(), set()
 
@@ -216,19 +217,29 @@ def texto(estado: dict, mv: dict, agora: datetime, ids_site: dict | None = None)
     for pid, (nome, grupo, origem, posicao, _) in sorted(estado["produtos"].items(), key=lambda kv: kv[1][3]):
         por(grupo or "Outros", posicao, origem, nome, _link(pid), pid)
 
-    total = sum(len(v) for v in grupos.values())
-    faltam = len(estado["fila"])
-    linhas = ["Baixou: produtos do Mercado Livre (pela API oficial)",
-              f"Atualizado em {agora.astimezone(BRASILIA).strftime('%d/%m/%Y %H:%M')} (horário de Brasília). {total} produtos.",
-              f"Varredura: volta {estado['ciclos']}, faltam {faltam} categorias para completar esta volta." if faltam
-              else f"Varredura: volta {estado['ciclos']} completa.",
-              "Links sem código de afiliado, só para conferir o preço.", ""]
     ordem = sorted((k for k in grupos if k != EM_ALTA), key=lambda k: k.lower()) + ([EM_ALTA] if EM_ALTA in grupos else [])
-    for grupo in ordem:
-        itens = sorted(grupos[grupo], key=lambda x: (x[0], x[1]))
-        linhas += [f"== {grupo} ({len(itens)}) ==", ""]
-        for _, origem, nome, link in itens:
-            linhas += [f"{origem} | {nome}", link, ""]
+    return {
+        "atualizado_em": agora.isoformat(timespec="minutes"),
+        "volta": estado["ciclos"],
+        "faltam": len(estado["fila"]),
+        "total": sum(len(v) for v in grupos.values()),
+        "grupos": [{"nome": g_, "itens": [{"origem": o, "nome": n, "link": l} for _, o, n, l in sorted(grupos[g_], key=lambda x: (x[0], x[1]))]}
+                   for g_ in ordem],
+    }
+
+
+def texto(estado: dict, mv: dict, agora: datetime, ids_site: dict | None = None, lista: dict | None = None) -> str:
+    lista = lista or montar(estado, mv, agora, ids_site)
+    faltam = lista["faltam"]
+    linhas = ["Baixou: produtos do Mercado Livre (pela API oficial)",
+              f"Atualizado em {agora.astimezone(BRASILIA).strftime('%d/%m/%Y %H:%M')} (horário de Brasília). {lista['total']} produtos.",
+              f"Varredura: volta {lista['volta']}, faltam {faltam} categorias para completar esta volta." if faltam
+              else f"Varredura: volta {lista['volta']} completa.",
+              "Links sem código de afiliado, só para conferir o preço.", ""]
+    for grupo in lista["grupos"]:
+        linhas += [f"== {grupo['nome']} ({len(grupo['itens'])}) ==", ""]
+        for i in grupo["itens"]:
+            linhas += [f"{i['origem']} | {i['nome']}", i["link"], ""]
     return "\n".join(linhas)
 
 
@@ -247,7 +258,9 @@ def main() -> int:
     ARQ_ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ARQ_ESTADO.write_text(json.dumps(estado, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     ids_site = {c.get("nome"): c.get("id") for c in _ler(RAIZ / "config.json", {}).get("categorias", []) if isinstance(c, dict)}
-    ARQ_LISTA.write_text(texto(estado, _ler(ARQ_MV, {}), agora, ids_site), encoding="utf-8")
+    lista = montar(estado, _ler(ARQ_MV, {}), agora, ids_site)
+    ARQ_LISTA.write_text(texto(estado, {}, agora, lista=lista), encoding="utf-8")
+    ARQ_JSON.write_text(json.dumps(lista, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Lista: {len(estado['produtos'])} produtos na varredura, {r.novos} novos nesta rodada; "
           f"volta {estado['ciclos']}, {len(estado['fila'])} categorias na fila; "
           f"{cliente.chamadas} consultas, {cliente.erros} erros, {cliente.bloqueios} portas fechadas.")
