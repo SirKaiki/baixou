@@ -4,7 +4,7 @@
   nada disso aparece no código nem nos registros.
 - A chave deve ser "fine-grained", só com acesso ao repositório de destino e só à permissão Contents.
 - Envia um único arquivo, produtos.csv, com Categoria, Produto e Link. Só links de produto do Mercado Livre.
-- Cada envio substitui o repositório por um único commit só com a tabela: não acumula histórico.
+- Cada envio troca só a tabela (os outros arquivos ficam) num único commit: não acumula histórico.
 - Não envia se a tabela não mudou, se veio vazia ou se encolheu demais de repente.
 Só usa a biblioteca padrão do Python.
 """
@@ -85,20 +85,25 @@ class GitHub:
             conteudo = base64.b64decode(b["content"]).decode("utf-8")
         return ref["object"]["sha"], commit["tree"]["sha"], conteudo
 
-    def enviar(self, conteudo: str, pai: str | None) -> None:
+    def enviar(self, conteudo: str, pai: str | None, arvore_base: str | None) -> bool:
+        """Troca só a tabela e mantém os outros arquivos do repositório (ex.: uma planilha guardada lá).
+        Devolve False se o repositório mudou no meio do envio: aí não sobrescreve nada e tenta na próxima rodada."""
         blob = self.chamar("POST", "/git/blobs", {"content": base64.b64encode(conteudo.encode()).decode(), "encoding": "base64"})
-        # árvore só com a tabela: qualquer outro arquivo que apareça lá some na próxima atualização
-        arvore = self.chamar("POST", "/git/trees", {"tree": [{"path": ARQUIVO, "mode": "100644", "type": "blob", "sha": blob["sha"]}]})
+        nova = {"tree": [{"path": ARQUIVO, "mode": "100644", "type": "blob", "sha": blob["sha"]}]}
+        if arvore_base:
+            nova["base_tree"] = arvore_base
+        arvore = self.chamar("POST", "/git/trees", nova)
         # commit sem "pai": a versão nova substitui a antiga, e o repositório fica sempre com um único commit (sem histórico)
         commit = self.chamar("POST", "/git/commits", {"message": MENSAGEM, "tree": arvore["sha"], "parents": [],
                                                       "author": AUTOR, "committer": AUTOR})
-        info = self.chamar("GET", "")
-        branch = info.get("default_branch") or "main"
-        if pai:
-            self.chamar("PATCH", f"/git/refs/heads/{branch}", {"sha": commit["sha"], "force": True})
-        else:
+        branch = self.chamar("GET", "").get("default_branch") or "main"
+        if not pai:
             self.chamar("POST", "/git/refs", {"ref": f"refs/heads/{branch}", "sha": commit["sha"]})
-
+            return True
+        if self.chamar("GET", f"/git/ref/heads/{branch}")["object"]["sha"] != pai:
+            return False  # alguém salvou algo (ex.: a planilha) enquanto a tabela era montada: não apaga o que chegou
+        self.chamar("PATCH", f"/git/refs/heads/{branch}", {"sha": commit["sha"], "force": True})
+        return True
 
 def main() -> int:
     token, repo = os.environ.get("TABELA_TOKEN", ""), os.environ.get("TABELA_REPO", "").strip()
@@ -118,7 +123,7 @@ def main() -> int:
         print(f"Tabela com só {n} produtos: parece erro, nada enviado.")
         return 1
     gh = GitHub(token, repo)
-    pai, _, atual = gh.atual()
+    pai, arvore_base, atual = gh.atual()
     if atual == conteudo:
         print("A tabela não mudou.")
         return 0
@@ -126,7 +131,9 @@ def main() -> int:
     if anterior and n < anterior * QUEDA_MAXIMA:
         print(f"A tabela cairia de {anterior} para {n} produtos: parece erro, nada enviado.")
         return 1
-    gh.enviar(conteudo, pai)
+    if not gh.enviar(conteudo, pai, arvore_base):
+        print("O repositório mudou durante o envio: nada sobrescrito, tenta na próxima rodada.")
+        return 0
     print(f"Tabela enviada: {n} produtos.")
     return 0
 

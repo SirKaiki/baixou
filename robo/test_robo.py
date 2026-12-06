@@ -1245,11 +1245,23 @@ class TestEnviarTabela(unittest.TestCase):
         gh = FakeGitHub(conteudo="Categoria,Produto,Link\n" + "a,b,c\n" * 150)
         self.assertEqual(self.rodar(gh, self.lista(200)), 0)
         arvore = next(d for m, c, d in gh.feitas if c == "/git/trees" and m == "POST")
-        self.assertEqual([x["path"] for x in arvore["tree"]], ["produtos.csv"])  # nada além da tabela
+        self.assertEqual([x["path"] for x in arvore["tree"]], ["produtos.csv"])  # só a tabela muda
+        self.assertEqual(arvore["base_tree"], "t1")                              # os outros arquivos ficam
         commit = next(d for m, c, d in gh.feitas if c == "/git/commits")
         self.assertEqual((commit["message"], commit["author"]["name"], commit["parents"]), ("Tabela de produtos", "Tabela", []))  # sem histórico
         self.assertNotIn("baixou", json.dumps(commit).lower())
         self.assertIn(("PATCH", "/git/refs/heads/main", {"sha": "novo-commits", "force": True}), gh.feitas)
+
+    def test_nao_sobrescreve_se_o_repositorio_mudou_no_meio(self):
+        class Mudou(FakeGitHub):
+            def chamar(self, metodo, caminho, dados=None):
+                if caminho == "/git/ref/heads/main" and any(m == "POST" for m, _, _ in self.feitas):
+                    self.feitas.append((metodo, caminho, dados))
+                    return {"object": {"sha": "c2"}}  # a planilha chegou enquanto a tabela era montada
+                return super().chamar(metodo, caminho, dados)
+        gh = Mudou(conteudo="Categoria,Produto,Link\n" + "a,b,c\n" * 150)
+        self.assertEqual(self.rodar(gh, self.lista(200)), 0)
+        self.assertFalse(any(m == "PATCH" for m, _, _ in gh.feitas))
 
     def test_nao_envia_sem_mudanca_sem_segredos_ou_se_encolher_demais(self):
         lista = self.lista(200)
