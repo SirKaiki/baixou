@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import demo  # noqa: E402
 import guardiao as g  # noqa: E402
-from ml import ClienteML, ErroML, normalizar  # noqa: E402
+from ml import ClienteML, ErroBloqueio, ErroML, normalizar  # noqa: E402
 import shopee as sp  # noqa: E402
 import modelo  # noqa: E402
 import aprendiz  # noqa: E402
@@ -108,18 +108,41 @@ def coletar_real(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict]
     cliente.autenticar()
     regras = cfg["guardiao"]
     itens: dict[str, dict] = {}
+    busca_aberta = True
+    por_destaque: dict[str, str] = {}  # id do anúncio → categoria do Baixou (garimpo pelos mais vendidos)
+    estado = {"produtos": True, "ofertas_produto": True, "tentativas": 0, "achados": 0}
     for cat in cfg["categorias"]:
+        if busca_aberta:
+            try:
+                for bruto in cliente.buscar_categoria(cat["id"], cfg["paginas_por_categoria"]):
+                    itens[bruto["id"]] = normalizar(bruto, cat["nome"], None)
+                continue
+            except ErroBloqueio:
+                # Desde 2025 o Mercado Livre fecha a busca para apps de terceiros: não insiste nas outras categorias.
+                busca_aberta = False
+                alertas.append("A busca do Mercado Livre está fechada para o app: garimpando pelos mais vendidos de cada categoria.")
+            except ErroML as e:
+                alertas.append(f"Falha ao buscar a categoria {cat['nome']} ({e}).")
+                continue
+        for item_id in anuncios_mais_vendidos(cliente, cat, estado, alertas):
+            por_destaque.setdefault(item_id, cat["nome"])
+    if por_destaque:
         try:
-            for bruto in cliente.buscar_categoria(cat["id"], cfg["paginas_por_categoria"]):
-                itens[bruto["id"]] = normalizar(bruto, cat["nome"], None)
+            for bruto in cliente.itens([i for i in por_destaque if i not in itens]):
+                if g.id_seguro(bruto.get("id")):
+                    itens[bruto["id"]] = normalizar(bruto, por_destaque.get(bruto["id"], ""), None)
+        except ErroBloqueio:
+            alertas.append("O Mercado Livre não libera o preço dos anúncios para o app (/items): sem preço não há oferta.")
         except ErroML as e:
-            alertas.append(f"Falha ao buscar a categoria {cat['nome']} ({e}).")
+            alertas.append(f"Falha ao consultar os anúncios dos mais vendidos ({e}).")
 
     # Rechecagem: tudo que estava no site é consultado de novo, mesmo que não tenha vindo na busca.
     faltando = [i for i, o in anteriores.items() if i not in itens and (o.get("loja") or "Mercado Livre") == "Mercado Livre"]
     if faltando:
         try:
             for bruto in cliente.itens(faltando):
+                if bruto.get("id") not in anteriores:
+                    continue
                 ant = anteriores[bruto["id"]]
                 item = normalizar(bruto, ant["categoria"], None)
                 if not item["parcelas"]:
@@ -127,7 +150,51 @@ def coletar_real(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict]
                 itens[item["id"]] = item
         except ErroML as e:
             alertas.append(f"Falha ao rechecar ofertas publicadas ({e}).")
+    return _finalizar_ml(cliente, itens, regras), cliente
 
+
+def anuncios_mais_vendidos(cliente: ClienteML, cat: dict, estado: dict, alertas: list) -> list[str]:
+    """IDs de anúncios a partir dos 20 mais vendidos da categoria.
+    Os mais vendidos vêm como anúncio (ITEM) ou como produto do catálogo (PRODUCT); para o produto, o anúncio
+    que vende é o "buy_box_winner" ou, se ele não vier, o primeiro da lista de ofertas do produto.
+    Consulta que o Mercado Livre bloqueia (403) não é repetida na mesma rodada, e se os primeiros produtos
+    não trouxerem anúncio nenhum o robô desiste deles (economiza chamadas)."""
+    try:
+        conteudo = cliente.mais_vendidos(cat["id"])
+    except ErroML as e:
+        alertas.append(f"Falha ao buscar os mais vendidos de {cat['nome']} ({e}).")
+        return []
+    ids = []
+    for c in conteudo:
+        if c.get("type") == "ITEM":
+            ids.append(c["id"])
+            continue
+        if c.get("type") != "PRODUCT" or not estado["produtos"] or not g.id_seguro(c["id"]):
+            continue
+        estado["tentativas"] += 1
+        achado = None
+        try:
+            achado = (cliente.produto(c["id"]).get("buy_box_winner") or {}).get("item_id")
+        except ErroML:
+            pass
+        if not achado and estado["ofertas_produto"]:
+            try:
+                achado = next((o.get("item_id") for o in cliente.ofertas_produto(c["id"]) if o.get("item_id")), None)
+            except ErroBloqueio:
+                estado["ofertas_produto"] = False
+            except ErroML:
+                pass
+        if achado:
+            estado["achados"] += 1
+            ids.append(achado)
+        elif estado["tentativas"] >= 5 and not estado["achados"]:
+            estado["produtos"] = False
+            alertas.append("Os produtos do catálogo vêm sem anúncio nem preço para o app: só os mais vendidos que já são anúncios entram.")
+    return [i for i in ids if g.id_seguro(i)]
+
+
+def _finalizar_ml(cliente: ClienteML, itens: dict, regras: dict) -> list[dict]:
+    """Reputação do vendedor (só de quem tem chance de passar) e link de afiliado."""
     # Reputação só para quem tem chance de passar (economiza chamadas).
     for item in itens.values():
         if not item["reputacao"] and item["condicao"] == "new" and g.desconto(item["preco"], item["preco_cheio"]) >= regras["desconto_minimo"]:
@@ -136,7 +203,7 @@ def coletar_real(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict]
     mw, mt = os.environ.get("ML_MATT_WORD"), os.environ.get("ML_MATT_TOOL")
     for item in itens.values():
         item["link"] = g.link_afiliado(item["permalink"], mw, mt)
-    return list(itens.values()), cliente
+    return list(itens.values())
 
 
 def coletar_shopee(cfg: dict, anteriores: dict, alertas: list) -> tuple[list[dict], sp.ClienteShopee]:
@@ -241,6 +308,10 @@ def main() -> int:
         except sp.ErroShopee as e:
             freio = freio or f"Não foi possível falar com a Shopee: {e}."
 
+    # Lojas ligadas, mas nenhuma entregou produto (ex.: o Mercado Livre não libera busca nem preço para o app):
+    # o site fica como estava, sem acionar o freio (não é pane, é falta de acesso; o painel mostra o motivo).
+    segurar = real and not itens and not freio
+
     if ml_ativo and not afiliado_ok:
         alertas.append("Código de afiliado não configurado (ML_MATT_WORD / ML_MATT_TOOL): nenhuma oferta é publicada sem ele.")
 
@@ -329,6 +400,8 @@ def main() -> int:
     removidas = []
     if freio:
         alertas.insert(0, "FREIO ACIONADO: o site manteve as ofertas anteriores. " + freio)
+    elif segurar:
+        alertas.insert(0, "Nenhuma loja entregou produtos nesta rodada: o site manteve as ofertas anteriores.")
     else:
         publicadas = []
         for item in aprovadas:
@@ -373,7 +446,7 @@ def main() -> int:
     g.podar_historico(historico, agora, janela_hist)
     gravar(ARQ_HIST, historico, compacto=True)
 
-    publicadas_n = len(aprovadas) if not freio else len(anteriores)
+    publicadas_n = len(aprovadas) if not (freio or segurar) else len(ler(ARQ_OFERTAS, {}).get("ofertas", []))
     execucoes = ([{"em": carimbo, "publicadas": publicadas_n, "quarentena": len(quarentena),
                    "alertas": len(alertas)}] + status_ant.get("execucoes", []))[:30]
     gravar(ARQ_STATUS, {
@@ -389,7 +462,7 @@ def main() -> int:
         "quarentena": [{"titulo": q["titulo"], "preco": q["preco"], "preco_cheio": q["preco_cheio"],
                         "desconto": q["desconto"], "motivo": q["motivo"], "link": q.get("link", "")} for q in quarentena],
         "removidas": removidas[:50],
-        "api": {"chamadas": chamadas, "erros": erros} if clientes else None,
+        "api": {"chamadas": chamadas, "erros": erros, "bloqueios": sum(getattr(c, "bloqueios", 0) for c in clientes)} if clientes else None,
         "lojas": [n for n, ativa in (("Mercado Livre", ml_ativo), ("Shopee", shopee_ativa)) if ativa],
         "produtos_no_historico": len(historico),
         "curadoria": calibragem,

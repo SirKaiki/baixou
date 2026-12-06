@@ -304,7 +304,7 @@ class FakeCliente:
         return "Caixas de som" if cid == "MLB3835" else None
 
 
-class TestRoboReal(unittest.TestCase):
+class BaseRoboML(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         raiz = Path(self.tmp.name)
@@ -335,6 +335,8 @@ class TestRoboReal(unittest.TestCase):
     def ler(self, nome):
         return json.loads((self.raiz / nome).read_text())
 
+
+class TestRoboReal(BaseRoboML):
     def test_publica_com_link_de_afiliado_e_foto_https(self):
         self.assertEqual(robo.main(), 0)
         ofertas = self.ler("ofertas.json")["ofertas"]
@@ -362,6 +364,106 @@ class TestRoboReal(unittest.TestCase):
         status = self.ler("status.json")
         self.assertTrue(status["freio"])
         self.assertTrue(status["alertas"][0].startswith("FREIO ACIONADO"))
+
+
+def anuncio(n, preco=100.0, cheio=150.0):
+    return {"id": f"MLB{n}", "title": f"Caixa de som modelo {n}", "price": preco, "original_price": cheio,
+            "condition": "new", "available_quantity": 5, "status": "active", "seller_id": 7,
+            "shipping": {"free_shipping": True}, "installments": {"quantity": 6, "rate": 0},
+            "thumbnail": "https://http2.mlstatic.com/D_1-I.jpg", "category_id": "MLB3835",
+            "permalink": f"https://produto.mercadolivre.com.br/MLB-{n}-caixa",
+            "attributes": [], "pictures": []}
+
+
+class FakeClienteSemBusca(FakeCliente):
+    """Como a conta real: a busca dá 403; os mais vendidos vêm como anúncio (ITEM) e como produto do catálogo."""
+    precos_liberados = True
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.bloqueios, self.consultas_produto = 0, 0
+
+    def buscar_categoria(self, cat, paginas):
+        self.bloqueios += 1
+        raise robo.ErroBloqueio("HTTP 403 forbidden em /sites/MLB/search")
+
+    def mais_vendidos(self, cat):
+        if cat != "MLB1000":
+            return []
+        return [{"id": f"MLB{n}", "type": "ITEM"} for n in range(10)] + \
+               [{"id": f"MLB9{n}00", "type": "PRODUCT"} for n in range(10)] + [{"id": "MLBU1", "type": "USER_PRODUCT"}]
+
+    def produto(self, pid):
+        self.consultas_produto += 1
+        return {"id": pid, "buy_box_winner": {"item_id": pid.replace("00", "01")} if FakeClienteSemBusca.precos_liberados else None}
+
+    def ofertas_produto(self, pid):
+        self.bloqueios += 1
+        raise robo.ErroBloqueio("HTTP 403 PA_UNAUTHORIZED_RESULT_FROM_POLICIES em /products/ID/items")
+
+    def itens(self, ids):
+        if not FakeClienteSemBusca.precos_liberados:
+            raise robo.ErroBloqueio("HTTP 403 em /items/bulk")
+        return [anuncio(i[3:]) for i in ids]
+
+
+class TestRoboSemBusca(BaseRoboML):
+    def setUp(self):
+        super().setUp()
+        FakeClienteSemBusca.precos_liberados = True
+        self.p = mock.patch.object(robo, "ClienteML", FakeClienteSemBusca)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        super().tearDown()
+
+    def test_busca_fechada_garimpa_pelos_mais_vendidos(self):
+        self.assertEqual(robo.main(), 0)
+        ofertas = self.ler("ofertas.json")["ofertas"]
+        ids = {o["id"] for o in ofertas}
+        self.assertEqual(len(ofertas), 20)  # 10 anúncios + 10 produtos do catálogo (pelo buy box)
+        self.assertIn("MLB9101", ids)
+        self.assertTrue(all("matt_word=afiliado" in o["link"] for o in ofertas))
+        status = self.ler("status.json")
+        self.assertFalse(status["freio"])
+        self.assertTrue(any("mais vendidos" in a for a in status["alertas"]))
+
+    def test_sem_preco_liberado_segura_o_site_sem_freio(self):
+        # Situação de hoje: o site ainda mostra a demonstração e o Mercado Livre não libera preço nenhum.
+        antes = {"gerado_em": "2026-12-05T21:33+00:00", "modo": "demonstração", "ofertas": [{"id": "DEMO1", "titulo": "Exemplo"}]}
+        (self.raiz / "ofertas.json").write_text(json.dumps(antes))
+        FakeClienteSemBusca.precos_liberados = False
+        self.assertEqual(robo.main(), 0)
+        self.assertEqual(self.ler("ofertas.json"), antes)
+        status = self.ler("status.json")
+        self.assertFalse(status["freio"])
+        self.assertTrue(status["alertas"][0].startswith("Nenhuma loja entregou produtos"))
+        self.assertEqual(status["contagem"]["publicadas"], len(antes["ofertas"]))
+
+    def test_desiste_do_catalogo_quando_nada_tem_preco(self):
+        FakeClienteSemBusca.precos_liberados = False
+        cliente = FakeClienteSemBusca()
+        estado = {"produtos": True, "ofertas_produto": True, "tentativas": 0, "achados": 0}
+        alertas = []
+        ids = robo.anuncios_mais_vendidos(cliente, {"id": "MLB1000", "nome": "Som"}, estado, alertas)
+        self.assertEqual(len(ids), 10)  # só os que já são anúncio
+        self.assertEqual(cliente.consultas_produto, 5)  # desistiu depois de 5 produtos sem anúncio
+        self.assertEqual(cliente.bloqueios, 1)  # a consulta bloqueada não foi repetida
+
+
+class TestClienteML(unittest.TestCase):
+    def test_403_e_bloqueio_e_nao_conta_como_erro(self):
+        import io
+        import urllib.error
+        from ml import ClienteML, ErroBloqueio
+        c = ClienteML("x", "y")
+        erro = urllib.error.HTTPError("https://api.mercadolibre.com/sites/MLB/search", 403, "forbidden", {},
+                                      io.BytesIO(b'{"code":"forbidden"}'))
+        with mock.patch("urllib.request.urlopen", side_effect=erro):
+            with self.assertRaises(ErroBloqueio):
+                c._requisicao("GET", "/sites/MLB/search?category=MLB1")
+        self.assertEqual((c.bloqueios, c.erros), (1, 0))
 
 
 # ---------------------------------------------------------------- Shopee

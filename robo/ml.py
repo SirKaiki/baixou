@@ -14,6 +14,11 @@ class ErroML(Exception):
     pass
 
 
+class ErroBloqueio(ErroML):
+    """HTTP 403: a consulta existe, mas o Mercado Livre não libera para este app (permissão, não falha da API).
+    Conta em "bloqueios", não em "erros": uma porta fechada de propósito não deve acionar o freio de emergência."""
+
+
 class ClienteML:
     def __init__(self, client_id: str, client_secret: str, refresh_token: str | None = None, site: str = "MLB"):
         self.client_id = client_id
@@ -23,6 +28,7 @@ class ClienteML:
         self.token: str | None = None
         self.chamadas = 0
         self.erros = 0
+        self.bloqueios = 0
         self.novo_refresh_token: str | None = None
         self._reputacoes: dict[str, str | None] = {}
 
@@ -52,6 +58,9 @@ class ClienteML:
                 except Exception:  # corpo vazio ou não-JSON
                     pass
                 ultimo = f"HTTP {e.code}{' ' + motivo if motivo else ''} em {caminho.split('?')[0]}"
+                if e.code == 403:
+                    self.bloqueios += 1
+                    raise ErroBloqueio(ultimo)
                 if e.code in (429, 500, 502, 503, 504):
                     time.sleep(2 * (tentativa + 1))
                     continue
@@ -96,6 +105,20 @@ class ClienteML:
             if len(r.get("results", [])) < 50:
                 break
         return itens
+
+    def mais_vendidos(self, categoria: str) -> list[dict]:
+        """Os 20 mais vendidos da categoria: [{"id", "type" (ITEM, PRODUCT ou USER_PRODUCT), "position"}]."""
+        r = self._requisicao("GET", f"/highlights/{self.site}/category/{urllib.parse.quote(categoria)}", tentativas=2)
+        return [c for c in (r or {}).get("content") or [] if isinstance(c, dict) and isinstance(c.get("id"), str)]
+
+    def produto(self, produto_id: str) -> dict:
+        """Produto do catálogo; quando existe, "buy_box_winner" diz qual anúncio vende e por quanto."""
+        return self._requisicao("GET", f"/products/{urllib.parse.quote(produto_id)}", tentativas=2) or {}
+
+    def ofertas_produto(self, produto_id: str) -> list[dict]:
+        """Anúncios que vendem um produto do catálogo (cada um com item_id e preço)."""
+        r = self._requisicao("GET", f"/products/{urllib.parse.quote(produto_id)}/items", tentativas=2)
+        return [x for x in (r or {}).get("results") or [] if isinstance(x, dict)]
 
     def itens(self, ids: list[str]) -> list[dict]:
         """Busca até 20 anúncios por chamada; ignora os que vierem com erro.

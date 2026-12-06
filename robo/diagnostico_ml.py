@@ -20,6 +20,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 ARQ = RAIZ / "dados" / "diagnostico_ml.json"
 CATEGORIA = "MLB1055"  # Celulares e Smartphones
 CATEGORIA_FOLHA_DOC = "MLB432825"  # a categoria usada no exemplo da documentação dos mais vendidos
+CATEGORIA_TOPO = "MLB1246"  # Beleza: categoria de primeiro nível, como as do config.json
+ITEM_CONHECIDO = "MLB5441069615"  # um anúncio público qualquer, para testar as consultas de preço mesmo sem achar outro
+VERSAO = 2  # mudou a lista de testes? roda de novo na hora, sem esperar as 6 horas
 
 
 def _teste(cliente: ClienteML, nome: str, caminho: str, resumo) -> tuple[dict, object]:
@@ -52,6 +55,10 @@ def rodar(cliente: ClienteML) -> list[dict]:
         destaques = add("mais vendidos da categoria do exemplo oficial (/highlights)", f"/highlights/MLB/category/{CATEGORIA_FOLHA_DOC}",
                         lambda r: {"quantidade": len(r.get("content") or []),
                                    "tipos": sorted({c.get("type") for c in r.get("content") or [] if isinstance(c, dict)})})
+    add("mais vendidos de categoria de primeiro nível (/highlights)", f"/highlights/MLB/category/{CATEGORIA_TOPO}",
+        lambda r: {"quantidade": len(r.get("content") or []),
+                   "tipos": sorted({c.get("type") for c in r.get("content") or [] if isinstance(c, dict)})})
+    add("busca por palavra (/sites/MLB/search?q=)", "/sites/MLB/search?q=celular&limit=5", lista("results"))
     add("árvore de categorias (/categories/ID)", f"/categories/{CATEGORIA}",
         lambda r: {"subcategorias": len(r.get("children_categories") or [])})
     add("tendências de busca (/trends)", f"/trends/MLB/{CATEGORIA}", lambda r: {"quantidade": len(r or [])})
@@ -73,12 +80,14 @@ def rodar(cliente: ClienteML) -> list[dict]:
         ofertas = add("ofertas do produto (/products/ID/items)", f"/products/{produto}/items", lista("results"))
         item = item or ((p or {}).get("buy_box_winner") or {}).get("item_id") \
             or next((o.get("item_id") for o in (ofertas or {}).get("results") or []), None)
+    item = item or ITEM_CONHECIDO
     if item:
         add("vários itens (/items/bulk)", f"/items/bulk?ids={item}",
             lambda r: {"quantidade": len(r or []), "codigo": (r or [{}])[0].get("status_code") or (r or [{}])[0].get("code"),
                        "tem_preco": bool(((r or [{}])[0].get("body") or {}).get("price")),
                        "tem_preco_original": bool(((r or [{}])[0].get("body") or {}).get("original_price"))})
-        add("um item (/items/ID)", f"/items/{item}", lambda r: {"tem_preco": bool(r.get("price")), "tem_preco_original": bool(r.get("original_price"))})
+        add("um item (/items/ID)", f"/items/{item}", lambda r: {"tem_preco": bool(r.get("price")), "tem_preco_original": bool(r.get("original_price")),
+                                                               "tem_permalink": bool(r.get("permalink")), "tem_vendedor": bool(r.get("seller_id"))})
         add("preço do item (/items/ID/prices)", f"/items/{item}/prices", lambda r: {"quantidade": len(r.get("prices") or [])})
     return resultados
 
@@ -90,7 +99,8 @@ def main() -> int:
     agora = datetime.now(timezone.utc)
     try:
         anterior = json.loads(ARQ.read_text(encoding="utf-8"))
-        if datetime.fromisoformat(anterior["em"]) > agora - timedelta(hours=6) and not os.environ.get("DIAGNOSTICO_AGORA"):
+        if anterior.get("versao") == VERSAO and datetime.fromisoformat(anterior["em"]) > agora - timedelta(hours=6) \
+                and not os.environ.get("DIAGNOSTICO_AGORA"):
             print("diagnóstico do Mercado Livre: já rodou nas últimas 6 horas")
             return 0
     except (OSError, ValueError, KeyError):
@@ -100,7 +110,7 @@ def main() -> int:
     except Exception as e:  # o diagnóstico nunca derruba o robô
         resultados = [{"teste": "diagnóstico", "ok": False, "erro": type(e).__name__}]
     ARQ.parent.mkdir(parents=True, exist_ok=True)
-    ARQ.write_text(json.dumps({"em": agora.isoformat(timespec="minutes"), "resultados": resultados}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ARQ.write_text(json.dumps({"em": agora.isoformat(timespec="minutes"), "versao": VERSAO, "resultados": resultados}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for r in resultados:
         print(("  ✔ " if r["ok"] else "  ✘ ") + r["teste"], {k: v for k, v in r.items() if k not in ("teste", "ok")})
     return 0
