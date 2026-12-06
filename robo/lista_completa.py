@@ -9,7 +9,7 @@ De onde vêm os produtos (tudo pela API oficial, nada de ler as páginas do site
 
 A varredura é feita aos poucos: cada rodada trabalha no máximo TEMPO_MAX_S segundos, com pausa entre as consultas,
 e continua de onde parou na rodada seguinte (dados/lista_estado.json). Quando passa por todas as categorias,
-começa uma nova volta. Produto que não aparece mais em nenhuma lista há VALIDADE_D dias sai da lista.
+começa uma nova volta (no máximo uma por semana; os termos em alta são renovados todo dia). Produto que não aparece mais em nenhuma lista há VALIDADE_D dias sai da lista.
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ ARQ_MV = RAIZ / "site" / "data" / "mais_vendidos.json"
 TEMPO_MAX_S = 480
 PAUSA_S = 0.2
 VALIDADE_D = 21
+INTERVALO_VOLTA_D = 7
 TENDENCIAS_H = 24
 MAX_TERMOS = 150
 MAX_ERROS = 25          # muitas falhas seguidas numa rodada: para e tenta na próxima
@@ -118,7 +119,7 @@ class Rodada:
         nova_volta = not fila  # uma volta que termina nesta rodada só recomeça na próxima
         while self.tem_tempo():
             if not fila:
-                if not nova_volta:
+                if not nova_volta or self._volta_recente():
                     return
                 nova_volta = False
                 raizes = self._chamar(self.c.categorias_raiz) or []
@@ -134,6 +135,13 @@ class Rodada:
             if not self._visitar(cid):
                 return  # acabou o tempo no meio: a categoria continua na frente da fila
             fila.pop(0)
+
+    def _volta_recente(self) -> bool:
+        """Uma volta completa só recomeça INTERVALO_VOLTA_D dias depois de começar: a lista não incha o repositório à toa."""
+        try:
+            return datetime.fromisoformat(self.e["volta_iniciada_em"]) > self.agora - timedelta(days=INTERVALO_VOLTA_D)
+        except (TypeError, ValueError):
+            return False
 
     def _visitar(self, cid: str) -> bool:
         info = self.e["cats"].get(cid)

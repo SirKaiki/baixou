@@ -1175,6 +1175,14 @@ class TestListaCompleta(unittest.TestCase):
         e["cats"]["MLBZ1"] = {"nome": "Beleza e Cuidado Pessoal", "raiz": "Beleza e Cuidado Pessoal", "volta": 1}
         self.assertIn("== Beleza e Cuidado Pessoal (1) ==", lc.texto(e, mv, AGORA, {"Beleza": "MLBZ1"}))  # nome do Mercado Livre
 
+    def test_nova_volta_so_depois_de_uma_semana(self):
+        fake = FakeArvore()
+        e, _ = self.rodar(fake=fake)
+        self.rodar(e, fake, AGORA + timedelta(days=2))
+        self.assertEqual(e["ciclos"], 1)
+        self.rodar(e, fake, AGORA + timedelta(days=8))
+        self.assertEqual(e["ciclos"], 2)
+
     def test_categoria_sem_ranking_nao_conta_como_erro(self):
         class SemRanking(FakeArvore):
             def mais_vendidos(self, cid):
