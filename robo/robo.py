@@ -25,6 +25,7 @@ from ml import ClienteML, ErroBloqueio, ErroML, melhor_oferta, normalizar, norma
 import shopee as sp  # noqa: E402
 import modelo  # noqa: E402
 import aprendiz  # noqa: E402
+import mais_vendidos  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 ARQ_CONFIG = RAIZ / "config.json"
@@ -37,6 +38,8 @@ ARQ_PRECOS = RAIZ / "site" / "data" / "precos.json"
 ARQ_CONTADOR = RAIZ / "site" / "data" / "contador.json"
 ARQ_RELACIONADOS = RAIZ / "site" / "data" / "relacionados.json"
 ARQ_ENCERRADAS = RAIZ / "site" / "data" / "encerradas.json"
+ARQ_MV = RAIZ / "site" / "data" / "mais_vendidos.json"
+ARQ_PRODUTOS_ML = RAIZ / "dados" / "produtos_ml.json"
 DIAS_ENCERRADAS = 7  # quanto tempo a página de uma oferta que saiu do ar continua mostrando o último preço
 
 
@@ -382,6 +385,29 @@ def main() -> int:
     if cliente and cliente.novo_refresh_token:
         alertas.append("O Mercado Livre trocou o refresh token: atualize o segredo ML_REFRESH_TOKEN.")
 
+    # 4b. Vitrine "Mais vendidos no Mercado Livre": produtos reais, sem preço (refeita no máximo a cada 6 h).
+    # Cliente próprio: estas chamadas não entram na conta do freio.
+    mv = ler(ARQ_MV, {})
+    mw, mt = os.environ.get("ML_MATT_WORD"), os.environ.get("ML_MATT_TOOL")
+    if ml_ativo and afiliado_ok and mais_vendidos.precisa_atualizar(mv, agora):
+        try:
+            cliente_mv = ClienteML(os.environ["ML_CLIENT_ID"], os.environ["ML_CLIENT_SECRET"],
+                                   os.environ.get("ML_REFRESH_TOKEN") or None, cfg["site_id"])
+            cliente_mv.autenticar()
+            cache = ler(ARQ_PRODUTOS_ML, {})
+            novo = mais_vendidos.coletar(cliente_mv, cfg, cache, agora, alertas, mw, mt)
+            mais_vendidos.podar_cache(cache, agora)
+            gravar(ARQ_PRODUTOS_ML, cache, compacto=True)
+            if novo["categorias"]:
+                mv = novo
+                gravar(ARQ_MV, mv, compacto=True)
+        except Exception as e:  # a vitrine nunca derruba o robô
+            alertas.append(f"Mais vendidos do Mercado Livre indisponível ({type(e).__name__}).")
+    tem_mv = any(c.get("itens") for c in mv.get("categorias", []) if isinstance(c, dict))
+    if segurar and tem_mv and ofertas_ant.get("modo") != "real":
+        # O site ainda mostra produtos de demonstração: saem do ar, e fica a vitrine real (sem preço).
+        segurar = False
+
     # 5. Fotos extras e marca para a página do produto (só das aprovadas, em lotes de 20)
     fotos: dict[str, list[str]] = {}
     marcas: dict[str, str] = {}
@@ -473,6 +499,8 @@ def main() -> int:
                         "desconto": q["desconto"], "motivo": q["motivo"], "link": q.get("link", "")} for q in quarentena],
         "removidas": removidas[:50],
         "api": {"chamadas": chamadas, "erros": erros, "bloqueios": sum(getattr(c, "bloqueios", 0) for c in clientes)} if clientes else None,
+        "mais_vendidos": {"gerado_em": mv.get("gerado_em"), "parcial": bool(mv.get("parcial")),
+                          "produtos": sum(len(c.get("itens", [])) for c in mv.get("categorias", []) if isinstance(c, dict))} if tem_mv else None,
         "lojas": [n for n, ativa in (("Mercado Livre", ml_ativo), ("Shopee", shopee_ativa)) if ativa],
         "produtos_no_historico": len(historico),
         "curadoria": calibragem,

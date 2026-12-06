@@ -598,3 +598,15 @@ footer .fcanais .canais b{display:block;margin:0;font:700 16px var(--disp)}
   .gchip{height:38px;padding:0 14px;flex:none}
   .gq .gbtn{flex:1;white-space:nowrap;padding:0 16px}
 }
+
+/* ===== mais vendidos do Mercado Livre (sem preço) ===== */
+.rk{background:#16171b;color:var(--ml);font:700 12.5px/1.15 Inter,sans-serif;padding:5px 7px;border-radius:4px}
+.mvcta{margin-top:auto;padding-top:10px;font:600 14px/1.3 Inter,sans-serif;color:var(--link)}
+.mvintro{background:var(--soft);border-bottom:1px solid var(--line)}
+.mvintro .wrap{padding-block:26px}
+.mvintro h1{font:800 clamp(26px,3vw,36px)/1.1 var(--disp);margin:0}
+.mvintro p{margin:8px 0 0;color:var(--mute);max-width:72ch}
+.mvaff{font-size:13px;color:var(--mute);margin:8px 0 0;max-width:72ch}
+.mvchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mvchips a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--ink);text-decoration:none;background:var(--card)}
+.mvchips a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

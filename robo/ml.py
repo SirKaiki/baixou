@@ -143,6 +143,11 @@ class ClienteML:
             saida += [x["body"] for x in r if isinstance(x, dict) and (x.get("status_code") or x.get("code")) == 200 and isinstance(x.get("body"), dict)]
         return saida
 
+    def subcategorias(self, categoria_id: str) -> list[dict]:
+        """Filhas diretas da categoria: [{"id", "name", "total_items_in_this_category"}]."""
+        r = self._requisicao("GET", f"/categories/{urllib.parse.quote(categoria_id)}", tentativas=2)
+        return [c for c in (r or {}).get("children_categories") or [] if isinstance(c, dict) and c.get("id")]
+
     def nome_categoria(self, categoria_id: str) -> str | None:
         try:
             return self._requisicao("GET", f"/categories/{categoria_id}", tentativas=2).get("name")

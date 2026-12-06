@@ -303,6 +303,9 @@ class FakeCliente:
     def nome_categoria(self, cid):
         return "Caixas de som" if cid == "MLB3835" else None
 
+    def subcategorias(self, cid):
+        return []
+
 
 class BaseRoboML(unittest.TestCase):
     def setUp(self):
@@ -318,6 +321,8 @@ class BaseRoboML(unittest.TestCase):
             mock.patch.object(robo, "ARQ_RELACIONADOS", raiz / "relacionados.json"),
             mock.patch.object(robo, "ARQ_CONTADOR", raiz / "contador.json"),
             mock.patch.object(robo, "ARQ_APRENDIZ", raiz / "aprendiz.json"),
+            mock.patch.object(robo, "ARQ_MV", raiz / "mais_vendidos.json"),
+            mock.patch.object(robo, "ARQ_PRODUTOS_ML", raiz / "produtos_ml.json"),
             mock.patch.object(robo, "ClienteML", FakeCliente),
             mock.patch.dict(os.environ, {"ML_CLIENT_ID": "x", "ML_CLIENT_SECRET": "y",
                                          "ML_MATT_WORD": "afiliado", "ML_MATT_TOOL": "999"}),
@@ -496,6 +501,120 @@ class TestRoboCatalogo(BaseRoboML):
         self.assertFalse(self.ler("status.json")["freio"])
 
 
+import mais_vendidos as mvmod  # noqa: E402
+
+
+class FakeVitrine:
+    """Rankings com repetições: o mesmo produto na categoria e na subcategoria, e dois cadastros com o mesmo nome."""
+    def __init__(self):
+        self.consultas = 0
+
+    def mais_vendidos(self, cat):
+        listas = {
+            "MLB1246": ["MLB100", "MLB101", "MLB102", "MLB103", "MLB104", "MLB105"],
+            "MLB1271": ["MLB101", "MLB106", "MLB107"],  # Perfumes: o 101 repete
+        }
+        return [{"id": i, "type": "PRODUCT"} for i in listas.get(cat, [])] + [{"id": "MLBU9", "type": "USER_PRODUCT"}]
+
+    def subcategorias(self, cid):
+        return [{"id": "MLB1271", "name": "Perfumes", "total_items_in_this_category": 900}] if cid == "MLB1246" else []
+
+    def produto(self, pid):
+        self.consultas += 1
+        nomes = {"MLB100": "Perfume Malbec 100 ml", "MLB101": "Batom Matte Vermelho", "MLB102": "Perfume  MALBEC 100ml",
+                 "MLB103": "Perfume Malbec 100 ml", "MLB104": "Kit réplica importada", "MLB105": "Creme sem foto",
+                 "MLB106": "Perfume Malbec 50 ml", "MLB107": "Hidratante inativo"}
+        return {"id": pid, "name": nomes[pid], "status": "inactive" if pid == "MLB107" else "active",
+                "permalink": f"https://www.mercadolivre.com.br/produto/p/{pid}",
+                "pictures": [] if pid == "MLB105" else [{"url": f"http://http2.mlstatic.com/D_{pid}-O.jpg"}],
+                "attributes": [{"id": "BRAND", "value_name": "O Boticário"}]}
+
+
+class TestMaisVendidos(unittest.TestCase):
+    CFG = {"guardiao": REGRAS, "categorias": [{"id": "MLB1246", "nome": "Beleza"}]}
+
+    def test_vitrine_sem_duplicatas_e_com_link_de_afiliado(self):
+        c, cache = FakeVitrine(), {}
+        mv = mvmod.coletar(c, self.CFG, cache, AGORA, [], "afiliado", "999")
+        itens = mv["categorias"][0]["itens"]
+        nomes = [i["titulo"] for i in itens]
+        # 100 e 103 têm o mesmo nome; 102 só muda espaço e maiúsculas: fica um "Malbec 100 ml". O de 50 ml fica.
+        self.assertEqual(nomes, ["Perfume Malbec 100 ml", "Batom Matte Vermelho", "Perfume Malbec 50 ml"])
+        # o 101 entra uma vez só, pela melhor posição: nº 1 em Perfumes (e não nº 2 em Beleza)
+        self.assertEqual([(i["sub"], i["pos"]) for i in itens], [(None, 1), ("Perfumes", 1), ("Perfumes", 2)])
+        for i in itens:
+            self.assertIsNone(g.checar_link(i["link"], exige_afiliado=True))
+            self.assertIn("matt_word=afiliado", i["link"])
+            self.assertTrue(i["foto"].startswith("https://"))
+        self.assertNotIn("preco", itens[0])  # sem preço: nada de inventar
+
+    def test_guarda_os_produtos_e_nao_consulta_de_novo(self):
+        c, cache = FakeVitrine(), {}
+        mvmod.coletar(c, self.CFG, cache, AGORA, [], "afiliado", "999")
+        antes = c.consultas
+        mvmod.coletar(c, self.CFG, cache, AGORA + timedelta(hours=7), [], "afiliado", "999")
+        self.assertEqual(c.consultas, antes)
+
+    def test_sem_codigo_de_afiliado_nao_monta_vitrine(self):
+        mv = mvmod.coletar(FakeVitrine(), self.CFG, {}, AGORA, [], None, None)
+        self.assertEqual(mv["categorias"], [])
+
+    def test_atualiza_no_maximo_a_cada_6_horas(self):
+        feito = {"gerado_em": AGORA.isoformat()}
+        self.assertFalse(mvmod.precisa_atualizar(feito, AGORA + timedelta(hours=5)))
+        self.assertTrue(mvmod.precisa_atualizar(feito, AGORA + timedelta(hours=6)))
+        self.assertTrue(mvmod.precisa_atualizar(feito | {"parcial": True}, AGORA + timedelta(hours=1)))
+        self.assertTrue(mvmod.precisa_atualizar({}, AGORA))
+
+
+class FakeClienteVitrine(FakeClienteSemBusca, FakeVitrine):
+    """Como a conta real hoje: sem busca e sem preço, mas com ranking e dados do catálogo."""
+    def __init__(self, *a, **k):
+        FakeClienteSemBusca.__init__(self, *a, **k)
+        FakeVitrine.__init__(self)
+
+    mais_vendidos = FakeVitrine.mais_vendidos
+    subcategorias = FakeVitrine.subcategorias
+    produto = FakeVitrine.produto
+
+
+class TestRoboVitrine(BaseRoboML):
+    def setUp(self):
+        super().setUp()
+        FakeClienteSemBusca.precos_liberados = False
+        self.p = mock.patch.object(robo, "ClienteML", FakeClienteVitrine)
+        self.p.start()
+        self.cfg = mock.patch.object(robo, "ler", side_effect=self._ler)
+        self.cfg.start()
+
+    def _ler(self, caminho, padrao):
+        if caminho == robo.ARQ_CONFIG:
+            c = json.loads(caminho.read_text(encoding="utf-8"))
+            c["categorias"] = [{"id": "MLB1246", "nome": "Beleza", "comissao": 16}]
+            return c
+        try:
+            return json.loads(Path(caminho).read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            return padrao
+
+    def tearDown(self):
+        self.cfg.stop()
+        self.p.stop()
+        super().tearDown()
+
+    def test_demonstracao_sai_e_entra_a_vitrine_real(self):
+        demo_antes = {"gerado_em": "2026-12-05T21:33+00:00", "modo": "demonstração", "ofertas": [{"id": "DEMO1", "titulo": "Exemplo"}]}
+        (self.raiz / "ofertas.json").write_text(json.dumps(demo_antes))
+        self.assertEqual(robo.main(), 0)
+        ofertas = self.ler("ofertas.json")
+        self.assertEqual((ofertas["modo"], ofertas["ofertas"]), ("real", []))  # nada de produto simulado no ar
+        mv = self.ler("mais_vendidos.json")
+        self.assertEqual(len(mv["categorias"][0]["itens"]), 3)
+        status = self.ler("status.json")
+        self.assertFalse(status["freio"])
+        self.assertEqual(status["mais_vendidos"]["produtos"], 3)
+
+
 class TestClienteML(unittest.TestCase):
     def test_403_e_bloqueio_e_nao_conta_como_erro(self):
         import io
@@ -622,7 +741,7 @@ class TestRoboShopee(unittest.TestCase):
             ("ARQ_HIST", "historico.json"), ("ARQ_OFERTAS", "ofertas.json"), ("ARQ_STATUS", "status.json"),
             ("ARQ_PRECOS", "precos.json"), ("ARQ_CATS", "categorias.json"), ("ARQ_ENCERRADAS", "encerradas.json"),
             ("ARQ_RELACIONADOS", "relacionados.json"), ("ARQ_CONTADOR", "contador.json"),
-            ("ARQ_APRENDIZ", "aprendiz.json"))]
+            ("ARQ_APRENDIZ", "aprendiz.json"), ("ARQ_MV", "mais_vendidos.json"), ("ARQ_PRODUTOS_ML", "produtos_ml.json"))]
         self.patches += [mock.patch.object(robo.sp, "ClienteShopee", FakeShopee),
                          mock.patch.dict(os.environ, {"SHOPEE_APP_ID": "1", "SHOPEE_APP_SECRET": "2"}, clear=True)]
         for p in self.patches:
