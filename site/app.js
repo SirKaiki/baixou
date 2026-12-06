@@ -21,8 +21,8 @@ const qs = o => { const u = new URLSearchParams(); for (const [k, v] of Object.e
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.hasAttribute('data-rm')) t.remove(); }, true);
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
-const porDesc = (a, b) => b.desconto - a.desconto;
-const porNovo = (a, b) => new Date(b.novo_em) - new Date(a.novo_em) || b.desconto - a.desconto;
+const porDesc = (a, b) => SEM_PRECO ? a.rank - b.rank : b.desconto - a.desconto;
+const porNovo = (a, b) => SEM_PRECO ? a.rank - b.rank : new Date(b.novo_em) - new Date(a.novo_em) || b.desconto - a.desconto;
 
 /* ---------- ícones ---------- */
 const IC = {
@@ -102,13 +102,15 @@ aplicarTema(tema);
 temaBtns.forEach(b => b.addEventListener('click', () => aplicarTema(b.dataset.t)));
 
 /* ---------- dados ---------- */
-let MV = [];  // mais vendidos do Mercado Livre (ranking oficial, sem preço)
-const soMV = () => !P.length && MV.length > 0;  // ainda sem ofertas com preço: o site mostra só a vitrine dos mais vendidos
 let P = [], byId = new Map(), CATS = [], MARCAS = [], REL = {quem_viu:{}, populares:[]}, POP = new Map(), precosP = null;
 const vistos = () => ler('baixou-vistos', []).map(id => byId.get(String(id))).filter(Boolean);
 function marcarVisto(id) { const v = ler('baixou-vistos', []).filter(x => x !== id); v.unshift(id); guardar('baixou-vistos', v.slice(0, 16)); }
 let encP = null;
-let DEMO = false;  // modo demonstração: nada de "preço verificado" nem "link de afiliado", que não seriam verdade
+let DEMO = false;
+// Sem ofertas com preço, o site mostra os mais vendidos do Mercado Livre (ranking oficial, sem preço) nos mesmos componentes.
+// Onde iria o preço aparece "Ver preço no Mercado Livre"; o que só faz sentido com preço (faixas, descontos) fica escondido.
+let SEM_PRECO = false;
+const posTxt = p => `${p.rank}º mais vendido em ${p.subcategoria || p.categoria}`;  // modo demonstração: nada de "preço verificado" nem "link de afiliado", que não seriam verdade
 const encerradas = () => encP ??= fetch('data/encerradas.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(d => d.ofertas || []).catch(() => []);
 const precos = () => precosP ??= fetch('data/precos.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
@@ -173,7 +175,7 @@ function avisos() {
   const itens = [];
   const q = quedasFav(); if (q.length) itens.push([`favq:${q.map(x => x.p.id + x.p.preco).join()}`, q.length === 1 ? `Seu favorito baixou: <b>${esc(q[0].p.titulo)}</b> de ${brl(q[0].antes)} por ${brl(q[0].p.preco)}` : `<b>${q.length} favoritos</b> baixaram de preço desde que você salvou`, q.length === 1 ? `?p=${encodeURIComponent(q[0].p.id)}` : '?ver=favoritos']);
   alertasBusca().forEach(a => { const n = P.filter(p => casaBusca(p, a.q) && p.novo_em > a.desde).length; if (n) itens.push([`busca:${a.q}:${n}`, `<b>${n} ${n === 1 ? 'oferta nova' : 'ofertas novas'}</b> para “${esc(a.q)}”`, qs({q:a.q})]); });
-  ler('baixou-voltar', []).forEach(id => { const p = byId.get(id); if (p) itens.push([`volta:${id}`, `Voltou ao ar: <b>${esc(p.titulo)}</b> por ${brl(p.preco)}`, `?p=${encodeURIComponent(id)}`]); });
+  ler('baixou-voltar', []).forEach(id => { const p = byId.get(id); if (p && !p.sp) itens.push([`volta:${id}`, `Voltou ao ar: <b>${esc(p.titulo)}</b> por ${brl(p.preco)}`, `?p=${encodeURIComponent(id)}`]); });
   const fechados = new Set(ler('baixou-avisos-fechados', [])), vis = itens.filter(i => !fechados.has(i[0]));
   const el = $('aviso'); if (!el) return;
   el.hidden = !vis.length; if (!vis.length) return;
@@ -223,13 +225,13 @@ function card(p, opts = {}) {
     <button class="heart" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}">${SVG_HEART}</button>
     <a href="?p=${encodeURIComponent(p.id)}" data-nav>
     <div class="pic" style="${foto ? '' : `background:${e.bg}`}">${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="ph">${icone(p.categoria)}</span>`}
-      <span class="badges"><span class="off">-${p.desconto}%</span>${selo}</span></div>
+      <span class="badges">${p.sp ? `<span class="flag hot">${p.rank}º em ${esc(p.subcategoria || p.categoria)}</span>` : `<span class="off">-${p.desconto}%</span>${selo}`}</span></div>
     <div class="body">
       ${p.marca ? `<span class="brandn">${esc(p.marca)}</span>` : ''}
       <h3 class="name">${esc(p.titulo)}</h3>
-      ${p.preco_cheio ? `<span class="was">${brl(p.preco_cheio)}</span>` : ''}
+      ${p.sp ? `<span class="now sp">Ver preço na loja</span><span class="parc">${esc(posTxt(p))}</span>` : `${p.preco_cheio ? `<span class="was">${brl(p.preco_cheio)}</span>` : ''}
       <span class="now">${brl(p.preco)}</span>
-      ${p.parcelas > 1 ? `<span class="parc">em ${p.parcelas}x de ${brl(p.preco / p.parcelas)}${p.sem_juros ? ' sem juros' : ''}</span>` : '<span class="parc">à vista</span>'}
+      ${p.parcelas > 1 ? `<span class="parc">em ${p.parcelas}x de ${brl(p.preco / p.parcelas)}${p.sem_juros ? ' sem juros' : ''}</span>` : '<span class="parc">à vista</span>'}`}
       <span class="meta">${p.frete_gratis ? '<span class="ship">Frete grátis</span>' : ''}${p.full ? '<span class="full"><svg class="bolt" viewBox="0 0 12 16" aria-hidden="true"><path d="M7 0L0 9h5l-1 7 7-9H6z" fill="currentColor"/></svg>FULL</span>' : ''}${opts.pop && pop && pop.c ? `<span class="pop">${pop.c} ${pop.c === 1 ? 'pessoa foi' : 'pessoas foram'} à loja hoje</span>` : ''}</span>
       <span class="vend">vendido em ${seloLoja(lojaDe(p))}</span>
     </div></a></article>`;
@@ -247,7 +249,7 @@ function rail(id, titulo, itens, link, linkTxt = 'Ver todas', sub = '', opts = {
     <div class="rail" id="${id}" tabindex="0">${itens.map(p => card(p, opts)).join('')}</div></section>`;
 }
 function plates(itens) {
-  return `<div class="plates" aria-hidden="true">${itens.slice(0, 3).map(p => { const f = seguro(p.foto); return `<span class="plate">${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : icone(p.categoria)}<span class="tagp">${brl0(p.preco)}</span></span>`; }).join('')}</div>`;
+  return `<div class="plates" aria-hidden="true">${itens.slice(0, 3).map(p => { const f = seguro(p.foto); return `<span class="plate">${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : icone(p.categoria)}<span class="tagp">${p.sp ? `${p.rank}º` : brl0(p.preco)}</span></span>`; }).join('')}</div>`;
 }
 const slide = c => `<a class="slide ${c.cls}" href="${esc(c.href)}" data-nav data-cls="${c.cls}"><div class="in">
     <div><span class="kick">${esc(c.kick)}</span><h2>${c.titulo}</h2><p>${esc(c.sub)}</p><span class="cta">${esc(c.cta || 'Ver ofertas')} →</span></div>${plates(c.itens)}</div></a>`;
@@ -255,6 +257,11 @@ const slide = c => `<a class="slide ${c.cls}" href="${esc(c.href)}" data-nav dat
 /* ---------- campanhas montadas a partir das ofertas do momento ---------- */
 function campanhas() {
   const cs = {};
+  if (SEM_PRECO) {
+    cs.novas = {cls:'s-blue', kick:'Ranking oficial', titulo:'Os mais vendidos <em>do Mercado Livre</em>', sub:'Os produtos que mais estão vendendo agora, sem repetição.', href:'?ver=todas', cta:'Ver produtos', itens:[...P].sort(porDesc)};
+    [...CATS].sort((a, b) => b.n - a.n).slice(0, 3).forEach((c, i) => { cs['cat' + i] = {cls: ['s-red', 's-black', 's-green'][i], kick: c.nome, titulo:`Mais vendidos <em>em ${esc(c.nome)}</em>`, sub:`Os ${c.n} produtos que mais vendem em ${c.nome.toLowerCase()} no Mercado Livre.`, href: qs({cat:c.nome}), cta:'Ver produtos', itens: P.filter(p => p.categoria === c.nome).sort(porDesc)}; });
+    return cs;
+  }
   const menor = P.filter(p => p.menor_30d).sort(porDesc);
   if (menor.length >= 3) cs.menor = {cls:'s-green', kick:'Comparado com o histórico', titulo:'Menor preço <em>em 30 dias</em>', sub:`${menor.length} produtos no preço mais baixo do mês. Hora de comprar.`, href:'?ver=menor', itens:menor};
   const novas = [...P].sort(porNovo);
@@ -304,10 +311,9 @@ function railAuto(id) {
 /* ---------- página inicial ---------- */
 function viewHome() {
   document.title = 'Baixou: só o que está em promoção de verdade';
-  if (soMV()) return viewMVHome();
   if (!P.length) { $('view').innerHTML = `<div class="wrap" style="padding-block:60px"><div class="empty"><strong>Nenhuma oferta no momento</strong><p>O robô confere as promoções a cada 15 minutos. Volte daqui a pouco.</p></div></div>`; return; }
   const cs = campanhas();
-  const heroC = ['menor', 'novas', 'cat0', 'full', 'ate100'].map(k => cs[k]).filter(Boolean).slice(0, 4);
+  const heroC = (SEM_PRECO ? ['novas', 'cat0', 'cat1', 'cat2'] : ['menor', 'novas', 'cat0', 'full', 'ate100']).map(k => cs[k]).filter(Boolean).slice(0, 4);
   // Cada vitrine prioriza produtos que ainda não apareceram acima, para a página não se repetir
   const usados = new Set();
   const unicos = (lista, n = 14) => { const novos = lista.filter(p => !usados.has(p.id)), r = (novos.length >= 6 ? novos : [...novos, ...lista.filter(p => usados.has(p.id))]).slice(0, n); r.forEach(p => usados.add(p.id)); return r; };
@@ -329,73 +335,31 @@ function viewHome() {
   let h = '';
   h += `<div class="hero"><div class="hero-track" id="ht">${heroC.map(slide).join('')}</div>
     ${heroC.length > 1 ? `<button class="hero-arrow l" type="button" aria-label="Banner anterior">‹</button><button class="hero-arrow r" type="button" aria-label="Próximo banner">›</button><div class="hero-ctl">${heroC.map((c, i) => `<button class="dot" type="button" aria-label="Banner ${i + 1}"><i></i></button>`).join('')}</div>` : ''}</div>`;
-  h += `<div class="perks"><div class="wrap">
+  if (SEM_PRECO) h += `<div class="perks"><div class="wrap">
+    <div class="perk">${PERK.chart}<span><b>Ranking oficial</b>os mais vendidos do Mercado Livre</span></div>
+    <div class="perk">${PERK.clock}<span><b>A cada 6 horas</b>ranking atualizado pelo robô</span></div>
+    <div class="perk">${PERK.shield}<span><b>Compra segura</b>direto na loja</span></div>
+    <div class="perk">${PERK.truck}<span><b>Sem repetição</b>cada produto aparece uma vez</span></div></div></div>`;
+  else h += `<div class="perks"><div class="wrap">
     <div class="perk">${PERK.clock}<span><b>A cada 15 min</b>preços conferidos pelo robô</span></div>
     <div class="perk">${PERK.chart}<span><b>Desconto real</b>comparado com o histórico</span></div>
     <div class="perk">${PERK.shield}<span><b>Compra segura</b>direto na loja</span></div>
     <div class="perk">${PERK.truck}<span><b>Frete grátis</b>em ${nFrete} ${nFrete === 1 ? 'oferta' : 'ofertas'}</span></div></div></div>`;
   if (voce.length) h += rail('r-voce', 'Para você', voce, '?ver=gostos', 'Ajustar', (eg.escolhidas.length ? 'Pelo que você escolheu' : 'Pelo que você viu') + (Gosto.resumo(eg).length && eg.escolhidas.length ? ' e viu' : '') + ' (fica só neste aparelho)');
   else if (eg && !comGosto && !ler('baixou-gosto-pergunta', false) && CATS.length >= 3) h += perguntaGostos();
-  h += rail('r-novas', 'Acabou de baixar', novas, '?ver=novas', 'Ver todas', 'Entraram no site agora há pouco');
-  if (MV.length) h += mvRail('r-mv', 'Mais vendidos no Mercado Livre', mvItens().filter(i => i.pos <= 3).slice(0, 14), '?ver=maisvendidos', 'Ver todos', 'Ranking oficial da loja, sem repetição');
+  h += SEM_PRECO ? rail('r-novas', 'Mais vendidos agora', novas, '?ver=todas', 'Ver todos', 'O ranking oficial do Mercado Livre; o preço você confere na loja')
+    : rail('r-novas', 'Acabou de baixar', novas, '?ver=novas', 'Ver todas', 'Entraram no site agora há pouco');
   if (populares.length >= 6) h += rail('r-pop', 'Mais procurados hoje', unicos(populares), '', '', 'O que mais gente levou para a loja nas últimas 24 horas', {pop:true});
   if (faixas.length >= 2) h += `<section class="sec wrap" aria-labelledby="preco-t"><div class="sec-head"><h2 id="preco-t">Escolha por preço</h2></div><div class="prices">${faixas.map(f => `<a class="ptile" href="${esc(f.href)}" data-nav><span>${f.r}</span><b>${f.v}</b><small>${f.n} ${f.n === 1 ? 'oferta' : 'ofertas'}</small></a>`).join('')}</div></section>`;
-  h += `<section class="sec wrap" aria-labelledby="cats-t"><div class="sec-head"><h2 id="cats-t">Compre por categoria</h2></div><div class="tiles">${CATS.map(tile).join('')}</div></section>`;
+  h += `<section class="sec wrap" aria-labelledby="cats-t"><div class="sec-head"><h2 id="cats-t">${SEM_PRECO ? 'Mais vendidos por categoria' : 'Compre por categoria'}</h2></div><div class="tiles">${CATS.map(tile).join('')}</div></section>`;
   if (vis.length) h += rail('r-vistos', 'Vistos recentemente', vis.slice(0, 12), '', '', 'Continue de onde parou');
   if (cs.menor) h += rail('r-menor', 'Menor preço em 30 dias', unicos(cs.menor.itens), '?ver=menor', 'Ver todas', 'O preço mais baixo que registramos no mês');
-  topCats.forEach((c, i) => { h += rail('r-cat' + i, `Destaques em ${c.nome}`, unicos(P.filter(p => p.categoria === c.nome).sort(porDesc)), qs({cat:c.nome})); });
-  h += rail('r-desc', 'Maiores descontos', unicos([...P].sort(porDesc)), '?ver=descontos');
-  h += `<section class="sec wrap" aria-labelledby="all-t"><div class="sec-head"><h2 id="all-t">Todas as ofertas</h2><div class="arrows"><a href="?ver=todas" data-nav>Ver as ${P.length}</a></div></div><div class="grid">${[...P].sort(porNovo).slice(0, 10).map(p => card(p)).join('')}</div>
-    <div class="more"><a class="btn2" href="?ver=todas" data-nav>Ver todas as ofertas</a></div></section>`;
+  topCats.forEach((c, i) => { h += rail('r-cat' + i, SEM_PRECO ? `Mais vendidos em ${c.nome}` : `Destaques em ${c.nome}`, unicos(P.filter(p => p.categoria === c.nome).sort(porDesc)), qs({cat:c.nome})); });
+  if (!SEM_PRECO) h += rail('r-desc', 'Maiores descontos', unicos([...P].sort(porDesc)), '?ver=descontos');
+  h += `<section class="sec wrap" aria-labelledby="all-t"><div class="sec-head"><h2 id="all-t">${SEM_PRECO ? 'Todos os mais vendidos' : 'Todas as ofertas'}</h2><div class="arrows"><a href="?ver=todas" data-nav>Ver ${SEM_PRECO ? 'os' : 'as'} ${P.length}</a></div></div><div class="grid">${[...P].sort(porNovo).slice(0, 10).map(p => card(p)).join('')}</div>
+    <div class="more"><a class="btn2" href="?ver=todas" data-nav>${SEM_PRECO ? 'Ver todos os mais vendidos' : 'Ver todas as ofertas'}</a></div></section>`;
   $('view').innerHTML = h;
   heroInit(); railAuto('r-novas');
-}
-
-/* ---------- mais vendidos do Mercado Livre (ranking oficial, sem preço) ---------- */
-// O Mercado Livre não libera o preço para o robô; libera o ranking dos mais vendidos e os dados do produto.
-// Por isso aqui não há preço nem desconto: o botão leva ao produto na loja (link de afiliado), onde está o preço do momento.
-const ML_LINK = /^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br\/[^\s"'<>\\]*$/i;
-function mvCard(i) {
-  const e = estilo(i.cat), f = seguro(i.foto);
-  return `<article class="card mv"><a href="${esc(i.link)}" target="_blank" rel="nofollow sponsored noopener">
-    <div class="pic" style="${f ? '' : `background:${e.bg}`}">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="ph">${icone(i.cat)}</span>`}
-      <span class="badges"><span class="rk">${i.pos}º mais vendido · ${esc(i.sub || i.cat)}</span></span></div>
-    <div class="body">
-      ${i.marca ? `<span class="brandn">${esc(i.marca)}</span>` : ''}
-      <h3 class="name">${esc(i.titulo)}</h3>
-      <span class="mvcta">Ver preço no Mercado Livre ↗</span>
-      <span class="vend">link de afiliado · ${seloLoja('Mercado Livre')}</span>
-    </div></a></article>`;
-}
-function mvRail(id, titulo, itens, link, linkTxt, sub = '') {
-  if (!itens.length) return '';
-  return `<section class="sec wrap" aria-labelledby="${id}-t"><div class="sec-head"><h2 id="${id}-t">${esc(titulo)}${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</h2>${link ? `<div class="arrows"><a href="${esc(link)}" data-nav>${esc(linkTxt)}</a></div>` : ''}</div>
-    <div class="rail" id="${id}" tabindex="0">${itens.map(mvCard).join('')}</div></section>`;
-}
-const mvItens = () => MV.flatMap(c => c.itens.map(i => ({...i, cat: c.nome})));
-const mvSubs = cat => { const m = new Map(); mvItens().forEach(i => { if (i.cat === cat && i.sub) m.set(i.sub, (m.get(i.sub) || 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); };
-const MV_AVISO = '<p class="mvaff">Ranking oficial do Mercado Livre, atualizado pelo nosso robô. O preço muda o tempo todo: confira na loja antes de comprar. Somos afiliados do Mercado Livre e podemos receber uma comissão pelas compras feitas pelos nossos links, sem custo extra para você.</p>';
-function viewMVHome() {
-  document.title = 'Baixou: os mais vendidos do Mercado Livre';
-  let h = `<section class="mvintro"><div class="wrap"><h1>Os mais vendidos do Mercado Livre</h1>
-    <p>Os produtos que mais estão vendendo agora em cada categoria, sem repetição.</p>${MV_AVISO}</div></section>`;
-  MV.forEach((c, k) => { h += mvRail('mv' + k, c.nome, c.itens.slice(0, 14).map(i => ({...i, cat: c.nome})), qs({ver: 'maisvendidos', cat: c.nome}), `Ver os ${c.itens.length}`); });
-  $('view').innerHTML = h;
-}
-function viewMV(ps) {
-  const cat = ps.get('cat') || '', sub = ps.get('sub') || '', q = (ps.get('q') || '').trim();
-  let itens = mvItens();
-  if (cat) itens = itens.filter(i => i.cat === cat);
-  if (sub) itens = itens.filter(i => i.sub === sub);
-  if (q) { const ws = norm(q).split(/\s+/).filter(Boolean); itens = itens.filter(i => ws.every(w => norm(`${i.titulo} ${i.marca || ''} ${i.cat} ${i.sub || ''}`).includes(w))); }
-  const titulo = q ? `Busca: “${q}”` : sub || (cat ? `Mais vendidos em ${cat}` : 'Os mais vendidos do Mercado Livre');
-  document.title = `${q ? 'Busca: ' + q : sub || cat || 'Mais vendidos'} · Baixou`;
-  const subs = cat ? mvSubs(cat) : [];
-  const chips = cat && subs.length ? `<nav class="mvchips" aria-label="Subcategorias"><a href="${esc(qs({ver: 'maisvendidos', cat}))}" data-nav${sub ? '' : ' aria-current="page"'}>Tudo</a>${subs.map(([s]) => `<a href="${esc(qs({ver: 'maisvendidos', cat, sub: s}))}" data-nav${s === sub ? ' aria-current="page"' : ''}>${esc(s)}</a>`).join('')}</nav>`
-    : !cat ? `<nav class="mvchips" aria-label="Categorias">${MV.map(c => `<a href="${esc(qs({ver: 'maisvendidos', cat: c.nome}))}" data-nav>${esc(c.nome)}</a>`).join('')}</nav>` : '';
-  $('view').innerHTML = `<div class="lhead"><div class="wrap"><div class="crumbs"><a href="./" data-nav>Início</a>${cat ? ` › <a href="${esc(qs({ver: 'maisvendidos', cat}))}" data-nav>${esc(cat)}</a>` : ''}</div>
-    <h1>${esc(titulo)}</h1>${MV_AVISO}${chips}</div></div>
-    <div class="wrap" style="padding-block:20px 40px"><div class="grid">${itens.length ? itens.map(mvCard).join('') : `<div class="empty"><strong>Nada encontrado</strong><p>Tente outra palavra ou veja todos os mais vendidos.</p><a class="btn2" href="?ver=maisvendidos" data-nav>Ver todos</a></div>`}</div></div>`;
 }
 
 /* ---------- listagem com filtros ---------- */
@@ -434,21 +398,21 @@ function viewLista(ps) {
     faixa: FAIXAS.some(f => f[0] === ps.get('preco')) ? ps.get('preco') : '', min, max,
     disc: DESCONTOS.includes(+ps.get('desc')) ? +ps.get('desc') : 0,
     frete: !!v.frete || ps.get('frete') === '1', full: !!v.full || ps.get('full') === '1', low: !!v.low || ps.get('menor') === '1',
-    sort: ['new', 'disc', 'low', 'high'].includes(ps.get('ordem')) ? ps.get('ordem') : v.sort || (ps.get('q') ? 'disc' : 'new'),
+    sort: SEM_PRECO ? 'new' : ['new', 'disc', 'low', 'high'].includes(ps.get('ordem')) ? ps.get('ordem') : v.sort || (ps.get('q') ? 'disc' : 'new'),
     pagina: Math.max(1, parseInt(ps.get('pagina'), 10) || 1), ui: {open: new Set(['sub', 'marca', 'loja', 'preco', 'entrega']), more: new Set(), mq: ''},
   };
   if (L.catFixa && !CATS.some(c => c.nome === L.catFixa)) L.catFixa = '';
   if (!L.catFixa) L.ui.open.add('cat');
   const marcaUnica = !L.catFixa && !L.q && L.marcas.size === 1 && !ver ? [...L.marcas][0] : '';
   const titulo = L.q ? `“${L.q}”` : L.catFixa || marcaUnica || (max && !ver && !min ? `Tudo até R$ ${max}` : v.t || 'Ofertas');
-  const desc = L.q ? 'Resultados da busca' : L.catFixa ? `Ofertas selecionadas em ${L.catFixa.toLowerCase()}.` : marcaUnica ? `Ofertas da marca ${marcaUnica}.` : (max && !ver ? 'Ofertas que cabem no bolso.' : v.d || '');
+  const desc = L.q ? 'Resultados da busca' : L.catFixa ? (SEM_PRECO ? `Os mais vendidos em ${L.catFixa.toLowerCase()} no Mercado Livre. O preço você confere na loja.` : `Ofertas selecionadas em ${L.catFixa.toLowerCase()}.`) : marcaUnica ? `${SEM_PRECO ? 'Mais vendidos' : 'Ofertas'} da marca ${marcaUnica}.` : (max && !ver ? 'Ofertas que cabem no bolso.' : v.d || '');
   document.title = `${L.q ? 'Busca: ' + L.q : titulo} | Baixou`;
   $('view').innerHTML = `<div class="lhead"><div class="wrap"><div class="crumbs"><a href="./" data-nav>Início</a> › ${esc(L.q ? 'Busca' : titulo)}</div><h1>${esc(titulo)}</h1>${desc ? `<p>${esc(desc)}</p>` : ''}${L.q ? `<button type="button" class="alertbtn" id="alertbtn" aria-pressed="${alertasBusca().some(a => norm(a.q) === norm(L.q))}"></button>` : ''}${L.fav ? resumoFavs() : ''}</div></div>
   <div class="wrap lmain">
     <aside id="faside" aria-label="Filtros"><div class="fp-head"><b>Filtrar</b><button type="button" data-fclose aria-label="Fechar filtros">×</button></div><div class="fpanel" id="fpanel"></div><div class="fp-foot"><button class="lim" type="button" data-flimpar>Limpar</button><button class="ver" type="button" data-fclose id="fver">Ver ofertas</button></div></aside>
     <section aria-live="polite">
-      <div class="fbar"><button type="button" id="fopen">Filtrar <em id="fcount" hidden></em></button><select id="sort2" aria-label="Ordenar"><option value="new">Mais recentes</option><option value="disc">Maior desconto</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></div>
-      <div class="bar"><b id="cnt"></b><label for="sort">Ordenar <select id="sort"><option value="new">Mais recentes</option><option value="disc">Maior desconto</option><option value="low">Menor preço</option><option value="high">Maior preço</option></select></label></div>
+      <div class="fbar"><button type="button" id="fopen">Filtrar <em id="fcount" hidden></em></button><select id="sort2" aria-label="Ordenar">${SEM_PRECO ? '<option value="new">Mais vendidos</option>' : '<option value="new">Mais recentes</option><option value="disc">Maior desconto</option><option value="low">Menor preço</option><option value="high">Maior preço</option>'}</select></div>
+      <div class="bar"><b id="cnt"></b><label for="sort">Ordenar <select id="sort">${SEM_PRECO ? '<option value="new">Mais vendidos</option>' : '<option value="new">Mais recentes</option><option value="disc">Maior desconto</option><option value="low">Menor preço</option><option value="high">Maior preço</option>'}</select></label></div>
       <div class="active" id="active"></div><div class="grid" id="grid"></div>
       <nav class="pager" id="pager" aria-label="Páginas"></nav><p class="pg-info" id="moret"></p>
     </section></div>`;
@@ -491,7 +455,7 @@ function resumoFavs() {
     + (al.length ? `<div class="alist"><b>Seus alertas de busca</b>${al.map(a => `<span><a href="${esc(qs({q:a.q}))}" data-nav>${esc(a.q)}</a><button type="button" data-rmalerta="${esc(a.q)}" aria-label="Remover alerta ${esc(a.q)}">×</button></span>`).join('')}</div>` : '')
     + '<p class="anota">Favoritos e alertas ficam salvos neste navegador. Quando algo baixar ou aparecer, avisamos no topo do site.</p>';
 }
-function pintarAlertaBtn() { const b = $('alertbtn'); if (!b) return; const on = b.getAttribute('aria-pressed') === 'true'; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${on ? 'Alerta criado para esta busca' : 'Me avise de novas ofertas desta busca'}`; }
+function pintarAlertaBtn() { const b = $('alertbtn'); if (!b) return; const on = b.getAttribute('aria-pressed') === 'true'; b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0" fill="${on ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${on ? 'Alerta criado para esta busca' : (SEM_PRECO ? 'Me avise de novos produtos desta busca' : 'Me avise de novas ofertas desta busca')}`; }
 function abrirFiltros(on) {
   $('faside').classList.toggle('open', on); $('scrim').hidden = !on;
   requestAnimationFrame(() => $('scrim').classList.toggle('on', on));
@@ -543,6 +507,7 @@ function painel() {
   if (subs.length) h += faceta('sub', L.catFixa ? `Tipo de produto` : 'Subcategoria', opcoes('subs', subs, 8), L.subs.size);
   const marcas = ord(comSel(contar('marcas', p => p.marca), L.marcas), L.marcas);
   if (marcas.length) h += faceta('marca', 'Marca', `${marcas.length > 8 ? `<input class="fsearch" id="fmq" type="search" placeholder="Buscar marca" aria-label="Buscar marca" value="${esc(L.ui.mq)}">` : ''}${opcoes('marcas', marcas, 8)}`, L.marcas.size);
+  if (!SEM_PRECO) {  // preço, desconto e entrega só existem nas ofertas com preço
   const cf = contar('faixa', p => FAIXAS.find(f => naFaixa(p, f))?.[0]);
   h += faceta('preco', 'Preço', FAIXAS.map(([k, l]) => `<label class="fopt${cf.get(k) ? '' : ' zero'}"><input type="checkbox" data-f="faixa" value="${k}"${L.faixa === k ? ' checked' : ''}><span>${l}</span><small>${cf.get(k) || 0}</small></label>`).join('')
     + `<div class="fprice"><input id="fmin" inputmode="numeric" placeholder="Mín." aria-label="Preço mínimo" value="${esc(L.min)}"><input id="fmax" inputmode="numeric" placeholder="Máx." aria-label="Preço máximo" value="${esc(L.max)}"><button type="button" data-faplicar>Ok</button></div>`, L.faixa || L.min || L.max ? 1 : 0);
@@ -551,6 +516,7 @@ function painel() {
   const nb = (f, fn) => P.filter(p => passa(p, f) && fn(p)).length;
   h += faceta('entrega', 'Entrega e preço', [['frete', 'Frete grátis', p => p.frete_gratis], ['full', 'Entrega Full', p => p.full], ['low', 'Menor preço em 30 dias', p => p.menor_30d]]
     .map(([f, l, fn]) => { const n = nb(f, fn); return `<label class="fopt${n ? '' : ' zero'}"><input type="checkbox" data-f="${f}"${L[f] ? ' checked' : ''}><span>${l}</span><small>${n}</small></label>`; }).join(''), [L.frete, L.full, L.low].filter(Boolean).length);
+  }
   const lojas = ord(comSel(contar('lojas', lojaDe), L.lojas), L.lojas);
   if (lojas.length > 1 || L.lojas.size) h += faceta('loja', 'Loja', opcoes('lojas', lojas, 8), L.lojas.size);
   const fp = $('fpanel'), y = fp.scrollTop, foco = document.activeElement && document.activeElement.id === 'fmq';
@@ -560,7 +526,7 @@ function painel() {
 }
 function syncLista() {
   const u = {cat:L.catFixa, q:L.q, ver:L.ver !== 'todas' ? L.ver : '', sub:[...L.subs].join(','), marca:[...L.marcas].join(','), loja:[...L.lojas].join(','), preco:L.faixa, min:L.min, max:L.max, desc:L.disc || '',
-    frete: L.frete && !VITRINES[L.ver]?.frete ? 1 : '', full: L.full && !VITRINES[L.ver]?.full ? 1 : '', menor: L.low && !VITRINES[L.ver]?.low ? 1 : '', ordem: L.sort !== (VITRINES[L.ver]?.sort || (L.q ? 'disc' : 'new')) ? L.sort : '', pagina: L.pagina > 1 ? L.pagina : ''};
+    frete: L.frete && !VITRINES[L.ver]?.frete ? 1 : '', full: L.full && !VITRINES[L.ver]?.full ? 1 : '', menor: L.low && !VITRINES[L.ver]?.low ? 1 : '', ordem: !SEM_PRECO && L.sort !== (VITRINES[L.ver]?.sort || (L.q ? 'disc' : 'new')) ? L.sort : '', pagina: L.pagina > 1 ? L.pagina : ''};
   const url = qs(u); try { history.replaceState(null, '', url === './' ? '?ver=todas' : url); } catch (e) {}
 }
 function listar(reset = true) {
@@ -569,14 +535,15 @@ function listar(reset = true) {
   const r = P.filter(p => passa(p, '')).sort(by), paginas = Math.max(1, Math.ceil(r.length / PAGE));
   L.pagina = Math.min(L.pagina, paginas);
   const ini = (L.pagina - 1) * PAGE, vis = r.slice(ini, ini + PAGE);
-  $('cnt').textContent = r.length + (r.length === 1 ? ' oferta' : ' ofertas');
-  $('fver').textContent = `Ver ${r.length} ${r.length === 1 ? 'oferta' : 'ofertas'}`;
+  const pal = SEM_PRECO ? ['produto', 'produtos'] : ['oferta', 'ofertas'], pl = n => pal[n === 1 ? 0 : 1];
+  $('cnt').textContent = `${r.length} ${pl(r.length)}`;
+  $('fver').textContent = `Ver ${r.length} ${pl(r.length)}`;
   $('grid').innerHTML = vis.length ? comAnuncios(vis, r.length) : L.fav && !favs().size
     ? `<div class="empty"><strong>Nenhum favorito ainda</strong><p>Toque no coração de uma oferta para salvá-la aqui.</p><a class="btn2" href="./" data-nav>Ver ofertas</a></div>`
     : `<div class="empty"><strong>Nenhuma oferta com esses filtros</strong><p>Tire algum filtro ou tente outra busca.</p><button class="btn2" type="button" data-x="tudo">Limpar filtros</button></div>`;
   fallbackImgs($('grid'));
   $('pager').innerHTML = paginador(L.pagina, paginas);
-  $('moret').textContent = r.length > PAGE ? `Mostrando ${ini + 1}–${ini + vis.length} de ${r.length} ofertas` : '';
+  $('moret').textContent = r.length > PAGE ? `Mostrando ${ini + 1}–${ini + vis.length} de ${r.length} ${pl(r.length)}` : '';
   const a = [];
   L.cats.forEach(c => a.push(['cats|' + c, c]));
   L.subs.forEach(c => a.push(['subs|' + c, c]));
@@ -609,6 +576,7 @@ function adHTML(a, i) {
     <div class="fa-itens">${a.itens.slice(0, 3).map(p => { const f = seguro(p.foto); return `<a href="?p=${encodeURIComponent(p.id)}" data-nav aria-label="${esc(p.titulo)} por ${brl(p.preco)}"><span class="fa-foto">${f ? `<img src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icone(p.categoria)}</span><b>${brl0(p.preco)}</b><i>-${p.desconto}%</i></a>`; }).join('')}</div></section>`;
 }
 function anunciosFeed(resultado) {
+  if (SEM_PRECO) return [];
   const ads = [], noFeed = new Set(resultado.slice(0, 8).map(p => p.id)), fora = p => !noFeed.has(p.id);
   const freq = {}; resultado.forEach(p => freq[p.categoria] = (freq[p.categoria] || 0) + 1);
   const catBase = L.catFixa || Object.entries(freq).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
@@ -644,7 +612,7 @@ function parecidos(p, excluir) {
   const palavras = new Set(norm(p.titulo).split(/[^a-z0-9]+/).filter(w => w.length >= 3));
   return P.filter(x => x.id !== p.id && !excluir.has(x.id)).map(x => {
     const comuns = norm(x.titulo).split(/[^a-z0-9]+/).filter(w => palavras.has(w)).length;
-    const preco = 1 - Math.min(1, Math.abs(Math.log(x.preco / p.preco)));
+    const preco = p.sp || x.sp ? (x.subcategoria && x.subcategoria === p.subcategoria ? 1 : 0) : 1 - Math.min(1, Math.abs(Math.log(x.preco / p.preco)));
     return {x, s: (x.categoria === p.categoria ? 3 : 0) + comuns * 1.5 + preco + x.desconto / 100};
   }).sort((a, b) => b.s - a.s).slice(0, 14).map(o => o.x);
 }
@@ -658,6 +626,7 @@ function viewProduto(id) {
     return;
   }
   marcarVisto(p.id); evento('v', p.id); aprender(e => Gosto.registrar(e, p, 'ver'));
+  if (p.sp) return viewProdutoSP(p);
   document.title = DEMO ? `${p.titulo} (exemplo) | Baixou` : `${p.titulo} por ${brl(p.preco)} | Baixou`;
   const fotos = [...new Set([...(p.fotos || []), p.foto].map(seguro).filter(Boolean))].slice(0, 5);
   const link = seguro(p.link) || '#';
@@ -717,6 +686,46 @@ function viewProduto(id) {
   ld({'@context': 'https://schema.org/', '@type': 'Product', name: p.titulo, image: fotos, category: p.categoria, ...(p.marca ? {brand: {'@type': 'Brand', name: p.marca}} : {}),
     offers: {'@type': 'Offer', url: location.href, price: p.preco.toFixed(2), priceCurrency: 'BRL', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: {'@type': 'Organization', name: p.loja || 'Mercado Livre'}}});
   precos().then(todos => grafico(p, todos[p.id] || []));
+}
+function viewProdutoSP(p) {
+  document.title = `${p.titulo} | Baixou`;
+  const fotos = [...new Set([...(p.fotos || []), p.foto].map(seguro).filter(Boolean))].slice(0, 5);
+  const link = seguro(p.link) || '#';
+  const e = estilo(p.categoria), fav = favs().has(p.id);
+  const daMarca = p.marca ? P.filter(x => x.marca === p.marca && x.id !== p.id).sort(porDesc) : [];
+  const vis = vistos().filter(x => x.id !== p.id);
+  $('view').innerHTML = `<div class="wrap"><div class="crumbs" style="padding-top:18px"><a href="./" data-nav>Início</a> › <a href="${esc(qs({cat:p.categoria}))}" data-nav>${esc(p.categoria)}</a>${p.subcategoria ? ` › <a href="${esc(qs({cat:p.categoria, sub:p.subcategoria}))}" data-nav>${esc(p.subcategoria)}</a>` : ''}</div>
+  <div class="pmain">
+    <div class="gal one">
+      <div class="big" style="${fotos.length ? '' : `background:${e.bg}`}">${fotos.length ? `<img id="bigimg" src="${esc(fotos[0])}" alt="${esc(p.titulo)}" referrerpolicy="no-referrer">` : `<span class="ph">${icone(p.categoria)}</span>`}
+        <span class="badges"><span class="flag hot">${p.rank}º em ${esc(p.subcategoria || p.categoria)}</span></span>
+        <button class="heart" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}">${SVG_HEART}</button></div>
+    </div>
+    <div class="info">
+      <div class="tags">${seloLoja(lojaDe(p), true)}</div>
+      ${p.marca ? `<span class="brandn">${esc(p.marca)}</span>` : ''}
+      <h1>${esc(p.titulo)}</h1>
+      <div class="pbox">
+        <div class="row"><span class="now sp">${esc(posTxt(p))}</span></div>
+        <a class="buy" id="buy" href="${esc(link)}" target="_blank" rel="nofollow sponsored noopener" data-buy="${esc(p.id)}">Ver preço ${esc(naLoja(lojaDe(p)))} ↗</a>
+        <button class="share" type="button" data-share="${esc(p.id)}">${SVG_SHARE} Compartilhar</button>
+        <p class="aff"><b>Link de afiliado</b> O Baixou pode receber uma comissão se você comprar por este link, sem custo extra para você. <a href="privacidade.html#afiliado">Saiba mais</a></p>
+        <p class="note">Posição no ranking oficial de mais vendidos ${esc(naLoja(lojaDe(p)))}, conferida ${ago(p.novo_em)}. O preço e o estoque você confere na loja.</p>
+      </div>
+      <ul class="trust"><li>Entre os mais vendidos ${esc(naLoja(lojaDe(p)))}</li><li>Sem repetição: cada produto aparece uma vez no Baixou</li><li>Pagamento, entrega e garantia direto com a loja</li></ul>
+      ${canaisHTML()}
+    </div>
+  </div></div>
+  ${rail('r-par', 'Parecidos com este', parecidos(p, new Set()), qs({cat:p.categoria}), 'Ver categoria')}
+  ${daMarca.length >= 3 ? rail('r-marca', `Mais de ${p.marca}`, daMarca.slice(0, 14), qs({marca:p.marca}), 'Ver marca') : ''}
+  ${vis.length ? rail('r-vistos', 'Vistos recentemente', vis.slice(0, 12)) : ''}`;
+  $('bigimg')?.addEventListener('error', function () { const box = this.parentElement; box.style.background = e.bg; this.outerHTML = `<span class="ph">${icone(p.categoria)}</span>`; }, {once:true});
+  const bar = $('buybar');
+  bar.innerHTML = `<div class="p"><b>${p.rank}º mais vendido</b><small>link de afiliado</small></div><a href="${esc(link)}" target="_blank" rel="nofollow sponsored noopener" data-buy="${esc(p.id)}">Ver preço ↗</a>`;
+  const btn = $('buy');
+  obsBuy = () => { const on = btn.getBoundingClientRect().bottom < 0; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); document.body.classList.toggle('has-buybar', on); };
+  addEventListener('scroll', obsBuy, {passive:true});
+  ld({'@context': 'https://schema.org/', '@type': 'Product', name: p.titulo, image: fotos, category: p.categoria, ...(p.marca ? {brand: {'@type': 'Brand', name: p.marca}} : {})});
 }
 /* Veredito do preço, no estilo dos sites de promoção: compara o preço de hoje com o histórico que o robô guardou */
 function viewEncerrada(o) {
@@ -799,7 +808,7 @@ function bolha(cat) {
   const t = topDe(cat).find(p => seguro(p.foto)); return `<span class="bub">${t ? `<img src="${esc(seguro(t.foto))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icone(cat)}</span>`;
 }
 function tile(c) {
-  const qtd = `${c.n} ${c.n === 1 ? 'oferta' : 'ofertas'}`, href = esc(qs({cat:c.nome}));
+  const qtd = SEM_PRECO ? `${c.n} ${c.n === 1 ? 'produto' : 'produtos'}` : `${c.n} ${c.n === 1 ? 'oferta' : 'ofertas'}`, href = esc(qs({cat:c.nome}));
   if (!CAT_FOTO[c.nome]) { const e = estilo(c.nome); return `<a class="tile" href="${href}" data-nav style="background:${e.bg}">${bolha(c.nome)}<b>${esc(c.nome)}</b><small>${qtd}</small></a>`; }
   return `<a class="tile tsolid" href="${href}" data-nav style="background:${CAT_FOTO[c.nome].bg}"><span class="tph">${fotoImg(c.nome, 480)}</span><span class="ttx"><b>${esc(c.nome)}</b><small>${qtd} <i aria-hidden="true">→</i></small></span></a>`;
 }
@@ -807,27 +816,15 @@ function tile(c) {
 const ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
 const ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function montarMenus() {
-  if (soMV()) return montarMenusMV();
   const top5 = [...CATS].sort((x, y) => y.n - x.n).slice(0, 4);
-  $('nav').innerHTML = `<button class="all" type="button" id="allBtn" aria-expanded="false" aria-controls="mega"><i class="i-menu">${ICON_MENU}</i><i class="i-x">${ICON_X}</i><span>Todas as categorias</span></button><a class="hot" href="?ver=menor" data-nav data-k="ver:menor">Menor preço</a><a href="?ver=novas" data-nav data-k="ver:novas">Acabou de baixar</a>`
+  $('nav').innerHTML = `<button class="all" type="button" id="allBtn" aria-expanded="false" aria-controls="mega"><i class="i-menu">${ICON_MENU}</i><i class="i-x">${ICON_X}</i><span>Todas as categorias</span></button>${SEM_PRECO ? '<a class="hot" href="?ver=todas" data-nav data-k="ver:todas">Mais vendidos</a>' : '<a class="hot" href="?ver=menor" data-nav data-k="ver:menor">Menor preço</a><a href="?ver=novas" data-nav data-k="ver:novas">Acabou de baixar</a>'}`
     + top5.map(c => `<a href="${esc(qs({cat:c.nome}))}" data-nav data-k="cat:${esc(c.nome)}" data-mega="${esc(c.nome)}">${esc(c.nome)}</a>`).join('');
   $('allBtn').addEventListener('click', () => megaAtual ? fecharMega(true) : abrirMega(top5[0]?.nome || CATS[0]?.nome));
   $('drawer').innerHTML = `<div class="dhead"><b class="flogo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6" fill="#ffd000"/><path d="M11.00 1.00 L16.60 1.00 L13.08 7.40 L17.88 7.40 L14.47 13.60 L18.00 13.60 L12.00 23.00 L6.00 13.60 L8.87 13.60 L10.52 10.60 L5.72 10.60Z" transform="translate(12 12) scale(.8) translate(-12 -12)" fill="#111"/></svg>baixou</b><button type="button" data-dclose aria-label="Fechar menu">×</button></div>
     <div class="dcards">${[...CATS].sort((x, y) => y.n - x.n).map(c => `<a class="mcard" href="${esc(qs({cat:c.nome}))}" data-nav>${bolha(c.nome)}${esc(c.nome)}</a>`).join('')}</div>
-    <nav class="dlinks"><a href="./" data-nav>Destaques</a><a class="hot" href="?ver=menor" data-nav>Menor preço em 30 dias</a><a href="?ver=novas" data-nav>Acabou de baixar</a><a href="?ver=favoritos" data-nav>Meus favoritos</a><a href="?ver=todas" data-nav>Todas as ofertas</a></nav>
+    <nav class="dlinks"><a href="./" data-nav>Destaques</a>${SEM_PRECO ? '<a class="hot" href="?ver=todas" data-nav>Todos os mais vendidos</a>' : '<a class="hot" href="?ver=menor" data-nav>Menor preço em 30 dias</a><a href="?ver=novas" data-nav>Acabou de baixar</a>'}<a href="?ver=favoritos" data-nav>Meus favoritos</a><a href="?ver=todas" data-nav>Todas as ofertas</a></nav>
     ${CATS.map((c, i) => { const subs = subsDe(c.nome); return `<div class="dcat"><button type="button" aria-expanded="false" aria-controls="dsub${i}"><span>${esc(c.nome)}</span><i aria-hidden="true">+</i></button>
       <div class="dsub" id="dsub${i}" hidden>${subs.map(([s, n]) => `<a href="${esc(qs({cat:c.nome, sub:s}))}" data-nav>${esc(s)} <small>${n}</small></a>`).join('')}<a class="all" href="${esc(qs({cat:c.nome}))}" data-nav>Ver tudo de ${esc(c.nome)} <small>${c.n}</small></a></div></div>`; }).join('')}`;
-  falhasDeFoto($('drawer'));
-  setasBorda(document.querySelector('header')); setasBorda($('drawer'));
-}
-function montarMenusMV() {
-  const link = c => esc(qs({ver: 'maisvendidos', cat: c.nome}));
-  $('nav').innerHTML = `<a class="hot" href="?ver=maisvendidos" data-nav data-k="ver:maisvendidos">Mais vendidos</a>` + CATS.map(c => `<a href="${link(c)}" data-nav data-k="cat:${esc(c.nome)}">${esc(c.nome)}</a>`).join('');
-  $('drawer').innerHTML = `<div class="dhead"><b class="flogo">baixou</b><button type="button" data-dclose aria-label="Fechar menu">×</button></div>
-    <div class="dcards">${CATS.map(c => `<a class="mcard" href="${link(c)}" data-nav>${bolha(c.nome)}${esc(c.nome)}</a>`).join('')}</div>
-    <nav class="dlinks"><a href="./" data-nav>Início</a><a class="hot" href="?ver=maisvendidos" data-nav>Todos os mais vendidos</a></nav>
-    ${CATS.map((c, i) => { const subs = mvSubs(c.nome); return `<div class="dcat"><button type="button" aria-expanded="false" aria-controls="dsub${i}"><span>${esc(c.nome)}</span><i aria-hidden="true">+</i></button>
-      <div class="dsub" id="dsub${i}" hidden>${subs.map(([s, n]) => `<a href="${esc(qs({ver: 'maisvendidos', cat: c.nome, sub: s}))}" data-nav>${esc(s)} <small>${n}</small></a>`).join('')}<a class="all" href="${link(c)}" data-nav>Ver tudo de ${esc(c.nome)} <small>${c.n}</small></a></div></div>`; }).join('')}`;
   falhasDeFoto($('drawer'));
   setasBorda(document.querySelector('header')); setasBorda($('drawer'));
 }
@@ -835,6 +832,14 @@ const falhasDeFoto = root => root.querySelectorAll('.bub img, .mbanner img').for
 let megaAtual = null, megaT = 0;
 function colunas(cat) {
   const c = CATS.find(x => x.nome === cat); if (!c) return '';
+  if (SEM_PRECO) {
+    const subs = subsDe(cat).slice(0, 8), marcas = marcasDe(cat).slice(0, 9), top = topDe(cat)[0], f = top && seguro(top.foto);
+    return `<div class="mcols">
+    <div class="mcol"><h4>${esc(cat)}</h4><ul class="mlist">${subs.map(([s]) => `<li><a href="${esc(qs({cat, sub:s}))}" data-nav>${esc(s)}</a></li>`).join('')}<li><a class="vt" href="${esc(qs({cat}))}" data-nav>Ver tudo de ${esc(cat)}</a></li></ul></div>
+    <div class="mcol"><h4>Marcas</h4><ul class="mlist">${marcas.length ? marcas.map(([m]) => `<li><a href="${esc(qs({cat, marca:m}))}" data-nav>${esc(m)}</a></li>`).join('') : '<li><a href="' + esc(qs({cat})) + '" data-nav>Todas as marcas</a></li>'}</ul></div>
+    ${top ? `<a class="mbanner ${['s-green', 's-blue', 's-red', 's-black'][CATS.indexOf(c) % 4]}" href="${esc(qs({cat}))}" data-nav><span class="bimg"><span>${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : icone(cat)}</span></span><b>Mais vendidos</b><small>em ${esc(cat.toLowerCase())}</small><i>ver produtos</i></a>` : ''}
+  </div>`;
+  }
   const subs = subsDe(cat).slice(0, 8), marcas = marcasDe(cat).slice(0, 9), itens = P.filter(p => p.categoria === cat);
   const faixas = [50, 100, 200, 500].map(m => [m, itens.filter(p => p.preco <= m).length]).filter(([, n]) => n);
   const top = topDe(cat)[0], f = top && seguro(top.foto);
@@ -908,7 +913,7 @@ function montarPromo() {
     nFrete ? {h:`<b>Frete grátis</b> em ${nFrete} ${nFrete === 1 ? 'oferta' : 'ofertas'} agora`, u:'?ver=full'} : null,
     DEMO ? null : {h:'Preços conferidos <b>a cada 15 minutos</b>', u:'?ver=novas'},
   ].filter(Boolean);
-  if (soMV()) msgs.splice(0, msgs.length, {h:'<b>Os mais vendidos do Mercado Livre</b>, atualizados pelo nosso robô', u:'?ver=maisvendidos'});
+  if (SEM_PRECO) msgs.splice(0, msgs.length, {h:'<b>Os mais vendidos do Mercado Livre</b>, atualizados a cada 6 horas', u:'?ver=todas'});
   const mostrar = () => { const m = msgs[promoK % msgs.length]; $('ann').innerHTML = m.h; $('promoLink').setAttribute('href', m.u); };
   mostrar();
   if (!reduz && msgs.length > 1) promoTimer = setInterval(() => { if (!document.hidden) { promoK++; mostrar(); } }, 5000);
@@ -977,7 +982,6 @@ function rota() {
   if (ps.get('oferta')) history.replaceState(null, '', qs({p:id}));
   if (id) viewProduto(id);
   else if (ps.get('ver') === 'gostos') viewGostos();
-  else if (ps.get('ver') === 'maisvendidos' || (soMV() && ['cat', 'q', 'sub', 'ver'].some(k => ps.get(k)))) viewMV(ps);
   else if (['cat', 'q', 'ver', 'marca', 'loja', 'sub', 'max', 'min', 'preco', 'desc', 'frete', 'full', 'menor', 'pagina', 'ordem'].some(k => ps.get(k))) viewLista(ps);
   else viewHome();
   $('q').value = ps.get('q') || '';
@@ -1012,9 +1016,9 @@ $('q').addEventListener('input', () => {
   const marcas = MARCAS.filter(m => norm(m.nome).includes(q)).slice(0, 2);
   const prods = P.filter(p => ws.every(w => norm(p.titulo + ' ' + p.categoria + ' ' + (p.marca || '')).includes(w))).sort(porDesc).slice(0, 6);
   if (!cats.length && !marcas.length && !prods.length) { sugg.innerHTML = `<a href="${esc(qs({q:bruto}))}" data-nav role="option">Buscar “${esc(bruto)}”</a>`; sugg.hidden = false; return; }
-  sugg.innerHTML = cats.map(c => `<a href="${esc(qs({cat:c.nome}))}" data-nav role="option"><span class="th" style="background:${estilo(c.nome).bg}">${icone(c.nome)}</span><span class="cat">${esc(c.nome)}<small>${c.n} ofertas na categoria</small></span></a>`).join('')
-    + marcas.map(m => `<a href="${esc(qs({marca:m.nome}))}" data-nav role="option"><span class="th" style="font:800 italic 14px var(--disp)">${esc(m.nome.slice(0, 3).toUpperCase())}</span><span class="cat">${esc(m.nome)}<small>${m.n} ofertas da marca</small></span></a>`).join('')
-    + prods.map(p => { const f = seguro(p.foto); return `<a href="?p=${encodeURIComponent(p.id)}" data-nav role="option"><span class="th">${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : icone(p.categoria)}</span><span>${esc(p.titulo)}<small>${brl(p.preco)} · -${p.desconto}%</small></span></a>`; }).join('');
+  sugg.innerHTML = cats.map(c => `<a href="${esc(qs({cat:c.nome}))}" data-nav role="option"><span class="th" style="background:${estilo(c.nome).bg}">${icone(c.nome)}</span><span class="cat">${esc(c.nome)}<small>${c.n} ${SEM_PRECO ? 'produtos' : 'ofertas'} na categoria</small></span></a>`).join('')
+    + marcas.map(m => `<a href="${esc(qs({marca:m.nome}))}" data-nav role="option"><span class="th" style="font:800 italic 14px var(--disp)">${esc(m.nome.slice(0, 3).toUpperCase())}</span><span class="cat">${esc(m.nome)}<small>${m.n} ${SEM_PRECO ? 'produtos' : 'ofertas'} da marca</small></span></a>`).join('')
+    + prods.map(p => { const f = seguro(p.foto); return `<a href="?p=${encodeURIComponent(p.id)}" data-nav role="option"><span class="th">${f ? `<img src="${esc(f)}" alt="" referrerpolicy="no-referrer">` : icone(p.categoria)}</span><span>${esc(p.titulo)}<small>${p.sp ? esc(posTxt(p)) : `${brl(p.preco)} · -${p.desconto}%`}</small></span></a>`; }).join('');
   sugg.hidden = false;
 });
 $('q').addEventListener('keydown', e => {
@@ -1036,8 +1040,9 @@ function tocarGosto(b) {
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2000); }
 async function compartilhar(id) {
   const p = byId.get(id); if (!p) return;
-  const url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'o/' + encodeURIComponent(id) + '.html';
-  const texto = `${p.titulo} por ${brl(p.preco)} (-${p.desconto}%) no Baixou`;
+  const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  const url = p.sp ? base + '?p=' + encodeURIComponent(id) : base + 'o/' + encodeURIComponent(id) + '.html';
+  const texto = p.sp ? `${p.titulo}: ${posTxt(p)} no Mercado Livre, no Baixou` : `${p.titulo} por ${brl(p.preco)} (-${p.desconto}%) no Baixou`;
   if (navigator.share) { try { await navigator.share({title:'Baixou', text:texto, url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(texto + ' ' + url); toast('Link da oferta copiado'); }
   catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(texto + ' ' + url), '_blank', 'noopener'); }
@@ -1055,12 +1060,17 @@ Promise.all([
   if (can && typeof can === 'object') { if (/^https:\/\/t\.me\/[\w+\/-]{3,80}$/.test(can.telegram || '')) CANAIS.telegram = can.telegram; if (/^https:\/\/(www\.)?whatsapp\.com\/channel\/\w{10,60}$/.test(can.whatsapp || '')) CANAIS.whatsapp = can.whatsapp; }
   const fc = $('fcanais'); if (fc && (CANAIS.telegram || CANAIS.whatsapp)) { fc.innerHTML = canaisHTML(); fc.hidden = false; }
   P = (d.ofertas || []).filter(p => p && p.titulo && p.preco > 0).map(p => ({...p, id:String(p.id), desconto:Number(p.desconto) || 0, parcelas:Number(p.parcelas) || 0}));
+  if (!P.length && d.modo === 'real' && mv && Array.isArray(mv.categorias)) {
+    // Mais vendidos do Mercado Livre: só o que tem cara de produto da loja (ID, nome, link do Mercado Livre)
+    const quando = typeof mv.gerado_em === 'string' ? mv.gerado_em : '';
+    P = mv.categorias.flatMap(c => (c && typeof c.nome === 'string' && Array.isArray(c.itens) ? c.itens : []).filter(i => i && /^MLB\d{3,15}$/.test(i.id) && typeof i.titulo === 'string' && i.titulo && /^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br\//i.test(String(i.link || '')))
+      .map(i => ({id: i.id, titulo: i.titulo, categoria: c.nome, subcategoria: typeof i.sub === 'string' ? i.sub : '', marca: typeof i.marca === 'string' ? i.marca : '',
+        foto: seguro(i.foto), fotos: [seguro(i.foto)].filter(Boolean), link: String(i.link), loja: 'Mercado Livre', sp: true, rank: Math.max(1, Math.min(99, Number(i.pos) || 1)),
+        preco: NaN, desconto: 0, parcelas: 0, novo_em: quando, verificado_em: quando})));
+    SEM_PRECO = P.length > 0;
+    if (SEM_PRECO) VITRINES.todas = {t:'Todos os mais vendidos', d:'O ranking oficial do Mercado Livre, sem repetição. O preço você confere na loja.'};
+  }
   byId = new Map(P.map(p => [p.id, p]));
-  // Mais vendidos: só o que tem cara de produto do Mercado Livre (ID, nome, link da loja); o resto é ignorado
-  MV = (mv && Array.isArray(mv.categorias) ? mv.categorias : []).map(c => ({nome: String(c && c.nome || ''), itens: (c && Array.isArray(c.itens) ? c.itens : [])
-    .filter(i => i && /^MLB\d{3,15}$/.test(i.id) && typeof i.titulo === 'string' && i.titulo && ML_LINK.test(String(i.link || '')))
-    .map(i => ({id: i.id, titulo: i.titulo, foto: seguro(i.foto), marca: typeof i.marca === 'string' ? i.marca : '', sub: typeof i.sub === 'string' ? i.sub : '', pos: Math.max(1, Math.min(99, Number(i.pos) || 1)), link: String(i.link)}))}))
-    .filter(c => c.nome && c.itens.length);
   if (rel && typeof rel === 'object') { REL = {quem_viu: rel.quem_viu || {}, populares: Array.isArray(rel.populares) ? rel.populares : []}; POP = new Map(REL.populares.map(x => [String(x.id), x])); }
   if (cont && /^https:\/\/[a-z0-9.-]+\.workers\.dev$/i.test(String(cont.url || ''))) CONTADOR = cont.url;
   const cont1 = {}, cont2 = {};
@@ -1068,7 +1078,6 @@ Promise.all([
   CATS = Object.entries(cont1).map(([nome, n]) => ({nome, n})).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   MARCAS = Object.entries(cont2).map(([nome, n]) => ({nome, n})).sort((a, b) => b.n - a.n || a.nome.localeCompare(b.nome, 'pt-BR'));
   DEMO = d.modo !== 'real';
-  if (soMV()) CATS = MV.map(c => ({nome: c.nome, n: c.itens.length}));
   montarMenus(); montarPromo();
   if (DEMO) {
     $('demo').hidden = false;
