@@ -30,7 +30,7 @@ from ml import ClienteML, ErroBloqueio, ErroML  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 ARQ_ESTADO = RAIZ / "dados" / "lista_estado.json"
 ARQ_LISTA = RAIZ / "dados" / "links_produtos.txt"
-ARQ_JSON = RAIZ / "dados" / "lista_produtos.json"  # a mesma lista, para outros programas (ex.: o repositório banco_ML)
+ARQ_JSON = RAIZ / "dados" / "lista_produtos.json"  # a mesma lista, para outros programas
 ARQ_MV = RAIZ / "site" / "data" / "mais_vendidos.json"
 
 TEMPO_MAX_S = 480
