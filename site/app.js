@@ -385,21 +385,31 @@ function paginador(atual, total) {
 let L = null;
 const naFaixa = (p, f) => f[2] === 0 ? p.preco <= f[3] : p.preco > f[2] && p.preco <= f[3];
 const lista = v => (v || '').split(',').map(s => s.trim()).filter(Boolean);
+/* Filtros por característica (cor, volume, tamanho...): vão no endereço como atr=Cor~Preto~Branco!Volume~100 mL */
+const encA = x => encodeURIComponent(x).replace(/[!~*'()]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+function lerAtr(v) {
+  const m = new Map();
+  for (const f of (v || '').split('!').slice(0, 6)) {
+    try { const [n, ...vals] = f.split('~').map(decodeURIComponent); if (n && vals.length) m.set(n.slice(0, 30), new Set(vals.slice(0, 20).map(x => x.slice(0, 30)))); } catch (e) {}
+  }
+  return m;
+}
+const atrUrl = () => [...L.atr].filter(([, s]) => s.size).map(([n, s]) => [n, ...s].map(encA).join('~')).join('!');
 function viewLista(ps) {
   let ver = VITRINES[ps.get('ver')] ? ps.get('ver') : '';
-  const temAlgo = ['cat', 'q', 'marca', 'loja', 'sub', 'max', 'min', 'preco', 'desc', 'frete', 'full', 'menor'].some(k => ps.get(k));
+  const temAlgo = ['cat', 'q', 'marca', 'loja', 'sub', 'atr', 'max', 'min', 'preco', 'desc', 'frete', 'full', 'menor'].some(k => ps.get(k));
   if (!ver && !temAlgo) ver = 'todas';
   const v = VITRINES[ver] || {};
   const max = /^\d+$/.test(ps.get('max') || '') ? ps.get('max') : '';
   const min = /^\d+$/.test(ps.get('min') || '') ? ps.get('min') : '';
   L = {
     ver, fav: !!v.fav, q: ps.get('q') || '', catFixa: ps.get('cat') || '',
-    cats: new Set(), subs: new Set(lista(ps.get('sub'))), marcas: new Set(lista(ps.get('marca'))), lojas: new Set(lista(ps.get('loja'))),
+    cats: new Set(), subs: new Set(lista(ps.get('sub'))), marcas: new Set(lista(ps.get('marca'))), lojas: new Set(lista(ps.get('loja'))), atr: lerAtr(ps.get('atr')),
     faixa: FAIXAS.some(f => f[0] === ps.get('preco')) ? ps.get('preco') : '', min, max,
     disc: DESCONTOS.includes(+ps.get('desc')) ? +ps.get('desc') : 0,
     frete: !!v.frete || ps.get('frete') === '1', full: !!v.full || ps.get('full') === '1', low: !!v.low || ps.get('menor') === '1',
     sort: SEM_PRECO ? 'new' : ['new', 'disc', 'low', 'high'].includes(ps.get('ordem')) ? ps.get('ordem') : v.sort || (ps.get('q') ? 'disc' : 'new'),
-    pagina: Math.max(1, parseInt(ps.get('pagina'), 10) || 1), ui: {open: new Set(['sub', 'marca', 'loja', 'preco', 'entrega']), more: new Set(), mq: ''},
+    pagina: Math.max(1, parseInt(ps.get('pagina'), 10) || 1), ui: {open: new Set(['sub', 'marca', 'loja', 'preco', 'entrega']), more: new Set(), mq: '', vistas: new Set()},
   };
   if (L.catFixa && !CATS.some(c => c.nome === L.catFixa)) L.catFixa = '';
   if (!L.catFixa) L.ui.open.add('cat');
@@ -425,6 +435,7 @@ function viewLista(ps) {
   fp.addEventListener('change', e => {
     const t = e.target, f = t.dataset.f; if (!f) return;
     if (f === 'cats' || f === 'subs' || f === 'marcas' || f === 'lojas') { t.checked ? L[f].add(t.value) : L[f].delete(t.value); }
+    else if (f === 'atr') { const n = t.dataset.l, st = L.atr.get(n) || new Set(); t.checked ? st.add(t.value) : st.delete(t.value); st.size ? L.atr.set(n, st) : L.atr.delete(n); }
     else if (f === 'faixa') { L.faixa = t.checked ? t.value : ''; L.min = L.max = ''; }
     else if (f === 'disc') L.disc = +t.value;
     else L[f] = t.checked;
@@ -441,6 +452,7 @@ function viewLista(ps) {
   $('active').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if (!b) return; const [k, val] = b.dataset.x.split('|');
     if (k === 'tudo') return limparFiltros();
     if (k === 'cats' || k === 'subs' || k === 'marcas' || k === 'lojas') L[k].delete(val);
+    else if (k === 'atr') { const st = L.atr.get(b.dataset.l); if (st) { st.delete(b.dataset.v); if (!st.size) L.atr.delete(b.dataset.l); } }
     else if (k === 'preco') { L.faixa = ''; L.min = L.max = ''; }
     else if (k === 'disc') L.disc = 0;
     else L[k] = false;
@@ -463,7 +475,7 @@ function abrirFiltros(on) {
 }
 function limparFiltros() {
   Object.assign(L, {faixa:'', min:'', max:'', disc:0, frete:false, full:false, low:false});
-  L.cats.clear(); L.subs.clear(); L.marcas.clear(); L.lojas.clear(); L.ui.mq = '';
+  L.cats.clear(); L.subs.clear(); L.marcas.clear(); L.lojas.clear(); L.atr.clear(); L.ui.mq = '';
   listar();
 }
 /* Cada filtro conta as ofertas considerando todos os OUTROS filtros (contagem facetada). */
@@ -476,6 +488,7 @@ function passa(p, sem) {
   if (sem !== 'subs' && L.subs.size && !L.subs.has(p.subcategoria)) return false;
   if (sem !== 'marcas' && L.marcas.size && !L.marcas.has(p.marca)) return false;
   if (sem !== 'lojas' && L.lojas.size && !L.lojas.has(lojaDe(p))) return false;
+  for (const [n, st] of L.atr) if (sem !== 'at:' + n && st.size && !(p.at && st.has(p.at[n]))) return false;
   if (sem !== 'faixa') {
     const f = FAIXAS.find(x => x[0] === L.faixa);
     if (f && !naFaixa(p, f)) return false;
@@ -496,7 +509,7 @@ function opcoes(f, itens, limite) {
     + (itens.length > limite ? `<button class="fmore" type="button" data-fmais="${f}">${mais ? 'Ver menos' : `Ver mais (${itens.length - limite})`}</button>` : '');
 }
 function faceta(k, titulo, corpo, ativos) {
-  return `<details class="facet" data-k="${k}"${L.ui.open.has(k) || ativos ? ' open' : ''}><summary>${esc(titulo)}${ativos ? `<em>${ativos}</em>` : ''}</summary><div class="fopts">${corpo}</div></details>`;
+  return `<details class="facet" data-k="${esc(k)}"${L.ui.open.has(k) || ativos ? ' open' : ''}><summary>${esc(titulo)}${ativos ? `<em>${ativos}</em>` : ''}</summary><div class="fopts">${corpo}</div></details>`;
 }
 function painel() {
   const ord = (m, sel) => [...m.entries()].sort((a, b) => (sel.has(b[0]) - sel.has(a[0])) || b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
@@ -506,6 +519,7 @@ function painel() {
   const subs = ord(comSel(contar('subs', p => p.subcategoria), L.subs), L.subs);
   if (subs.length) h += faceta('sub', L.catFixa ? `Tipo de produto` : 'Subcategoria', opcoes('subs', subs, 8), L.subs.size);
   const marcas = ord(comSel(contar('marcas', p => p.marca), L.marcas), L.marcas);
+  const fa = facetasAtr();
   if (marcas.length) h += faceta('marca', 'Marca', `${marcas.length > 8 ? `<input class="fsearch" id="fmq" type="search" placeholder="Buscar marca" aria-label="Buscar marca" value="${esc(L.ui.mq)}">` : ''}${opcoes('marcas', marcas, 8)}`, L.marcas.size);
   if (!SEM_PRECO) {  // preço, desconto e entrega só existem nas ofertas com preço
   const cf = contar('faixa', p => FAIXAS.find(f => naFaixa(p, f))?.[0]);
@@ -517,6 +531,7 @@ function painel() {
   h += faceta('entrega', 'Entrega e preço', [['frete', 'Frete grátis', p => p.frete_gratis], ['full', 'Entrega Full', p => p.full], ['low', 'Menor preço em 30 dias', p => p.menor_30d]]
     .map(([f, l, fn]) => { const n = nb(f, fn); return `<label class="fopt${n ? '' : ' zero'}"><input type="checkbox" data-f="${f}"${L[f] ? ' checked' : ''}><span>${l}</span><small>${n}</small></label>`; }).join(''), [L.frete, L.full, L.low].filter(Boolean).length);
   }
+  h += fa;
   const lojas = ord(comSel(contar('lojas', lojaDe), L.lojas), L.lojas);
   if (lojas.length > 1 || L.lojas.size) h += faceta('loja', 'Loja', opcoes('lojas', lojas, 8), L.lojas.size);
   const fp = $('fpanel'), y = fp.scrollTop, foco = document.activeElement && document.activeElement.id === 'fmq';
@@ -524,8 +539,41 @@ function painel() {
   if (foco) { const i = $('fmq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   if (L.ui.mq) $('fmq')?.dispatchEvent(new Event('input', {bubbles:true}));
 }
+/* Só sugere filtros que servem aos produtos da tela: a característica precisa aparecer em boa parte deles
+   e ter ao menos duas opções, sem ser algo diferente em cada produto (como o modelo). */
+const ATR_PREF = ['Cor', 'Cor principal', 'Volume', 'Tamanho', 'Capacidade', 'Memória interna', 'Memória RAM', 'Tamanho da tela', 'Gênero',
+  'Voltagem', 'Potência', 'Plataforma', 'Tipo de pele', 'Tipo de cabelo', 'Fragrância', 'Sabor', 'Material', 'Idade mínima recomendada'];
+const UNID_X = {mL:1, L:1000, mg:.001, g:1, kg:1000, MB:1, GB:1024, TB:1048576, mm:.1, cm:1, m:100};
+const grandeza = v => { const m = /^(\d+(?:[.,]\d+)?)\s*(\S*)$/.exec(v); return m ? parseFloat(m[1].replace(',', '.')) * (UNID_X[m[2]] || 1) : NaN; };
+function facetasAtr() {
+  if (!P.some(p => p.at)) return '';
+  const vistas = new Map();
+  for (const p of P) if (p.at && passa(p, '')) for (const n in p.at) vistas.set(n, (vistas.get(n) || 0) + 1);
+  for (const n of L.atr.keys()) if (!vistas.has(n)) vistas.set(n, 0);
+  const pref = n => { const i = ATR_PREF.indexOf(n); return i < 0 ? 99 : i; };
+  const fs = [];
+  for (const n of vistas.keys()) {
+    const sel = L.atr.get(n) || new Set(), c = contar('at:' + n, p => p.at && p.at[n]);
+    const tem = [...c.values()].reduce((a, b) => a + b, 0), total = P.filter(p => passa(p, 'at:' + n)).length;
+    const serve = c.size >= 2 && tem >= 3 && tem >= total * .3 && c.size <= Math.max(3, tem * .6);
+    if (!serve && !sel.size) continue;
+    for (const v of sel) if (!c.has(v)) c.set(v, 0);
+    fs.push({n, c, sel, tem});
+  }
+  fs.sort((a, b) => (b.sel.size > 0) - (a.sel.size > 0) || pref(a.n) - pref(b.n) || b.tem - a.tem || a.n.localeCompare(b.n, 'pt-BR'));
+  return fs.slice(0, 6).map(({n, c, sel}, i) => {
+    const k = 'at:' + n, mais = L.ui.more.has(k);
+    if (!L.ui.vistas.has(k)) { L.ui.vistas.add(k); if (i < 3) L.ui.open.add(k); }
+    let itens = [...c.entries()];
+    itens = itens.every(([v]) => !isNaN(grandeza(v))) ? itens.sort((a, b) => grandeza(a[0]) - grandeza(b[0])) : itens.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
+    const corpo = itens.map(([v, q], j) => { const on = sel.has(v), extra = j >= 8 && !on;
+      return `<label class="fopt${q ? '' : ' zero'}"${extra && !mais ? ' hidden' : ''}><input type="checkbox" data-f="atr" data-l="${esc(n)}" value="${esc(v)}"${on ? ' checked' : ''}><span>${esc(v)}</span><small>${q}</small></label>`; }).join('')
+      + (itens.length > 8 ? `<button class="fmore" type="button" data-fmais="${esc(k)}">${mais ? 'Ver menos' : `Ver mais (${itens.length - 8})`}</button>` : '');
+    return faceta(k, n, corpo, sel.size);
+  }).join('');
+}
 function syncLista() {
-  const u = {cat:L.catFixa, q:L.q, ver:L.ver !== 'todas' ? L.ver : '', sub:[...L.subs].join(','), marca:[...L.marcas].join(','), loja:[...L.lojas].join(','), preco:L.faixa, min:L.min, max:L.max, desc:L.disc || '',
+  const u = {cat:L.catFixa, q:L.q, ver:L.ver !== 'todas' ? L.ver : '', sub:[...L.subs].join(','), marca:[...L.marcas].join(','), loja:[...L.lojas].join(','), atr:atrUrl(), preco:L.faixa, min:L.min, max:L.max, desc:L.disc || '',
     frete: L.frete && !VITRINES[L.ver]?.frete ? 1 : '', full: L.full && !VITRINES[L.ver]?.full ? 1 : '', menor: L.low && !VITRINES[L.ver]?.low ? 1 : '', ordem: !SEM_PRECO && L.sort !== (VITRINES[L.ver]?.sort || (L.q ? 'disc' : 'new')) ? L.sort : '', pagina: L.pagina > 1 ? L.pagina : ''};
   const url = qs(u); try { history.replaceState(null, '', url === './' ? '?ver=todas' : url); } catch (e) {}
 }
@@ -549,13 +597,14 @@ function listar(reset = true) {
   L.subs.forEach(c => a.push(['subs|' + c, c]));
   L.marcas.forEach(c => a.push(['marcas|' + c, c]));
   L.lojas.forEach(c => a.push(['lojas|' + c, c]));
+  L.atr.forEach((st, n) => st.forEach(v => a.push(['atr', `${n}: ${v}`, ` data-l="${esc(n)}" data-v="${esc(v)}"`])));
   const f = FAIXAS.find(x => x[0] === L.faixa);
   if (f) a.push(['preco', f[1]]); else if (L.min || L.max) a.push(['preco', L.min && L.max ? `${brl0(L.min)} a ${brl0(L.max)}` : L.min ? `A partir de ${brl0(L.min)}` : `Até ${brl0(L.max)}`]);
   if (L.disc) a.push(['disc', `${L.disc}% ou mais`]);
   if (L.frete) a.push(['frete', 'Frete grátis']);
   if (L.full) a.push(['full', 'Entrega Full']);
   if (L.low) a.push(['low', 'Menor preço em 30 dias']);
-  $('active').innerHTML = a.map(([k, l]) => `<button type="button" data-x="${esc(k)}" aria-label="Remover filtro ${esc(l)}">${esc(l)} <span aria-hidden="true">×</span></button>`).join('') + (a.length > 1 ? '<button class="clear" type="button" data-x="tudo">Limpar tudo</button>' : '');
+  $('active').innerHTML = a.map(([k, l, x]) => `<button type="button" data-x="${esc(k)}"${x || ''} aria-label="Remover filtro ${esc(l)}">${esc(l)} <span aria-hidden="true">×</span></button>`).join('') + (a.length > 1 ? '<button class="clear" type="button" data-x="tudo">Limpar tudo</button>' : '');
   $('fcount').textContent = a.length; $('fcount').hidden = !a.length;
   painel(); syncLista();
 }
@@ -982,7 +1031,7 @@ function rota() {
   if (ps.get('oferta')) history.replaceState(null, '', qs({p:id}));
   if (id) viewProduto(id);
   else if (ps.get('ver') === 'gostos') viewGostos();
-  else if (['cat', 'q', 'ver', 'marca', 'loja', 'sub', 'max', 'min', 'preco', 'desc', 'frete', 'full', 'menor', 'pagina', 'ordem'].some(k => ps.get(k))) viewLista(ps);
+  else if (['cat', 'q', 'ver', 'marca', 'loja', 'sub', 'atr', 'max', 'min', 'preco', 'desc', 'frete', 'full', 'menor', 'pagina', 'ordem'].some(k => ps.get(k))) viewLista(ps);
   else viewHome();
   $('q').value = ps.get('q') || '';
   const atual = id ? null : ps.get('cat') ? 'cat:' + ps.get('cat') : ps.get('ver') ? 'ver:' + ps.get('ver') : ps.toString() ? null : 'home';
@@ -1052,6 +1101,20 @@ addEventListener('scroll', () => $('up').classList.toggle('on', scrollY > 900), 
 
 /* ---------- carregar ---------- */
 $('view').innerHTML = `<div class="wrap" style="padding-block:24px"><div class="grid">${Array.from({length:8}, () => '<div class="sk" aria-hidden="true"></div>').join('')}</div></div>`;
+// Características vindas do robô: só textos curtos; "100 ml", "100ml" e "100 ML" viram o mesmo "100 mL"
+const UNID = {ml:'mL', l:'L', mg:'mg', g:'g', kg:'kg', mb:'MB', gb:'GB', tb:'TB', mah:'mAh', w:'W', v:'V', mm:'mm', cm:'cm', m:'m', hz:'Hz', pol:'pol', '"':'pol'};
+function atribs(o) {
+  const r = Object.create(null);
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return r;
+  for (const [k, v] of Object.entries(o).slice(0, 20)) {
+    if (typeof v !== 'string') continue;
+    const n = k.replace(/\s+/g, ' ').trim().slice(0, 30), t = v.replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!n || !t || n === '__proto__') continue;
+    const m = /^(\d+(?:[.,]\d+)?)\s*(ml|l|mg|g|kg|mb|gb|tb|mah|w|v|mm|cm|m|hz|pol|")$/i.exec(t);
+    r[n] = m ? `${m[1]} ${UNID[m[2].toLowerCase()]}` : t[0].toUpperCase() + t.slice(1);
+  }
+  return r;
+}
 const opcional = u => fetch(u, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
 Promise.all([
   fetch('data/ofertas.json', {cache:'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
@@ -1066,7 +1129,7 @@ Promise.all([
     P = mv.categorias.flatMap(c => (c && typeof c.nome === 'string' && Array.isArray(c.itens) ? c.itens : []).filter(i => i && /^MLB\d{3,15}$/.test(i.id) && typeof i.titulo === 'string' && i.titulo && /^https:\/\/([a-z0-9-]+\.)*mercadolivre\.com\.br\//i.test(String(i.link || '')))
       .map(i => ({id: i.id, titulo: i.titulo, categoria: c.nome, subcategoria: typeof i.sub === 'string' ? i.sub : '', marca: typeof i.marca === 'string' ? i.marca : '',
         foto: seguro(i.foto), fotos: [seguro(i.foto)].filter(Boolean), link: String(i.link), loja: 'Mercado Livre', sp: true, rank: Math.max(1, Math.min(99, Number(i.pos) || 1)),
-        preco: NaN, desconto: 0, parcelas: 0, novo_em: quando, verificado_em: quando})));
+        at: atribs(i.atr), preco: NaN, desconto: 0, parcelas: 0, novo_em: quando, verificado_em: quando})));
     SEM_PRECO = P.length > 0;
     if (SEM_PRECO) VITRINES.todas = {t:'Todos os mais vendidos', d:'O ranking oficial do Mercado Livre, sem repetição. O preço você confere na loja.'};
   }

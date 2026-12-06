@@ -42,6 +42,36 @@ def chave_nome(nome: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", s))
 
 
+# Características que viram filtro no site (cor, volume, tamanho...). Ficam de fora os códigos (GTIN, SKU),
+# a marca e o modelo (que já têm lugar próprio ou são únicos por produto) e dados de embalagem, garantia e registro.
+ATRIB_IGNORADOS = re.compile(
+    r"^(BRAND|MODEL|ALPHANUMERIC_MODEL|ALPHANUMERIC_MODELS|GTIN|MPN|SELLER_SKU|ITEM_CONDITION|SALE_FORMAT|PRODUCT_DATA_SOURCE|"
+    r"EXCLUSIVE_CHANNEL|CUSTOM_.*|PACKAGE_.*|SHIPMENT_.*|.*_CODE|.*CERTIFICAT.*|.*REGISTRATION.*|.*WARRANTY.*|ANATEL.*|INMETRO.*|"
+    r"IS_.*|HAS_.*|WITH_.*|INCLUDES_.*|.*_ID)$")
+VALORES_VAZIOS = {"sim", "não", "nao", "n/a", "na", "não se aplica", "nao se aplica", "outro", "outros", "-"}
+MAX_ATRIBUTOS = 15
+
+
+def _atributos(bruto: dict) -> dict:
+    """{"Cor": "Preto", "Volume": "100 mL", ...}: só textos curtos, que servem de filtro."""
+    saida: dict[str, str] = {}
+    for a in bruto.get("attributes") or []:
+        if len(saida) >= MAX_ATRIBUTOS:
+            break
+        if not isinstance(a, dict):
+            continue
+        aid, nome, valor = str(a.get("id") or ""), a.get("name"), a.get("value_name")
+        if not isinstance(nome, str) or not isinstance(valor, str) or ATRIB_IGNORADOS.match(aid):
+            continue
+        nome, valor = " ".join(nome.split()), " ".join(valor.split())
+        if not (2 <= len(nome) <= 30 and 1 <= len(valor) <= 30) or valor.lower() in VALORES_VAZIOS:
+            continue
+        if re.fullmatch(r"[\d\s./-]{8,}", valor) or nome in saida:  # parece código, ou repetido
+            continue
+        saida[nome] = valor
+    return saida
+
+
 def precisa_atualizar(atual: dict, agora: datetime) -> bool:
     try:
         return datetime.fromisoformat(atual["gerado_em"]) <= agora - timedelta(hours=INTERVALO_H) or atual.get("parcial")
@@ -50,9 +80,9 @@ def precisa_atualizar(atual: dict, agora: datetime) -> bool:
 
 
 def _dados_produto(cliente: ClienteML, pid: str, cache: dict, agora: datetime) -> dict | None:
-    """Nome, foto, marca e link do produto (do cache, se tiver menos de 7 dias)."""
+    """Nome, foto, marca, características e link do produto (do cache, se tiver menos de 7 dias)."""
     guardado = cache.get(pid)
-    if guardado:
+    if guardado and "atributos" in guardado:  # guardados antes dos filtros não têm as características: busca de novo
         try:
             if datetime.fromisoformat(guardado["em"]) > agora - timedelta(days=VALIDADE_PRODUTO_D):
                 return guardado
@@ -72,6 +102,7 @@ def _dados_produto(cliente: ClienteML, pid: str, cache: dict, agora: datetime) -
                        if isinstance(a, dict) and a.get("id") == "BRAND" and a.get("value_name")), None),
         "permalink": str(bruto.get("permalink") or f"https://www.mercadolivre.com.br/p/{pid}"),
         "ativo": bruto.get("status", "active") == "active",
+        "atributos": _atributos(bruto),
     }
     cache[pid] = dados
     return dados
@@ -132,7 +163,7 @@ def coletar(cliente: ClienteML, cfg: dict, cache: dict, agora: datetime, alertas
             vistos_id.add(pid)
             vistos_nome.add(chave)
             itens.append({"id": pid, "titulo": d["nome"], "foto": d["foto"], "marca": d["marca"],
-                          "sub": sub, "pos": pos, "link": link})
+                          "sub": sub, "pos": pos, "link": link, "atr": d.get("atributos") or {}})
         if itens:
             categorias.append({"nome": cat["nome"], "itens": itens})
     return {"gerado_em": agora.isoformat(timespec="minutes"), "parcial": parcial, "categorias": categorias}

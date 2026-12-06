@@ -527,11 +527,45 @@ class FakeVitrine:
         return {"id": pid, "name": nomes[pid], "status": "inactive" if pid == "MLB107" else "active",
                 "permalink": f"https://www.mercadolivre.com.br/produto/p/{pid}",
                 "pictures": [] if pid == "MLB105" else [{"url": f"http://http2.mlstatic.com/D_{pid}-O.jpg"}],
-                "attributes": [{"id": "BRAND", "value_name": "O Boticário"}]}
+                "attributes": [{"id": "BRAND", "name": "Marca", "value_name": "O Boticário"},
+                               {"id": "VOLUME", "name": "Volume", "value_name": "50 mL" if pid == "MLB106" else "100 mL"}]}
 
 
 class TestMaisVendidos(unittest.TestCase):
     CFG = {"guardiao": REGRAS, "categorias": [{"id": "MLB1246", "nome": "Beleza"}]}
+
+    def test_caracteristicas_que_viram_filtro(self):
+        bruto = {"attributes": [
+            {"id": "BRAND", "name": "Marca", "value_name": "Sony"},           # já tem filtro próprio
+            {"id": "MODEL", "name": "Modelo", "value_name": "CFI-2014"},      # único por produto
+            {"id": "GTIN", "name": "Código universal", "value_name": "7891234567890"},
+            {"id": "COLOR", "name": "Cor", "value_name": " Branco  "},
+            {"id": "INTERNAL_MEMORY", "name": "Memória interna", "value_name": "1 TB"},
+            {"id": "IS_KIT", "name": "É kit", "value_name": "Não"},
+            {"id": "WITH_BLUETOOTH", "name": "Com Bluetooth", "value_name": "Sim"},
+            {"id": "LINE", "name": "Linha", "value_name": "x" * 40},          # longo demais
+            {"id": "X", "name": "Cor", "value_name": "Preto"},                # repetido: fica o primeiro
+            {"id": "SERIAL", "name": "Série", "value_name": "1234-5678-90"},  # parece código
+            {"id": "VOLTAGE", "name": "Voltagem", "value_name": None},
+            "lixo",
+        ]}
+        self.assertEqual(mvmod._atributos(bruto), {"Cor": "Branco", "Memória interna": "1 TB"})
+        muitos = {"attributes": [{"id": f"A{i}", "name": f"Atributo {i}", "value_name": "v"} for i in range(40)]}
+        self.assertEqual(len(mvmod._atributos(muitos)), mvmod.MAX_ATRIBUTOS)
+
+    def test_vitrine_leva_as_caracteristicas_e_renova_cache_antigo(self):
+        c = FakeVitrine()
+        antigo = {"em": AGORA.isoformat(timespec="minutes"), "nome": "Perfume Malbec 100 ml", "foto": "https://http2.mlstatic.com/a.jpg",
+                  "marca": "O Boticário", "permalink": "https://www.mercadolivre.com.br/p/MLB100", "ativo": True}
+        cache = {"MLB100": dict(antigo)}  # guardado antes dos filtros: sem "atributos"
+        mv = mvmod.coletar(c, self.CFG, cache, AGORA, [], "afiliado", "999")
+        itens = {i["id"]: i for i in mv["categorias"][0]["itens"]}
+        self.assertEqual(itens["MLB100"]["atr"], {"Volume": "100 mL"})
+        self.assertEqual(itens["MLB106"]["atr"], {"Volume": "50 mL"})
+        self.assertIn("atributos", cache["MLB100"])
+        antes = c.consultas
+        mvmod.coletar(c, self.CFG, cache, AGORA, [], "afiliado", "999")
+        self.assertEqual(c.consultas, antes)  # agora vem do cache
 
     def test_vitrine_sem_duplicatas_e_com_link_de_afiliado(self):
         c, cache = FakeVitrine(), {}
