@@ -1,36 +1,40 @@
 {
- "gerado_em": "2026-12-05T21:33+00:00",
- "modo": "demonstração",
- "duracao_s": 0.0,
+ "gerado_em": "2026-12-06T01:40+00:00",
+ "modo": "real",
+ "duracao_s": 0.6,
  "afiliado_configurado": true,
- "freio": false,
+ "freio": true,
  "contagem": {
-  "candidatos": 31,
-  "publicadas": 26,
-  "quarentena": 1,
-  "reprovadas": 4
+  "candidatos": 0,
+  "publicadas": 0,
+  "quarentena": 0,
+  "reprovadas": 0
  },
- "motivos": {
-  "palavra bloqueada: similar": 1,
-  "produto não é novo": 1,
-  "desconto suspeito (88%), pode ser erro de anúncio": 1,
-  "vendedor com reputação baixa": 1,
-  "desconto menor que 15%": 1
- },
- "alertas": [],
- "quarentena": [
-  {
-   "titulo": "Tênis esportivo corrida masculino",
-   "preco": 107.88,
-   "preco_cheio": 899.0,
-   "desconto": 88,
-   "motivo": "desconto suspeito (88%), pode ser erro de anúncio",
-   "link": "https://lista.mercadolivre.com.br/tenis-esportivo-corrida-masculino"
-  }
+ "motivos": {},
+ "alertas": [
+  "FREIO ACIONADO: o site manteve as ofertas anteriores. Muitas falhas na API (12 de 13 chamadas).",
+  "Falha ao buscar a categoria Beleza (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Esportes e fitness (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Moda e calçados (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Casa e decoração (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Brinquedos (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Bebês (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Games (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Ferramentas (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Celulares (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Informática (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Eletrônicos (HTTP 403 forbidden em /sites/MLB/search).",
+  "Falha ao buscar a categoria Eletrodomésticos (HTTP 403 forbidden em /sites/MLB/search)."
  ],
+ "quarentena": [],
  "removidas": [],
- "api": null,
- "lojas": [],
+ "api": {
+  "chamadas": 13,
+  "erros": 12
+ },
+ "lojas": [
+  "Mercado Livre"
+ ],
  "produtos_no_historico": 31,
  "curadoria": {
   "modo": "observar",
@@ -39,170 +43,41 @@
    "boa"
   ],
   "contagem": {
-   "excepcional": 4,
-   "boa": 11,
-   "comum": 11,
+   "excepcional": 0,
+   "boa": 0,
+   "comum": 0,
    "sem_historico": 0
   },
   "reguas": [
    {
     "queda_min": 5,
-    "ofertas": 15
+    "ofertas": 0
    },
    {
     "queda_min": 10,
-    "ofertas": 15
+    "ofertas": 0
    },
    {
     "queda_min": 15,
-    "ofertas": 15
+    "ofertas": 0
    },
    {
     "queda_min": 20,
-    "ofertas": 13
+    "ofertas": 0
    },
    {
     "queda_min": 25,
-    "ofertas": 11
+    "ofertas": 0
    },
    {
     "queda_min": 30,
-    "ofertas": 3
+    "ofertas": 0
    }
   ],
   "exemplos": {
-   "excepcional": [
-    {
-     "id": "DEMO0017",
-     "titulo": "Mochila Adidas Classic 3 listras",
-     "preco": 160.3,
-     "mediana": 226.71,
-     "queda": 29.3,
-     "percentil": 0.0,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0001",
-     "titulo": "Smartphone Motorola Moto G85 5G 256GB",
-     "preco": 1439.28,
-     "mediana": 1979.01,
-     "queda": 27.3,
-     "percentil": 0.0,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0000",
-     "titulo": "Smartphone Samsung Galaxy A35 5G 128GB",
-     "preco": 1701.26,
-     "mediana": 2276.01,
-     "queda": 25.3,
-     "percentil": 0.013,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0003",
-     "titulo": "Notebook Lenovo IdeaPad Slim 3 Ryzen 5 8GB 512GB",
-     "preco": 2887.24,
-     "mediana": 3761.01,
-     "queda": 23.2,
-     "percentil": 0.013,
-     "dias": 40
-    }
-   ],
-   "boa": [
-    {
-     "id": "DEMO0011",
-     "titulo": "Jogo de panelas Tramontina 5 peças antiaderente",
-     "preco": 289.42,
-     "mediana": 494.01,
-     "queda": 41.4,
-     "percentil": 0.037,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0014",
-     "titulo": "Secador de cabelo Taiff Black 2000W",
-     "preco": 173.42,
-     "mediana": 294.51,
-     "queda": 41.1,
-     "percentil": 0.1,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0018",
-     "titulo": "Kit halteres ajustáveis 2 a 10kg",
-     "preco": 211.81,
-     "mediana": 351.82,
-     "queda": 39.8,
-     "percentil": 0.1,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0004",
-     "titulo": "Monitor LG 24 IPS Full HD 100Hz",
-     "preco": 629.3,
-     "mediana": 894.5,
-     "queda": 29.6,
-     "percentil": 0.025,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0024",
-     "titulo": "Lego Classic caixa criativa 790 peças",
-     "preco": 314.3,
-     "mediana": 444.51,
-     "queda": 29.3,
-     "percentil": 0.1,
-     "dias": 40
-    }
-   ],
-   "comum": [
-    {
-     "id": "DEMO0006",
-     "titulo": "Fone de ouvido JBL Tune 520BT",
-     "preco": 227.43,
-     "mediana": 393.01,
-     "queda": 42.1,
-     "percentil": 0.125,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0016",
-     "titulo": "Tênis Olympikus Corre 4 masculino",
-     "preco": 299.4,
-     "mediana": 491.51,
-     "queda": 39.1,
-     "percentil": 0.125,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0009",
-     "titulo": "Air Fryer Mondial 4L 1500W",
-     "preco": 278.38,
-     "mediana": 444.51,
-     "queda": 37.4,
-     "percentil": 0.125,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0002",
-     "titulo": "Smartwatch Amazfit Bip 6",
-     "preco": 447.36,
-     "mediana": 688.51,
-     "queda": 35.0,
-     "percentil": 0.138,
-     "dias": 40
-    },
-    {
-     "id": "DEMO0012",
-     "titulo": "Jogo de cama casal 4 peças 400 fios",
-     "preco": 168.35,
-     "mediana": 253.82,
-     "queda": 33.7,
-     "percentil": 0.125,
-     "dias": 40
-    }
-   ]
+   "excepcional": [],
+   "boa": [],
+   "comum": []
   }
  },
  "aprendiz": {
@@ -218,6 +93,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-06T01:40+00:00",
+   "publicadas": 0,
+   "quarentena": 0,
+   "alertas": 13
+  },
   {
    "em": "2026-12-05T21:33+00:00",
    "publicadas": 26,
@@ -388,12 +269,6 @@
   },
   {
    "em": "2026-11-26T18:51+00:00",
-   "publicadas": 26,
-   "quarentena": 1,
-   "alertas": 0
-  },
-  {
-   "em": "2026-11-26T18:41+00:00",
    "publicadas": 26,
    "quarentena": 1,
    "alertas": 0
