@@ -838,3 +838,30 @@ class TestClienteMLAtualizado(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTesteLoginML(unittest.TestCase):
+    def test_nao_imprime_token_e_recusa_codigo_estranho(self):
+        import contextlib
+        import io
+        import teste_usuario_ml as t
+
+        class Falso:
+            def __init__(self, *a):
+                self.token = self.refresh_token = None
+
+            def trocar_codigo(self, codigo, redirect):
+                self.token, self.refresh_token = "APP_USR-segredo-token", "TG-segredo-refresh"
+
+            def _requisicao(self, metodo, caminho, **k):
+                return {"results": [], "content": [], "price": 10}
+
+        saida = io.StringIO()
+        with mock.patch.object(t, "ClienteML", Falso), contextlib.redirect_stdout(saida), \
+                mock.patch.dict(os.environ, {"ML_CLIENT_ID": "x", "ML_CLIENT_SECRET": "y", "GITHUB_STEP_SUMMARY": ""}):
+            with mock.patch.dict(os.environ, {"CODIGO": "TG-123; rm -rf /"}):
+                self.assertEqual(t.main(), 1)
+            with mock.patch.dict(os.environ, {"CODIGO": "TG-abcdef1234567890"}):
+                self.assertEqual(t.main(), 0)
+        self.assertNotIn("segredo", saida.getvalue())
+        self.assertIn("um anúncio (/items/ID)", saida.getvalue())

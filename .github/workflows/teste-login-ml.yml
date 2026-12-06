@@ -1,0 +1,38 @@
+name: Teste do login no Mercado Livre
+
+# Teste único, manual: o token do login do dono libera o preço dos anúncios?
+# Não grava nada no repositório (só lê), não guarda token e mostra só "funcionou ou não".
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Código da barra de endereço depois de autorizar o app (começa com TG-; vale ~10 minutos)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Esconder o código nos registros
+        env:
+          CODIGO: ${{ inputs.codigo }}
+        run: echo "::add-mask::$CODIGO"
+
+      - name: Testar as consultas com o token do login
+        env:
+          CODIGO: ${{ inputs.codigo }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+        run: python robo/teste_usuario_ml.py

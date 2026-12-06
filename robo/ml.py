@@ -94,6 +94,19 @@ class ClienteML:
         if r.get("refresh_token") and r["refresh_token"] != self.refresh_token:
             self.novo_refresh_token = r["refresh_token"]
 
+    def trocar_codigo(self, codigo: str, redirect_uri: str) -> None:
+        """Troca o código de autorização (login do dono no navegador) por um token de usuário.
+        O refresh token que vier junto fica só na memória (self.refresh_token); quem chama decide se guarda."""
+        r = self._requisicao("POST", "/oauth/token", {
+            "grant_type": "authorization_code",
+            "client_id": self.client_id,
+            "client_secret": self.client_secret,
+            "code": codigo,
+            "redirect_uri": redirect_uri,
+        }, autenticar=False, tentativas=1)
+        self.token = r["access_token"]
+        self.refresh_token = r.get("refresh_token")
+
     # ----- dados -----
 
     def buscar_categoria(self, categoria: str, paginas: int) -> list[dict]:
