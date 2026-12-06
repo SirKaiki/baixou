@@ -323,7 +323,6 @@ class BaseRoboML(unittest.TestCase):
             mock.patch.object(robo, "ARQ_APRENDIZ", raiz / "aprendiz.json"),
             mock.patch.object(robo, "ARQ_MV", raiz / "mais_vendidos.json"),
             mock.patch.object(robo, "ARQ_PRODUTOS_ML", raiz / "produtos_ml.json"),
-            mock.patch.object(robo, "ARQ_LINKS", raiz / "links_produtos.txt"),
             mock.patch.object(robo, "ClienteML", FakeCliente),
             mock.patch.dict(os.environ, {"ML_CLIENT_ID": "x", "ML_CLIENT_SECRET": "y",
                                          "ML_MATT_WORD": "afiliado", "ML_MATT_TOOL": "999"}),
@@ -535,15 +534,6 @@ class FakeVitrine:
 class TestMaisVendidos(unittest.TestCase):
     CFG = {"guardiao": REGRAS, "categorias": [{"id": "MLB1246", "nome": "Beleza"}]}
 
-    def test_lista_de_links_em_texto(self):
-        mv = mvmod.coletar(FakeVitrine(), self.CFG, {}, AGORA, [], "afiliado", "999")
-        txt = mvmod.lista_txt(mv)
-        self.assertIn("3 produtos", txt)
-        self.assertIn("== Beleza (3) ==", txt)
-        self.assertIn("1º em Perfumes | Batom Matte Vermelho\nhttps://www.mercadolivre.com.br/produto/p/MLB101\n", txt)
-        self.assertNotIn("matt_", txt)  # sem código de afiliado
-        self.assertIn("?", mvmod.lista_txt({}))
-
     def test_caracteristicas_que_viram_filtro(self):
         bruto = {"attributes": [
             {"id": "BRAND", "name": "Marca", "value_name": "Sony"},           # já tem filtro próprio
@@ -657,7 +647,6 @@ class TestRoboVitrine(BaseRoboML):
         status = self.ler("status.json")
         self.assertFalse(status["freio"])
         self.assertEqual(status["mais_vendidos"]["produtos"], 3)
-        self.assertIn("3 produtos", robo.ARQ_LINKS.read_text(encoding="utf-8"))  # lista para conferir preços à mão
 
 
 class TestClienteML(unittest.TestCase):
@@ -786,7 +775,7 @@ class TestRoboShopee(unittest.TestCase):
             ("ARQ_HIST", "historico.json"), ("ARQ_OFERTAS", "ofertas.json"), ("ARQ_STATUS", "status.json"),
             ("ARQ_PRECOS", "precos.json"), ("ARQ_CATS", "categorias.json"), ("ARQ_ENCERRADAS", "encerradas.json"),
             ("ARQ_RELACIONADOS", "relacionados.json"), ("ARQ_CONTADOR", "contador.json"),
-            ("ARQ_APRENDIZ", "aprendiz.json"), ("ARQ_MV", "mais_vendidos.json"), ("ARQ_PRODUTOS_ML", "produtos_ml.json"), ("ARQ_LINKS", "links_produtos.txt"))]
+            ("ARQ_APRENDIZ", "aprendiz.json"), ("ARQ_MV", "mais_vendidos.json"), ("ARQ_PRODUTOS_ML", "produtos_ml.json"))]
         self.patches += [mock.patch.object(robo.sp, "ClienteShopee", FakeShopee),
                          mock.patch.dict(os.environ, {"SHOPEE_APP_ID": "1", "SHOPEE_APP_SECRET": "2"}, clear=True)]
         for p in self.patches:
@@ -1073,3 +1062,113 @@ class TestTesteLoginML(unittest.TestCase):
                 self.assertEqual(t.main(), 0)
         self.assertNotIn("segredo", saida.getvalue())
         self.assertIn("um anúncio (/items/ID)", saida.getvalue())
+
+
+import lista_completa as lc  # noqa: E402
+from ml import ErroBloqueio, ErroML  # noqa: E402
+
+
+class FakeArvore:
+    """Árvore de categorias simulada: raiz A com as filhas B e C (C fechada para o app)."""
+    def __init__(self):
+        self.consultas = []
+
+    def _c(self, nome):
+        self.consultas.append(nome)
+
+    def categorias_raiz(self):
+        self._c("raiz")
+        return [{"id": "MLBA1", "name": "Casa"}]
+
+    def categoria(self, cid):
+        self._c("cat " + cid)
+        dados = {"MLBA1": ("Casa", [{"name": "Casa"}], ["MLBB1", "MLBC1"]),
+                 "MLBB1": ("Cozinha", [{"name": "Casa"}, {"name": "Cozinha"}], []),
+                 "MLBC1": ("Jardim", [{"name": "Casa"}, {"name": "Jardim"}], [])}
+        nome, caminho, filhas = dados[cid]
+        return {"name": nome, "path_from_root": caminho, "children_categories": [{"id": f} for f in filhas]}
+
+    def mais_vendidos(self, cid):
+        self._c("top " + cid)
+        if cid == "MLBC1":
+            raise ErroBloqueio("HTTP 403")
+        return {"MLBA1": [{"id": "MLB1001", "type": "PRODUCT"}, {"id": "MLB1002", "type": "PRODUCT"}, {"id": "MLB9", "type": "ITEM"}],
+                "MLBB1": [{"id": "MLB1002", "type": "PRODUCT"}, {"id": "MLB1003", "type": "PRODUCT"}, {"id": "MLB1004", "type": "PRODUCT"}]}[cid]
+
+    def produto(self, pid):
+        self._c("prod " + pid)
+        nomes = {"MLB1001": "Panela de Pressão 4,5 L", "MLB1002": "Air Fryer Mondial 4L", "MLB1003": "Liquidificador inativo",
+                 "MLB1004": "Panela de pressão 4,5L"}  # 1004: mesmo nome do 1001 escrito diferente
+        return {"name": nomes[pid], "status": "inactive" if pid == "MLB1003" else "active"}
+
+    def tendencias(self, cid=None):
+        self._c("trends " + str(cid))
+        return [] if cid else ["air fryer", "Air Fryer"]
+
+    def buscar_produtos(self, termo, limite=50):
+        self._c("busca " + termo)
+        return [{"id": "MLB1002", "name": "Air Fryer Mondial 4L"}, {"id": "MLB2001", "name": "Air Fryer Philco 12L"}]
+
+
+class TestListaCompleta(unittest.TestCase):
+    def rodar(self, estado=None, fake=None, agora=AGORA):
+        estado = estado or lc.estado_vazio()
+        r = lc.Rodada(fake or FakeArvore(), estado, agora, tempo_max=60, pausa=0)
+        r.tendencias()
+        r.categorias()
+        return estado, r
+
+    def test_percorre_todas_as_categorias_e_guarda_a_melhor_posicao(self):
+        e, r = self.rodar()
+        p = e["produtos"]
+        self.assertEqual(sorted(p), ["MLB1001", "MLB1002", "MLB1004", "MLB2001"])  # sem o ITEM e sem o inativo
+        self.assertEqual(p["MLB1002"][1:4], ["Casa", "1º em Cozinha", 1])         # melhor posição vence o termo em alta
+        self.assertEqual(p["MLB2001"][1:3], [lc.EM_ALTA, "em alta: air fryer"])
+        self.assertEqual(e["ciclos"], 1)
+        self.assertEqual(e["fila"], [])  # volta completa (a categoria fechada é pulada)
+        self.assertGreater(r.novos, 0)
+
+    def test_continua_de_onde_parou_e_nao_repete_consultas(self):
+        fake = FakeArvore()
+        e = lc.estado_vazio()
+        r = lc.Rodada(fake, e, AGORA, tempo_max=60, pausa=0)
+        limite = iter(range(5))
+        r.tem_tempo = lambda: next(limite, None) is not None  # acaba o tempo no meio da varredura
+        r.categorias()
+        self.assertTrue(e["fila"])
+        e2, _ = self.rodar(e, fake)
+        self.assertEqual(sorted(e2["produtos"]), ["MLB1001", "MLB1002", "MLB1004", "MLB2001"])
+        self.assertEqual(fake.consultas.count("prod MLB1001"), 1)  # o nome já guardado não é pedido de novo
+
+    def test_tendencias_uma_vez_por_dia(self):
+        fake = FakeArvore()
+        e, _ = self.rodar(fake=fake)
+        e["fila"] = ["MLBB1"]
+        self.rodar(e, fake, AGORA + timedelta(hours=2))
+        self.assertEqual(fake.consultas.count("busca air fryer"), 1)  # "Air Fryer" repetido também não
+
+    def test_muitos_erros_param_a_rodada(self):
+        class Quebrado(FakeArvore):
+            def categoria(self, cid):
+                raise ErroML("HTTP 500")
+        e = lc.estado_vazio()
+        e["fila"] = [f"MLBX{i}" for i in range(100)]
+        r = lc.Rodada(Quebrado(), e, AGORA, tempo_max=60, pausa=0)
+        r.categorias()
+        self.assertEqual(r.erros, lc.MAX_ERROS)
+        self.assertEqual(len(e["fila"]), 100 - lc.MAX_ERROS)
+
+    def test_poda_e_texto(self):
+        e, _ = self.rodar()
+        e["produtos"]["MLB7777"] = ["Velho", "Casa", "1º em Casa", 1, "2020-01-01"]
+        lc.podar(e, AGORA)
+        self.assertNotIn("MLB7777", e["produtos"])
+        mv = {"categorias": [{"nome": "Beleza", "itens": [{"id": "MLB5", "titulo": "Batom", "sub": "Maquiagem", "pos": 2,
+                                                           "link": "https://www.mercadolivre.com.br/p/MLB5?matt_word=x&matt_tool=1"}]}]}
+        t = lc.texto(e, mv, AGORA)
+        self.assertIn("4 produtos", t)  # 1004 tem o mesmo nome do 1001: aparece uma vez
+        self.assertIn("2º em Maquiagem | Batom\nhttps://www.mercadolivre.com.br/p/MLB5\n", t)
+        self.assertIn("1º em Cozinha | Air Fryer Mondial 4L\nhttps://www.mercadolivre.com.br/p/MLB1002\n", t)
+        self.assertNotIn("matt_", t)
+        self.assertLess(t.index("== Casa"), t.index(f"== {lc.EM_ALTA}"))  # termos em alta no fim
+        self.assertIn("volta 1 completa", t)

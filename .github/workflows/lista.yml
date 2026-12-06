@@ -1,0 +1,54 @@
+name: Lista de produtos do Mercado Livre
+
+# Varre, aos poucos, os mais vendidos de todas as categorias e os termos em alta (só pela API oficial)
+# e atualiza dados/links_produtos.txt. Não mexe no site.
+on:
+  schedule:
+    - cron: "41 1-23/2 * * *"   # a cada 2 horas
+  workflow_dispatch:            # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lista
+  cancel-in-progress: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # salvar a lista no repositório
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Testes
+        run: python -m unittest discover -s robo
+
+      - name: Varrer
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+        run: python robo/lista_completa.py
+
+      - name: Salvar a lista no repositório
+        run: |
+          git config user.name "baixou-robo"
+          git config user.email "baixou-robo@users.noreply.github.com"
+          git add dados/lista_estado.json dados/links_produtos.txt
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git commit -q -m "lista: atualização automática"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

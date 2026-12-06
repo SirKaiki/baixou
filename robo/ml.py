@@ -148,6 +148,27 @@ class ClienteML:
         r = self._requisicao("GET", f"/categories/{urllib.parse.quote(categoria_id)}", tentativas=2)
         return [c for c in (r or {}).get("children_categories") or [] if isinstance(c, dict) and c.get("id")]
 
+    def categoria(self, categoria_id: str) -> dict:
+        """Categoria completa: nome, caminho desde a raiz e filhas."""
+        r = self._requisicao("GET", f"/categories/{urllib.parse.quote(categoria_id)}", tentativas=2)
+        return r if isinstance(r, dict) else {}
+
+    def categorias_raiz(self) -> list[dict]:
+        r = self._requisicao("GET", f"/sites/{self.site}/categories", tentativas=2)
+        return [c for c in r or [] if isinstance(c, dict) and c.get("id")]
+
+    def tendencias(self, categoria_id: str | None = None) -> list[str]:
+        """Termos de busca em alta (no site todo ou numa categoria)."""
+        caminho = f"/trends/{self.site}" + (f"/{urllib.parse.quote(categoria_id)}" if categoria_id else "")
+        r = self._requisicao("GET", caminho, tentativas=2)
+        return [str(t["keyword"])[:80] for t in r or [] if isinstance(t, dict) and t.get("keyword")]
+
+    def buscar_produtos(self, termo: str, limite: int = 50) -> list[dict]:
+        """Busca no catálogo de produtos (não nos anúncios): [{"id", "name", ...}]."""
+        q = urllib.parse.urlencode({"status": "active", "site_id": self.site, "q": termo, "limit": limite})
+        r = self._requisicao("GET", f"/products/search?{q}", tentativas=2)
+        return [x for x in (r or {}).get("results") or [] if isinstance(x, dict) and isinstance(x.get("id"), str)]
+
     def nome_categoria(self, categoria_id: str) -> str | None:
         try:
             return self._requisicao("GET", f"/categories/{categoria_id}", tentativas=2).get("name")
