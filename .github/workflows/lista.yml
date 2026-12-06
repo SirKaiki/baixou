@@ -52,3 +52,11 @@ jobs:
             sleep $((i * 10))
           done
           exit 1
+
+      # A tabela vai para o repositório definido nos segredos (TABELA_REPO), com uma chave só para ele (TABELA_TOKEN).
+      # Sem os segredos, o passo não faz nada.
+      - name: Enviar a tabela
+        env:
+          TABELA_TOKEN: ${{ secrets.TABELA_TOKEN }}
+          TABELA_REPO: ${{ secrets.TABELA_REPO }}
+        run: python robo/enviar_tabela.py

@@ -1193,3 +1193,72 @@ class TestListaCompleta(unittest.TestCase):
                 raise ErroML("HTTP 404 em /highlights/MLB/category/x")
         e, r = self.rodar(fake=SemRanking())
         self.assertEqual((r.erros, e["fila"]), (0, []))
+
+
+import enviar_tabela as et  # noqa: E402
+
+
+class FakeGitHub(et.GitHub):
+    def __init__(self, conteudo=None):
+        super().__init__("tok", "dono/repo")
+        self.feitas, self.conteudo = [], conteudo
+
+    def chamar(self, metodo, caminho, dados=None):
+        self.feitas.append((metodo, caminho, dados))
+        if (metodo, caminho) == ("GET", ""):
+            return {"default_branch": "main"}
+        if caminho == "/git/ref/heads/main":
+            return {"object": {"sha": "c1"}}
+        if caminho == "/git/commits/c1":
+            return {"tree": {"sha": "t1"}}
+        if caminho == "/git/trees/t1":
+            return {"tree": [{"path": "produtos.csv", "sha": "b1"}] if self.conteudo is not None else []}
+        if caminho == "/git/blobs/b1":
+            return {"content": base64.b64encode(self.conteudo.encode()).decode()}
+        return {"sha": "novo-" + caminho.rsplit("/", 1)[-1]}
+
+
+import base64  # noqa: E402
+
+
+class TestEnviarTabela(unittest.TestCase):
+    def lista(self, n):
+        itens = [{"origem": "x", "nome": f"=Produto {i}", "link": f"https://www.mercadolivre.com.br/p/MLB{1000 + i}"} for i in range(n)]
+        itens += [{"nome": "Golpe", "link": "https://evil.com/p/MLB1"}, {"nome": "Repetido", "link": itens[0]["link"]}]
+        return {"grupos": [{"nome": "Casa", "itens": itens}]}
+
+    def rodar(self, gh, lista, env=None):
+        with tempfile.TemporaryDirectory() as d:
+            arq = Path(d) / "lista.json"
+            arq.write_text(json.dumps(lista), encoding="utf-8")
+            with mock.patch.object(et, "ARQ_LISTA", arq), mock.patch.object(et, "GitHub", lambda t, r: gh), \
+                 mock.patch.dict(os.environ, env if env is not None else {"TABELA_TOKEN": "tok", "TABELA_REPO": "dono/repo"}, clear=True):
+                return et.main()
+
+    def test_tabela_so_com_links_do_mercado_livre_e_sem_formulas(self):
+        csv_, n = et.tabela(self.lista(3))
+        self.assertEqual(n, 3)
+        self.assertEqual(csv_.splitlines()[:2], ["Categoria,Produto,Link", "Casa,'=Produto 0,https://www.mercadolivre.com.br/p/MLB1000"])
+        self.assertNotIn("evil", csv_)
+
+    def test_envia_so_a_tabela_com_autor_neutro(self):
+        gh = FakeGitHub(conteudo="Categoria,Produto,Link\n" + "a,b,c\n" * 150)
+        self.assertEqual(self.rodar(gh, self.lista(200)), 0)
+        arvore = next(d for m, c, d in gh.feitas if c == "/git/trees" and m == "POST")
+        self.assertEqual([x["path"] for x in arvore["tree"]], ["produtos.csv"])  # nada além da tabela
+        commit = next(d for m, c, d in gh.feitas if c == "/git/commits")
+        self.assertEqual((commit["message"], commit["author"]["name"], commit["parents"]), ("Tabela de produtos", "Tabela", ["c1"]))
+        self.assertNotIn("baixou", json.dumps(commit).lower())
+        self.assertIn(("PATCH", "/git/refs/heads/main", {"sha": "novo-commits", "force": False}), gh.feitas)
+
+    def test_nao_envia_sem_mudanca_sem_segredos_ou_se_encolher_demais(self):
+        lista = self.lista(200)
+        igual = FakeGitHub(conteudo=et.tabela(lista)[0])
+        self.assertEqual(self.rodar(igual, lista), 0)
+        self.assertFalse(any(m == "POST" for m, _, _ in igual.feitas))
+        self.assertEqual(self.rodar(FakeGitHub(), lista, env={}), 0)  # sem segredos: não faz nada
+        grande = FakeGitHub(conteudo="Categoria,Produto,Link\n" + "a,b,c\n" * 1000)
+        self.assertEqual(self.rodar(grande, lista), 1)
+        self.assertFalse(any(m == "POST" for m, _, _ in grande.feitas))
+        self.assertEqual(self.rodar(FakeGitHub(), self.lista(10)), 1)  # tabela pequena demais
+        self.assertEqual(self.rodar(FakeGitHub(), lista, env={"TABELA_TOKEN": "t", "TABELA_REPO": "x; rm -rf /"}), 1)
