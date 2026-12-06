@@ -83,8 +83,9 @@ class Rodada:
             return fn(*args)
         except ErroBloqueio:
             return None
-        except ErroML:
-            self.erros += 1
+        except ErroML as e:
+            if "HTTP 404" not in str(e):  # categoria sem ranking não é falha
+                self.erros += 1
             return None
 
     def tendencias(self) -> None:
@@ -178,7 +179,7 @@ def _link(pid: str) -> str:
     return f"https://www.mercadolivre.com.br/p/{pid}"
 
 
-def texto(estado: dict, mv: dict, agora: datetime) -> str:
+def texto(estado: dict, mv: dict, agora: datetime, ids_site: dict | None = None) -> str:
     """A lista em texto, por categoria. Cadastros diferentes com o mesmo nome aparecem uma vez só."""
     grupos: dict[str, list[tuple[int, str, str, str]]] = {}
     vistos_id, vistos_nome = set(), set()
@@ -191,13 +192,18 @@ def texto(estado: dict, mv: dict, agora: datetime) -> str:
         vistos_nome.add(chave)
         grupos.setdefault(grupo, []).append((posicao, origem, nome, link))
 
-    # primeiro a vitrine do site (os de melhor posição), depois a varredura
+    # primeiro a vitrine do site (os de melhor posição), depois a varredura.
+    # As categorias do site têm nome curto ("Beleza"); na lista vale o nome do Mercado Livre ("Beleza e Cuidado Pessoal").
+    def grupo_site(nome):
+        info = estado["cats"].get((ids_site or {}).get(nome, ""))
+        return info["raiz"] if info else nome
+
     for c in mv.get("categorias") or []:
         for i in (c.get("itens") or []) if isinstance(c, dict) else []:
             p = urlsplit(str(i.get("link") or "")) if isinstance(i, dict) else None
             if p and p.hostname and p.hostname.endswith("mercadolivre.com.br"):
                 pos = i.get("pos") if isinstance(i.get("pos"), int) else 99
-                por(str(c.get("nome")), pos, f"{pos}º em {i.get('sub') or c.get('nome')}",
+                por(grupo_site(str(c.get("nome"))), pos, f"{pos}º em {i.get('sub') or c.get('nome')}",
                     str(i.get("titulo") or ""), urlunsplit(("https", p.netloc, p.path, "", "")), str(i.get("id")))
     for pid, (nome, grupo, origem, posicao, _) in sorted(estado["produtos"].items(), key=lambda kv: kv[1][3]):
         por(grupo or "Outros", posicao, origem, nome, _link(pid), pid)
@@ -232,7 +238,8 @@ def main() -> int:
     podar(estado, agora)
     ARQ_ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ARQ_ESTADO.write_text(json.dumps(estado, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    ARQ_LISTA.write_text(texto(estado, _ler(ARQ_MV, {}), agora), encoding="utf-8")
+    ids_site = {c.get("nome"): c.get("id") for c in _ler(RAIZ / "config.json", {}).get("categorias", []) if isinstance(c, dict)}
+    ARQ_LISTA.write_text(texto(estado, _ler(ARQ_MV, {}), agora, ids_site), encoding="utf-8")
     print(f"Lista: {len(estado['produtos'])} produtos na varredura, {r.novos} novos nesta rodada; "
           f"volta {estado['ciclos']}, {len(estado['fila'])} categorias na fila; "
           f"{cliente.chamadas} consultas, {cliente.erros} erros, {cliente.bloqueios} portas fechadas.")

@@ -1172,3 +1172,12 @@ class TestListaCompleta(unittest.TestCase):
         self.assertNotIn("matt_", t)
         self.assertLess(t.index("== Casa"), t.index(f"== {lc.EM_ALTA}"))  # termos em alta no fim
         self.assertIn("volta 1 completa", t)
+        e["cats"]["MLBZ1"] = {"nome": "Beleza e Cuidado Pessoal", "raiz": "Beleza e Cuidado Pessoal", "volta": 1}
+        self.assertIn("== Beleza e Cuidado Pessoal (1) ==", lc.texto(e, mv, AGORA, {"Beleza": "MLBZ1"}))  # nome do Mercado Livre
+
+    def test_categoria_sem_ranking_nao_conta_como_erro(self):
+        class SemRanking(FakeArvore):
+            def mais_vendidos(self, cid):
+                raise ErroML("HTTP 404 em /highlights/MLB/category/x")
+        e, r = self.rodar(fake=SemRanking())
+        self.assertEqual((r.erros, e["fila"]), (0, []))
