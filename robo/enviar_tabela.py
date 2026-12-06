@@ -4,6 +4,7 @@
   nada disso aparece no código nem nos registros.
 - A chave deve ser "fine-grained", só com acesso ao repositório de destino e só à permissão Contents.
 - Envia um único arquivo, produtos.csv, com Categoria, Produto e Link. Só links de produto do Mercado Livre.
+- Cada envio substitui o repositório por um único commit só com a tabela: não acumula histórico.
 - Não envia se a tabela não mudou, se veio vazia ou se encolheu demais de repente.
 Só usa a biblioteca padrão do Python.
 """
@@ -88,12 +89,13 @@ class GitHub:
         blob = self.chamar("POST", "/git/blobs", {"content": base64.b64encode(conteudo.encode()).decode(), "encoding": "base64"})
         # árvore só com a tabela: qualquer outro arquivo que apareça lá some na próxima atualização
         arvore = self.chamar("POST", "/git/trees", {"tree": [{"path": ARQUIVO, "mode": "100644", "type": "blob", "sha": blob["sha"]}]})
-        commit = self.chamar("POST", "/git/commits", {"message": MENSAGEM, "tree": arvore["sha"], "parents": [pai] if pai else [],
+        # commit sem "pai": a versão nova substitui a antiga, e o repositório fica sempre com um único commit (sem histórico)
+        commit = self.chamar("POST", "/git/commits", {"message": MENSAGEM, "tree": arvore["sha"], "parents": [],
                                                       "author": AUTOR, "committer": AUTOR})
         info = self.chamar("GET", "")
         branch = info.get("default_branch") or "main"
         if pai:
-            self.chamar("PATCH", f"/git/refs/heads/{branch}", {"sha": commit["sha"], "force": False})
+            self.chamar("PATCH", f"/git/refs/heads/{branch}", {"sha": commit["sha"], "force": True})
         else:
             self.chamar("POST", "/git/refs", {"ref": f"refs/heads/{branch}", "sha": commit["sha"]})
 

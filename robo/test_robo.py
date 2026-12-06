@@ -1247,9 +1247,9 @@ class TestEnviarTabela(unittest.TestCase):
         arvore = next(d for m, c, d in gh.feitas if c == "/git/trees" and m == "POST")
         self.assertEqual([x["path"] for x in arvore["tree"]], ["produtos.csv"])  # nada além da tabela
         commit = next(d for m, c, d in gh.feitas if c == "/git/commits")
-        self.assertEqual((commit["message"], commit["author"]["name"], commit["parents"]), ("Tabela de produtos", "Tabela", ["c1"]))
+        self.assertEqual((commit["message"], commit["author"]["name"], commit["parents"]), ("Tabela de produtos", "Tabela", []))  # sem histórico
         self.assertNotIn("baixou", json.dumps(commit).lower())
-        self.assertIn(("PATCH", "/git/refs/heads/main", {"sha": "novo-commits", "force": False}), gh.feitas)
+        self.assertIn(("PATCH", "/git/refs/heads/main", {"sha": "novo-commits", "force": True}), gh.feitas)
 
     def test_nao_envia_sem_mudanca_sem_segredos_ou_se_encolher_demais(self):
         lista = self.lista(200)
