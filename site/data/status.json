@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-08T20:55+00:00",
+ "gerado_em": "2026-12-09T05:31+00:00",
  "modo": "real",
- "duracao_s": 13.1,
+ "duracao_s": 5.5,
  "afiliado_configurado": true,
  "freio": false,
  "contagem": {
@@ -24,9 +24,9 @@
   "bloqueios": 2
  },
  "mais_vendidos": {
-  "gerado_em": "2026-12-08T20:55+00:00",
+  "gerado_em": "2026-12-09T05:31+00:00",
   "parcial": false,
-  "produtos": 357
+  "produtos": 355
  },
  "lojas": [
   "Mercado Livre"
@@ -89,6 +89,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-09T05:31+00:00",
+   "publicadas": 0,
+   "quarentena": 0,
+   "alertas": 3
+  },
   {
    "em": "2026-12-08T20:55+00:00",
    "publicadas": 0,
@@ -259,12 +265,6 @@
   },
   {
    "em": "2026-12-04T16:06+00:00",
-   "publicadas": 26,
-   "quarentena": 1,
-   "alertas": 0
-  },
-  {
-   "em": "2026-12-04T07:21+00:00",
    "publicadas": 26,
    "quarentena": 1,
    "alertas": 0
