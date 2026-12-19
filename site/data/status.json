@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-19T01:22+00:00",
+ "gerado_em": "2026-12-19T06:52+00:00",
  "modo": "real",
- "duracao_s": 2.6,
+ "duracao_s": 14.0,
  "afiliado_configurado": true,
  "freio": false,
  "contagem": {
@@ -24,7 +24,7 @@
   "bloqueios": 2
  },
  "mais_vendidos": {
-  "gerado_em": "2026-12-18T22:10+00:00",
+  "gerado_em": "2026-12-19T06:52+00:00",
   "parcial": false,
   "produtos": 356
  },
@@ -89,6 +89,12 @@
   "notas": []
  },
  "execucoes": [
+  {
+   "em": "2026-12-19T06:52+00:00",
+   "publicadas": 0,
+   "quarentena": 0,
+   "alertas": 3
+  },
   {
    "em": "2026-12-19T01:22+00:00",
    "publicadas": 0,
@@ -259,12 +265,6 @@
   },
   {
    "em": "2026-12-07T01:15+00:00",
-   "publicadas": 0,
-   "quarentena": 0,
-   "alertas": 3
-  },
-  {
-   "em": "2026-12-06T19:09+00:00",
    "publicadas": 0,
    "quarentena": 0,
    "alertas": 3
