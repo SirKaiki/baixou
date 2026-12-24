@@ -1,5 +1,5 @@
 {
- "em": "2026-12-23T17:24+00:00",
+ "em": "2026-12-24T02:27+00:00",
  "versao": 3,
  "resultados": [
   {
@@ -45,8 +45,8 @@
   },
   {
    "teste": "busca no catálogo (/products/search)",
-   "ok": false,
-   "erro": "HTTP 429"
+   "ok": true,
+   "quantidade": 5
   },
   {
    "teste": "categorias do site (/sites/MLB/categories)",
