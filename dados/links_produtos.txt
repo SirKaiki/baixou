@@ -1,9 +1,9 @@
 Baixou: produtos do Mercado Livre (pela API oficial)
-Atualizado em 27/12/2026 04:46 (horário de Brasília). 55275 produtos.
+Atualizado em 27/12/2026 13:38 (horário de Brasília). 55275 produtos.
 Varredura: volta 2 completa.
 Links sem código de afiliado, só para conferir o preço.
 
-== Acessórios para Veículos (1818) ==
+== Acessórios para Veículos (1817) ==
 
 1º em Abrilhantadores | Kit Restaurax Renova Plástico Aplicador Zacs Luva Nitrílica Cor Roxo
 https://www.mercadolivre.com.br/p/MLB49274675
@@ -253,9 +253,6 @@ https://www.mercadolivre.com.br/p/MLB37896960
 
 1º em Limpadores de Couro | Hidratante De Couro Hidracouro Com Lanolina 500ml Vonixx
 https://www.mercadolivre.com.br/p/MLB64909883
-
-1º em Limpeza Automotiva | Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza
-https://www.mercadolivre.com.br/p/MLB21672188
 
 1º em Limpeza Automotiva | Aspirador Vertical Britânia BAS1295P 1250W Preto
 https://www.mercadolivre.com.br/p/MLB25363151
@@ -17205,11 +17202,14 @@ https://www.mercadolivre.com.br/p/MLB24762578
 1º em Barra | Sabonete em Barra Dove Original 6 Unidades 90g
 https://www.mercadolivre.com.br/p/MLB34506179
 
-1º em Bebês | Fralda Pampers Pants Ajuste Total Tamanho XG, 82 Un
-https://www.mercadolivre.com.br/p/MLB69621632
+1º em Bebês | Huggies Lenços Umedecidos Higiene Superior Limpam 2x Mais 48 Un
+https://www.mercadolivre.com.br/p/MLB17775080
 
 1º em Bebês | Huggies Fralda Descartável Máxima Proteção XG - 112 Un
 https://www.mercadolivre.com.br/p/MLB17336025
+
+1º em Berços Cercado | Berço Portátil Infantil Cercado Desmontável Com Tela 2 Alturas Colchonete Rodinhas 15kg Lune Maxi Baby
+https://www.mercadolivre.com.br/p/MLB54207427
 
 1º em Berços Portáteis | Berço Portátil Moisés Co-Sleeper com Função Balanço e Colchão Impermeável Extra Grosso Zuri PipDip
 https://www.mercadolivre.com.br/p/MLB72720626
@@ -17400,9 +17400,6 @@ https://www.mercadolivre.com.br/p/MLB26816126
 1º em Móbiles | Móbile Centopeia Em Espiral Bebe Para Carrinho, Berço Com Chocalho com Sons Multisensorial 1ª Infância Bebê Conforto Marca MLTM ECOM
 https://www.mercadolivre.com.br/p/MLB80859688
 
-1º em Naninhas | Naninha Ursinho Algodão Doce Bebê Antialérgica Azul Recém-Nascido 0 a 24 Meses Textura Macia Lavável na Máquina Adequada para Secadora 30x35cm Kit com 1 Peça Presente Chá de Bebê Enxoval
-https://www.mercadolivre.com.br/p/MLB75537532
-
 1º em Naninhas | Naninha Para Bebê Macia Antialérgica Ursinho Cabeça Poá Marrom Menina E Menino Algodão Poliéster 30cm Lenço 35x35cm A Partir De 3 Meses Estimula Sentidos Presente Enxoval Quarto
 https://www.mercadolivre.com.br/p/MLB75659709
 
@@ -17559,8 +17556,8 @@ https://www.mercadolivre.com.br/p/MLB72211911
 2º em Barra | Sabonete Em Barra Tododia Maçã Caramelada E Baunilha 5un 90g NATURA
 https://www.mercadolivre.com.br/p/MLB50825008
 
-2º em Bebês | Huggies Lenços Umedecidos Higiene Superior Limpam 2x Mais 48 Un
-https://www.mercadolivre.com.br/p/MLB17775080
+2º em Bebês | Fralda Pampers Pants Ajuste Total Tamanho XG, 82 Un
+https://www.mercadolivre.com.br/p/MLB69621632
 
 2º em Berços Cama | Cabeceira Cama Box Casal 140cm Orgânica Lanna Linho Cru
 https://www.mercadolivre.com.br/p/MLB38820416
@@ -17787,8 +17784,8 @@ https://www.mercadolivre.com.br/p/MLB24679612
 2º em Saúde do Bebê | Aspirador Nasal Elétrico Epsilon Recarregável Rosa para Bebês com 2 Bicos
 https://www.mercadolivre.com.br/p/MLB79069896
 
-2º em Segurança para Bebê | Babá Eletrônica Monitor 2.4 Sem Fio Zoom Baby On Maxi Baby
-https://www.mercadolivre.com.br/p/MLB62933980
+2º em Segurança para Bebê | Kit 4 Travas de Segurança Para Geladeira e Gaveta Adesiva Infantil Branca PazPort
+https://www.mercadolivre.com.br/p/MLB77496641
 
 2º em Segurança para Bebê | Babá Eletrônica Video Baby Noturna Sem Fio Recarregável Branco Estary Shop
 https://www.mercadolivre.com.br/p/MLB54159991
@@ -18120,8 +18117,8 @@ https://www.mercadolivre.com.br/p/MLB17875937
 3º em Sacos para Leite Materno | Kit 30x Saquinhos Para Armazenar Leite Materno Burby Congelar Maternidade Bebê Antivazamento Lacre Coletor Amamentação
 https://www.mercadolivre.com.br/p/MLB76580795
 
-3º em Segurança para Bebê | Kit 4 Travas de Segurança Para Geladeira e Gaveta Adesiva Infantil Branca PazPort
-https://www.mercadolivre.com.br/p/MLB77496641
+3º em Segurança para Bebê | Babá Eletrônica Monitor 2.4 Sem Fio Zoom Baby On Maxi Baby
+https://www.mercadolivre.com.br/p/MLB62933980
 
 3º em Shampoos e Condicionadores | Kit Pantene PRO-V Hidratação Shampoo 350ml + Condicionador 175ml
 https://www.mercadolivre.com.br/p/MLB18420590
@@ -18681,8 +18678,8 @@ https://www.mercadolivre.com.br/p/MLB29144567
 5º em Quadrados de Algodão | Kit Algodão Bellacotton Quadrado Para Bebê - 6 Pacotes
 https://www.mercadolivre.com.br/p/MLB28333302
 
-5º em Quarto do Bebê | Berço Portátil Infantil Cercado Desmontável Com Tela 2 Alturas Colchonete Rodinhas 15kg Lune Maxi Baby
-https://www.mercadolivre.com.br/p/MLB54207427
+5º em Quarto do Bebê | Naninha Ursinho Algodão Doce Bebê Antialérgica Azul Recém-Nascido 0 a 24 Meses Textura Macia Lavável na Máquina Adequada para Secadora 30x35cm Kit com 1 Peça Presente Chá de Bebê Enxoval
+https://www.mercadolivre.com.br/p/MLB75537532
 
 5º em Redutores | Colchonete Carrinho Moisés Bebê Menino Menina Capa + Espuma Cor Leãozinho
 https://www.mercadolivre.com.br/p/MLB78692021
@@ -18909,8 +18906,8 @@ https://www.mercadolivre.com.br/p/MLB28336136
 6º em Quadrados de Algodão | Kit 12 Pacotes Algodão Bellacotton Quadrado Bebê Sem Perfume 1200 Unidades
 https://www.mercadolivre.com.br/p/MLB32064716
 
-6º em Roupas de Bebê | Boné New Era 940 Ny Yankees Fluor Marrom + Tamanho Un
-https://www.mercadolivre.com.br/p/MLB56100049
+6º em Roupas de Bebê | Chapéu Bucket Bebê Infantil Praia Proteção Solar Uv Girafa Cor Tubarão Azul Tamanho Un
+https://www.mercadolivre.com.br/p/MLB58110639
 
 6º em Sabonetes | Sabonete refil Líquido Glicerina Da Cabeça Aos Pés Johnson's Baby, 380 Ml
 https://www.mercadolivre.com.br/p/MLB17875756
@@ -19185,6 +19182,9 @@ https://www.mercadolivre.com.br/p/MLB69968142
 7º em Reutilizáveis | Fralda Cremer Luxo Branco C/bainha Cx/5 Unid. Gênero Sem gênero Tamanho 70x68
 https://www.mercadolivre.com.br/p/MLB19540076
 
+7º em Roupas de Bebê | Boné New Era 940 Ny Yankees Fluor Marrom + Tamanho Un
+https://www.mercadolivre.com.br/p/MLB56100049
+
 7º em Shampoos e Condicionadores | Shampoo 415ml + Condicionador 200ml Tio Nacho Kit Engrossador 615ml
 https://www.mercadolivre.com.br/p/MLB23818200
 
@@ -19374,6 +19374,9 @@ https://www.mercadolivre.com.br/p/MLB57462336
 8º em Líquido | Sabonete Infantil Líquido Tranquilo 400ml Baruel Baby
 https://www.mercadolivre.com.br/p/MLB17875704
 
+8º em Maternidade | Protetor Mamilo Silicone 10 Cm Anatômico 1 Par Reutilizável 10 Cm Diâmetro
+https://www.mercadolivre.com.br/p/MLB78192682
+
 8º em Moisés | Espuma Sob Medida 70cm X 35cm X 5cm Oval Colchão De Moisés Branco
 https://www.mercadolivre.com.br/p/MLB69251641
 
@@ -19421,9 +19424,6 @@ https://www.mercadolivre.com.br/p/MLB34115015
 
 8º em Quarto do Bebê | Colchão De Berço Impermeável 130x0,60 D18 Cor Branco - Libélula Moveis
 https://www.mercadolivre.com.br/p/MLB47887324
-
-8º em Roupas de Bebê | Chapéu Bucket Bebê Infantil Praia Proteção Solar Uv Girafa Cor Tubarão Azul Tamanho Un
-https://www.mercadolivre.com.br/p/MLB58110639
 
 8º em Roupas de Bebê | Boné Gucci Luxo Aba Curva Ajustável Influencer Cor Cinza Desenho Do Tecido Lisa Tamanho Un
 https://www.mercadolivre.com.br/p/MLB66062610
@@ -19601,9 +19601,6 @@ https://www.mercadolivre.com.br/p/MLB29074374
 
 9º em Mamadeiras | Mamadeira Easy Active 4m+ 330ml MAM Azul Animais MA40811
 https://www.mercadolivre.com.br/p/MLB22403128
-
-9º em Maternidade | Protetor Mamilo Silicone 10 Cm Anatômico 1 Par Reutilizável 10 Cm Diâmetro
-https://www.mercadolivre.com.br/p/MLB78192682
 
 9º em Mictórios | Penico Mictório Sapinho Com Alvo Giratório Infantil Meninos Verde
 https://www.mercadolivre.com.br/p/MLB68680720
@@ -21888,7 +21885,7 @@ https://www.mercadolivre.com.br/p/MLB70525120
 20º em Troninhos | Troninho Privadinha Carros Assento Redutor Pinico Infantil Para desfralde Marca styll baby Disney
 https://www.mercadolivre.com.br/p/MLB80271248
 
-== Beleza e Cuidado Pessoal (2517) ==
+== Beleza e Cuidado Pessoal (2518) ==
 
 1º em Absorventes | Absorvente Conforto Noturno Suave Com Abas Pacote Com 32 unidades Sempre Livre
 https://www.mercadolivre.com.br/p/MLB42594596
@@ -22037,6 +22034,9 @@ https://www.mercadolivre.com.br/p/MLB22146795
 1º em Cremes de Pentear | L'Oréal Paris Elseve Collagen Lifter Máscara de Tratamento Condicionante Efeito Teia Para Resgate de Massa com Peptídeos de Colágeno Reconstrói a Fibra e Dá Volume por 72h 300g
 https://www.mercadolivre.com.br/p/MLB64176719
 
+1º em Cremes de Pentear | Óleo Capilar wella Oil Reflect 30ml
+https://www.mercadolivre.com.br/p/MLB22203782
+
 1º em Cremes para Mãos e Pés | NIVEA Hidratante Desodorante Beleza Radiante Cuidado Intenso 200ml, BBB 26, Hidratação Profunda 48h, Brilho Natural, Corporal, Pele Seca e Extrasseca
 https://www.mercadolivre.com.br/p/MLB19150373
 
@@ -22045,6 +22045,9 @@ https://www.mercadolivre.com.br/p/MLB19864077
 
 1º em Cuidados com o Cabelo | Máscara De Equilibrio Do Ph Amend Essencial Acidificante
 https://www.mercadolivre.com.br/p/MLB42456000
+
+1º em Cuidados com o Cabelo | Elseve Óleo Extraordinário Nutrição Anti-Frizz 100ml
+https://www.mercadolivre.com.br/p/MLB26080271
 
 1º em Curativos | Curativo Filme Transparente Impermeável Pharmafix PU Rolo 10cm x 10m Adesivo Para Fixação De Curativos E Cateteres Pharmaplast
 https://www.mercadolivre.com.br/p/MLB74422809
@@ -22187,6 +22190,9 @@ https://www.mercadolivre.com.br/p/MLB26441604
 1º em Kits de Artefatos | Secador De Cabelos Style Azul Tiffany 2000w Taiff Azul
 https://www.mercadolivre.com.br/p/MLB18572379
 
+1º em Kits de Cuidado com a Pele | Kit Principia para Rotina de Skincare Pele Sensível com Protetor Solar FPS 60
+https://www.mercadolivre.com.br/p/MLB53618239
+
 1º em Lenços Reutilizáveis | Gel Esfoliante Facial Quarxery para Limpeza Profunda com Niacinamida e Vitamina E - Pack de 2
 https://www.mercadolivre.com.br/p/MLB62984210
 
@@ -22225,6 +22231,9 @@ https://www.mercadolivre.com.br/p/MLB19433584
 
 1º em Manuais | Kit 4 Extrator Removedor De Cravo Espinha Acne Inox Com Estojo
 https://www.mercadolivre.com.br/p/MLB66940508
+
+1º em Maquiagem | Kit Pincel De Maquiagem Com 13 Unidades Sombra Blush Cor Roxo
+https://www.mercadolivre.com.br/p/MLB41038891
 
 1º em Microblading | Pigmento Iron Works 15ml Micropigmentação Olhos Lábios , Cor Verde
 https://www.mercadolivre.com.br/p/MLB24382028
@@ -22295,11 +22304,11 @@ https://www.mercadolivre.com.br/p/MLB74451075
 1º em Pentes Alinhadores de Barbas | Pente Garfo Black Power Afro Médio Profissional Aço Inox UMI
 https://www.mercadolivre.com.br/p/MLB26910649
 
-1º em Perfumes | Body Splash Masculino Vibration 200ml - Primacial Perfume Bergamota Fresco
-https://www.mercadolivre.com.br/p/MLB70449712
-
 1º em Perfumes | O Boticário Liz Flora Desodorante Colônia 100ml
 https://www.mercadolivre.com.br/p/MLB36136752
+
+1º em Perfumes | Body Splash Masculino Vibration 200ml - Primacial Perfume Bergamota Fresco
+https://www.mercadolivre.com.br/p/MLB70449712
 
 1º em Peças de Barbeador Elétrico | Pente Disfarce Meio e 1 Beauty Salu Para Máquina Profissional Preta
 https://www.mercadolivre.com.br/p/MLB60416727
@@ -22327,9 +22336,6 @@ https://www.mercadolivre.com.br/p/MLB50832844
 
 1º em Portáteis | Pistola Nano Spray Pro Capilar Sem Fio Vapor Led 380ml Marca SONATTO SNT-PNANO K5
 https://www.mercadolivre.com.br/p/MLB76127274
-
-1º em Pranchas de Cabelo | Prancha de cabelo Gama Italy Eleganza Plus
-https://www.mercadolivre.com.br/p/MLB7975820
 
 1º em Preservativos | Camisinha Skyn Elite 16 Unidades
 https://www.mercadolivre.com.br/p/MLB21848789
@@ -22571,8 +22577,8 @@ https://www.mercadolivre.com.br/p/MLB18390579
 2º em Cuidados com a Pele | Protetor Solar Antimanchas Com Cor 2 Em Bastão 90fps Sallve
 https://www.mercadolivre.com.br/p/MLB44866959
 
-2º em Cuidados com o Cabelo | Máscara de Reconstrução Profunda para Cabelos Danificados, Força e Elasticidade Résistance Thérapiste Kérastase 200ml
-https://www.mercadolivre.com.br/p/MLB19462412
+2º em Cuidados com o Cabelo | Kit Amend Seca Sem Frizz + Acidificante O Queridinho
+https://www.mercadolivre.com.br/p/MLB62101338
 
 2º em Definitivos | Depilador Luz Pulsada Intensa IPL Basike De Sensacao Gelo Indolor Depilacao Definitiva, 9 Níveis De Ajuste 999999 Disparos, Para Intimos/Facial/Corpo, Depilador Intimo, Aparelho Depilacao Feminino
 https://www.mercadolivre.com.br/p/MLB62736410
@@ -22745,11 +22751,8 @@ https://www.mercadolivre.com.br/p/MLB24598932
 2º em Maletas de Maquiagem | Maleta De Maquiagem Anna Make R210 Vazia Imediato Mármore
 https://www.mercadolivre.com.br/p/MLB80617926
 
-2º em Manicure e Pedicure | NIVEA Hidratante Desodorante Beleza Radiante Cuidado Intenso 400ml - 48h de hidratação profunda que ajuda na reparação das áreas ressecadas.
-https://www.mercadolivre.com.br/p/MLB19150371
-
-2º em Maquiagem | Kit Pincel De Maquiagem Com 13 Unidades Sombra Blush Cor Roxo
-https://www.mercadolivre.com.br/p/MLB41038891
+2º em Manicure e Pedicure | Alicate para Cutículas Mundial 522 Classic Profissional
+https://www.mercadolivre.com.br/p/MLB27450485
 
 2º em Microblading | Glance Henna Rena Renna Para Sobrancelhas Rare Way Cor Loiro Claro
 https://www.mercadolivre.com.br/p/MLB55605523
@@ -22819,9 +22822,6 @@ https://www.mercadolivre.com.br/p/MLB17437844
 
 2º em Protetores Labiais | EUCERIN Aquaphor Reparador Labial 10ml - Repara e protege os lábios ressercados
 https://www.mercadolivre.com.br/p/MLB21883206
-
-2º em Proteção Solar | Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais Clareia a pele 50g
-https://www.mercadolivre.com.br/p/MLB60416809
 
 2º em Proteção para Incontinência | Fralda Geriátrica Adulto Confort Master Pants | Tamanho P/M | 32 Unidades
 https://www.mercadolivre.com.br/p/MLB56236618
@@ -23030,11 +23030,11 @@ https://www.mercadolivre.com.br/p/MLB67502189
 3º em Cuidado do Corpo | Cetaphil Loção Hidratante Corporal e Facial para Pele Sensível, Normal a Seca 1L - Hidratação 48h
 https://www.mercadolivre.com.br/p/MLB55232692
 
-3º em Cuidados com a Pele | Kit Principia para Rotina de Skincare Pele Sensível com Protetor Solar FPS 60
-https://www.mercadolivre.com.br/p/MLB53618239
+3º em Cuidados com a Pele | Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais Clareia a pele 50g
+https://www.mercadolivre.com.br/p/MLB60416809
 
-3º em Cuidados com o Cabelo | Elseve Óleo Extraordinário Nutrição Anti-Frizz 100ml
-https://www.mercadolivre.com.br/p/MLB26080271
+3º em Cuidados com o Cabelo | Máscara de Reconstrução Profunda para Cabelos Danificados, Força e Elasticidade Résistance Thérapiste Kérastase 200ml
+https://www.mercadolivre.com.br/p/MLB19462412
 
 3º em Cuidados com o Cabelo | Escova Progressiva 150g - Fashion Gold
 https://www.mercadolivre.com.br/p/MLB52363091
@@ -23204,8 +23204,8 @@ https://www.mercadolivre.com.br/p/MLB68723657
 3º em Maletas de Maquiagem | Kit Maleta de Maquiagem Infantil Bolsa Flor 44 Peças Espelho Com Paletas Acessórios Bolsinha Presente Menina Completo Cor Lilás
 https://www.mercadolivre.com.br/p/MLB81047832
 
-3º em Manicure e Pedicure | Alicate para Cutículas Mundial 522 Classic Profissional
-https://www.mercadolivre.com.br/p/MLB27450485
+3º em Manicure e Pedicure | NIVEA Hidratante Desodorante Beleza Radiante Cuidado Intenso 400ml - 48h de hidratação profunda que ajuda na reparação das áreas ressecadas.
+https://www.mercadolivre.com.br/p/MLB19150371
 
 3º em Maquiagem | Corretivo de alta cobertura Natura Una Extrema
 https://www.mercadolivre.com.br/p/MLB23535579
@@ -23486,8 +23486,8 @@ https://www.mercadolivre.com.br/p/MLB35505202
 4º em Cuidados com a Pele | Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml
 https://www.mercadolivre.com.br/p/MLB21361292
 
-4º em Cuidados com o Cabelo | Óleo Capilar wella Oil Reflect 30ml
-https://www.mercadolivre.com.br/p/MLB22203782
+4º em Cuidados com o Cabelo | Revlon Uniq One 150 ml – Tratamento Multifuncional para Cabelos: 10 Benefícios em 1 Produto – Reparação, Brilho, Proteção Térmica e Controle de Frizz
+https://www.mercadolivre.com.br/p/MLB21590464
 
 4º em Curativos | Mepiform Molnlycke 4x30 cm | Curativo de Silicone - 1 Unid
 https://www.mercadolivre.com.br/p/MLB22831842
@@ -23683,6 +23683,9 @@ https://www.mercadolivre.com.br/p/MLB29387416
 
 4º em Pentes | Belliz Company Pente Ricca Para Fitagem De Cabelos Cachos Cód 1016 Cor Roxo
 https://www.mercadolivre.com.br/p/MLB38758854
+
+4º em Perfumes | Perfume Feminino Touti My Soul Floral Frutado 100 ml
+https://www.mercadolivre.com.br/p/MLB49492439
 
 4º em Perucas | Protese Capilar Masculina Nó Base Micropele Tamanho Da Base 20x25 Tonalidade 1b
 https://www.mercadolivre.com.br/p/MLB54849097
@@ -24467,8 +24470,8 @@ https://www.mercadolivre.com.br/p/MLB47685788
 6º em Pentes | Pente Quente Elétrico Bivolt Alisa E Modela Potente 4 Níveis Cor dourado
 https://www.mercadolivre.com.br/p/MLB54222223
 
-6º em Perfumes | Perfume Feminino Touti My Soul Floral Frutado 100 ml
-https://www.mercadolivre.com.br/p/MLB49492439
+6º em Perfumes | Perfume Lattafa Asad Eau de Parfum 100ml Masculino versão Importada
+https://www.mercadolivre.com.br/p/MLB51189130
 
 6º em Perfumes | O Boticário Egeo Bomb Black Masculino
 https://www.mercadolivre.com.br/p/MLB19325384
@@ -24946,9 +24949,6 @@ https://www.mercadolivre.com.br/p/MLB72120121
 
 7º em Tratamentos | Passo 1 E 2 Brow Lamination E Lash Lifting Master 7g Pocket
 https://www.mercadolivre.com.br/p/MLB67935973
-
-7º em Tratamentos com o Cabelo | Kit Amend Seca Sem Frizz + Acidificante O Queridinho
-https://www.mercadolivre.com.br/p/MLB62101338
 
 7º em Trimmers | Aparador de Pelos Kemei KM-6511 Nariz Orelhas Sem Fio Preto
 https://www.mercadolivre.com.br/p/MLB22357681
@@ -29662,6 +29662,9 @@ https://www.mercadolivre.com.br/p/MLB74451511
 1º em Jogos de Tabuleiro e Cartas | Jogo Stop De Palavras Adedonha Educativo Infantil Interativo Familia Adultos E Crianças Babuu Brinquedos Educativos
 https://www.mercadolivre.com.br/p/MLB66141214
 
+1º em Jogos de Tabuleiro e Cartas | Jogo De Bingo Completo Com 90 Números Globo E Cartelas Completo Festa Junina Família Atacarejo Kids
+https://www.mercadolivre.com.br/p/MLB62798728
+
 1º em Kits | Kit Ping Pong Raquete Rede Retrátil Mesa Tênis Portátil Ultshop Ferragens
 https://www.mercadolivre.com.br/p/MLB60118314
 
@@ -29962,9 +29965,6 @@ https://www.mercadolivre.com.br/p/MLB79142934
 2º em Bonecas de Porcelana | Boneco Galo Hei Hei da Moana para Coleção Cotiplás
 https://www.mercadolivre.com.br/p/MLB27628164
 
-2º em Bonecas, Bonecos e Bebês | Bebê Boneca Reborn Menina Maddie Unicórnio Corpinho Silicone
-https://www.mercadolivre.com.br/p/MLB66595119
-
 2º em Bonecos e Bonecas | Casinha Boneca Coelho Brinquedo Infantil Mini Cenários Móveis Acessórios Coleção HopJoy Maxi Toys - Mini Cozinha
 https://www.mercadolivre.com.br/p/MLB78452515
 
@@ -30091,7 +30091,7 @@ https://www.mercadolivre.com.br/p/MLB24657493
 2º em Jogos de Encaixe e Empilhar | Jogo Pescaria Magnética Imã Madeira Educativo Pedagógico Fundo Do Mar
 https://www.mercadolivre.com.br/p/MLB86176187
 
-2º em Jogos de Tabuleiro e Cartas | Blister Triplo Pokémon Reinado Delta Spritzee 19 Cartas
+2º em Jogos de Tabuleiro e Cartas | Blister Triplo Pokémon Reinado Delta - 19 Cartas Português
 https://www.mercadolivre.com.br/p/MLB81506699
 
 2º em Jogos de Tabuleiro e Cartas | Jogo de Cartas Sem Misericórdia com Novas Regras e Sanções, Para Crianças de 7 anos em Forward
@@ -30196,8 +30196,8 @@ https://www.mercadolivre.com.br/p/MLB68647034
 2º em Pebolins | Mini Mesa Pebolim Totó Infantil Futebol Portátil Com 2 Bolas - C/ APOIO
 https://www.mercadolivre.com.br/p/MLB77841053
 
-2º em Pelúcias | Bluey Bingo Pelúcia Familia Bingo Chilli Bandit Disney
-https://www.mercadolivre.com.br/p/MLB37288971
+2º em Pelúcias | Xuxão Apoio Urso Banguela Fúria Da Noite Gigante 100cm Pelúcia Preto
+https://www.mercadolivre.com.br/p/MLB67991030
 
 2º em Pelúcias | Urso De Pelúcia Teddy Bear Grande Com Laço 50cm Antialérgico Cor Avelã Com Vermelho
 https://www.mercadolivre.com.br/p/MLB41276025
@@ -30556,8 +30556,8 @@ https://www.mercadolivre.com.br/p/MLB9964705
 3º em Jogos de Mágica | Exploding Kittens: Proibidão, Asmodee, Jogo de Cartas Adulto, 2 a 5 jogadores, Idade +18, Partidas de 15 minutos
 https://www.mercadolivre.com.br/p/MLB54152198
 
-3º em Jogos de Tabuleiro e Cartas | Jogo De Bingo Completo Com 90 Números Globo E Cartelas Completo Festa Junina Família Atacarejo Kids
-https://www.mercadolivre.com.br/p/MLB62798728
+3º em Jogos de Tabuleiro e Cartas | Jogo de Bingo Completo com Globo Giratório 90 Bolinhas Numeradas e 48 Cartelas Base Conferidora Bingo de Mesa para 2 a 6 Jogadores Infantil e Adulto Família Kizumba
+https://www.mercadolivre.com.br/p/MLB66298310
 
 3º em Kit de Utensilios para Cozinha | FALLOVE Kit Panelinhas E Utensílios De Cozinha Para Crianças Em Aço Inoxidável, 13 Peças Fallove Prateado
 https://www.mercadolivre.com.br/p/MLB75497134
@@ -30642,9 +30642,6 @@ https://www.mercadolivre.com.br/p/MLB74639815
 
 3º em Patinetes | Atentu Patinete Infantil Menina Menino Adulto Adolescente preto e dobrável
 https://www.mercadolivre.com.br/p/MLB26008754
-
-3º em Pelúcias | Xuxão Apoio Urso Banguela Fúria Da Noite Gigante 100cm Pelúcia Preto
-https://www.mercadolivre.com.br/p/MLB67991030
 
 3º em Penteadeiras | Penteadeira Infantil Com Acessórios Para Menina Princesa Cor Rosa
 https://www.mercadolivre.com.br/p/MLB54357581
@@ -30967,14 +30964,11 @@ https://www.mercadolivre.com.br/p/MLB63636006
 4º em Jogos de Mágica | Kit De Mágicas 30 02525 Truques Grow
 https://www.mercadolivre.com.br/p/MLB20322393
 
-4º em Jogos de Tabuleiro e Cartas | Jogo de Bingo Completo com Globo Giratório 90 Bolinhas Numeradas e 48 Cartelas Base Conferidora Bingo de Mesa para 2 a 6 Jogadores Infantil e Adulto Família Kizumba
-https://www.mercadolivre.com.br/p/MLB66298310
+4º em Jogos de Tabuleiro e Cartas | Não Pode - Jogo De Cartas Party Games
+https://www.mercadolivre.com.br/p/MLB61758353
 
 4º em Jogos de Tabuleiro e Cartas | Jogo Da Forca Boneco Magnético Interativo Educativo Pedagógico Caça Palavras Amigos Família
 https://www.mercadolivre.com.br/p/MLB81907873
-
-4º em Jogos de Tabuleiro e Cartas | Não Pode - Jogo De Cartas Party Games
-https://www.mercadolivre.com.br/p/MLB61758353
 
 4º em Kits de Beleza | Kit Maquiagem Infantil Completo com Maleta Estojo Espelho e Acessórios Maquiagem Lavável e Hipoalergênica Maleta de Maquiagem Infantil Kizumba
 https://www.mercadolivre.com.br/p/MLB66760649
@@ -31038,6 +31032,9 @@ https://www.mercadolivre.com.br/p/MLB77255550
 
 4º em Pebolins | Mesa Pebolim Futebol Mini Infantil Totó Jogo Madeira com 2 Bolas e 2 Placares Manuais 58 Peças Menino Menina Brinquedo Kizumba
 https://www.mercadolivre.com.br/p/MLB81233650
+
+4º em Pelúcias | Pelúcia Capivara Inverno Marrom Brasiliana Tech, Bichinho de Pelúcia Macio e Fofinho para Abraçar, Decoração de Quarto, Sala, Sofá e Cama, Presente Criativo, Fofo e Divertido para Amantes de Capivaras
+https://www.mercadolivre.com.br/p/MLB65323762
 
 4º em Penteadeiras | Penteadeira de Maquiagem Infantil Salão De Beleza Princesa Maleta Brinquedo GIO GIU
 https://www.mercadolivre.com.br/p/MLB81718077
@@ -31147,7 +31144,7 @@ https://www.mercadolivre.com.br/p/MLB81028406
 5º em Acessórios e Munições | 100 Refil Dardos Nerf Evolvere Munição Lançador Compatível 7cm
 https://www.mercadolivre.com.br/p/MLB24657588
 
-5º em Anti-stress e Engenho | Manteiga anti-stress viral Squishy Butter Fun amarela
+5º em Anti-stress e Engenho | Manteiga Squishy Taba Macio Brinquedo Sensorial Antiestresse Fidget Toy Realista Formato de Barra de Manteiga para Apertar e Amassar com Textura Suave e Toque Fofo para Relaxamento e Diversão Criativa
 https://www.mercadolivre.com.br/p/MLB78450738
 
 5º em Ar Livre e Playground | Balanço Infantil GuiBrink de Plástico para Bebê Com Cinto Segurança e Corda
@@ -31225,8 +31222,8 @@ https://www.mercadolivre.com.br/p/MLB69114493
 5º em Brinquedos Infláveis | Boia Cobertura Cabana Amarela Inflável Flutuante Infantil 15kg
 https://www.mercadolivre.com.br/p/MLB42804491
 
-5º em Brinquedos de Montar | LEGO Speed Champions Oracle Red Bull Racing RB20 F1 77243; Conjunto de construção de carro de corrida; Modelo de Fórmula 1 com detalhes autênticos; Inclui piloto; Presente de Natal; 10+
-https://www.mercadolivre.com.br/p/MLB46053660
+5º em Brinquedos de Montar | Brinquedo Bloco De Montar Personagens Desenho Animado Quantidade De Peças 135 Versão Do Personagem Leitão
+https://www.mercadolivre.com.br/p/MLB45739690
 
 5º em Brinquedos para Banho | Brinquedo de banho Buba 13608 baleia - rosa
 https://www.mercadolivre.com.br/p/MLB36365393
@@ -31405,14 +31402,8 @@ https://www.mercadolivre.com.br/p/MLB57419787
 5º em Pebolins | Mini Futebol de Mesa Totó Pebolim 51x32x9 cm Portátil MDF Infantil
 https://www.mercadolivre.com.br/p/MLB39322050
 
-5º em Pelúcias | Buba Pelúcia de Atividades Treme-Treme Zoo Elefante
-https://www.mercadolivre.com.br/p/MLB23530643
-
 5º em Pelúcias | Urso de Pelúcia Formando Universitário Toybrink Caramelo de 20cm
 https://www.mercadolivre.com.br/p/MLB75817072
-
-5º em Pelúcias | Pelúcia Capivara Inverno Marrom da Brasiliana Tech para Decoração e Presente
-https://www.mercadolivre.com.br/p/MLB65323762
 
 5º em Penteadeiras | Penteadeira Infantil Brinquedo Maleta Rosa com Espelho Secador Escova Perfume Bijuterias Acessórios Maquiagem Beleza Menina Faz de Conta Kizumba
 https://www.mercadolivre.com.br/p/MLB81205431
@@ -31567,14 +31558,20 @@ https://www.mercadolivre.com.br/p/MLB72844521
 6º em Bonecas de Porcelana | Mini Boneca Monster High Bola De Cristal Modelo Surpresa
 https://www.mercadolivre.com.br/p/MLB51895745
 
+6º em Bonecas, Bonecos e Bebês | Boneca Patinadora Robô que Anda de Patins Dança e Canta com Luzes LED Skating Girl Brinquedo Musical Infantil para Menina 30cm Kizumba
+https://www.mercadolivre.com.br/p/MLB53664803
+
+6º em Bonecos e Bonecas | Bebê Boneca Reborn Menina Maddie Unicórnio Corpinho Silicone
+https://www.mercadolivre.com.br/p/MLB66595119
+
 6º em Botões | Botão para futebol de botão Gulliver Cristal cor verde - kit x 2 unidades
 https://www.mercadolivre.com.br/p/MLB44846277
 
 6º em Brinquedos de Faz de Conta | Mini Geladeira de Brinquedo Epsilon Rosa com Luz LED e 2 Cápsulas Surpresa
 https://www.mercadolivre.com.br/p/MLB74960150
 
-6º em Brinquedos de Montar | Brinquedo Bloco De Montar Personagens Desenho Animado Quantidade De Peças 135 Versão Do Personagem Leitão
-https://www.mercadolivre.com.br/p/MLB45739690
+6º em Brinquedos de Montar | LEGO Speed Champions Oracle Red Bull Racing RB20 F1 77243; Conjunto de construção de carro de corrida; Modelo de Fórmula 1 com detalhes autênticos; Inclui piloto; Presente de Natal; 10+
+https://www.mercadolivre.com.br/p/MLB46053660
 
 6º em Brinquedos de Montar | LEGO Minecraft - A Batalha da Lava no Nether - 99 Peças - 21266
 https://www.mercadolivre.com.br/p/MLB44895132
@@ -31738,6 +31735,9 @@ https://www.mercadolivre.com.br/p/MLB65773201
 6º em Pebolins | Mini Mesa Pebolim Portátil 70cm Super Craque Master - Dm Toys Madeira
 https://www.mercadolivre.com.br/p/MLB66694374
 
+6º em Pelúcias | Bluey Bingo Pelúcia Familia Bingo Chilli Bandit Disney
+https://www.mercadolivre.com.br/p/MLB37288971
+
 6º em Penteadeiras | Penteadeira Infantil Pequena Princesa Kit Completo Salão de Beleza Faz de Conta Camarim com Espelho Acrílico 30 Acessórios Secador Escova Presilhas Elásticos Frascos Cabeleireira Presente Natal Uggla
 https://www.mercadolivre.com.br/p/MLB85043669
 
@@ -31845,9 +31845,6 @@ https://www.mercadolivre.com.br/p/MLB67679550
 
 7º em Acessórios | Kit Miniaturas Maquete Terrário 2 Bancos 2 Postes 1 Ponte Mad Maker
 https://www.mercadolivre.com.br/p/MLB27109226
-
-7º em Anti-stress e Engenho | Squishy Bolinha Médio Garra Colorido Slow Rising para Crianças
-https://www.mercadolivre.com.br/p/MLB79315772
 
 7º em Areias Mágicas | Areia De Modelar Brinquedo Massa + Moldes Castelo 300g Mágica Multicor
 https://www.mercadolivre.com.br/p/MLB28646521
@@ -32433,6 +32430,9 @@ https://www.mercadolivre.com.br/p/MLB24283015
 
 9º em Alimentos de Brinquedo | Kit Comidinha Infantil 12 Peças Doceria Confeitaria Sorveteria Caixa Registradora Bandeja Cesta Sorvete Bolo Doces Menina Menino Brinquedo Kizumba
 https://www.mercadolivre.com.br/p/MLB79648239
+
+9º em Anti-stress e Engenho | Squishy Bolinha Médio Garra Colorido Slow Rising para Crianças
+https://www.mercadolivre.com.br/p/MLB79315772
 
 9º em Anti-stress e Engenho | Cubo Antiestresse Cube 5 Sentidos Brinquedos Squishy Cor Variada
 https://www.mercadolivre.com.br/p/MLB43472299
@@ -33042,9 +33042,6 @@ https://www.mercadolivre.com.br/p/MLB68086238
 
 11º em Bonecas, Bonecos e Bebês | Boneca Bebê Reborn Recém Nascida Livia Pode Dar Banho
 https://www.mercadolivre.com.br/p/MLB74350225
-
-11º em Bonecos e Bonecas | Boneca Patinadora Robô que Anda de Patins Dança e Canta com Luzes LED Skating Girl Brinquedo Musical Infantil para Menina 30cm Kizumba
-https://www.mercadolivre.com.br/p/MLB53664803
 
 11º em Botões | Jogo Futebol Gulliver Brasil x Espanha Maleta Infantil
 https://www.mercadolivre.com.br/p/MLB28777785
@@ -33844,6 +33841,9 @@ https://www.mercadolivre.com.br/p/MLB46360110
 13º em Álbuns de figurinhas | Álbum Topps Fórmula 1 Conjunto completo ☆ Coleção completa F1
 https://www.mercadolivre.com.br/p/MLB81609028
 
+14º em Anti-stress e Engenho | Squishy Brinquedo Antistress Macio Glitter Bolinha Raro Dump
+https://www.mercadolivre.com.br/p/MLB80228822
+
 14º em Areias Mágicas | Areia Mágica Cinética Castelinhos Art Kids 400 g - Acrilex Cor Azul/Roxo
 https://www.mercadolivre.com.br/p/MLB27281737
 
@@ -34113,9 +34113,6 @@ https://www.mercadolivre.com.br/p/MLB22721108
 
 15º em Acessórios | Sylvanian Families A Primeira Casa Epoch Casinha de Bonecas Completa com Móveis.
 https://www.mercadolivre.com.br/p/MLB36072866
-
-15º em Anti-stress e Engenho | Squishy Brinquedo Antistress Macio Glitter Bolinha Raro Dump
-https://www.mercadolivre.com.br/p/MLB80228822
 
 15º em Balanços | Balanço Infantil De Disco Colorido Suspenso Quintal Com Corda Giratorio Suporta 400kg
 https://www.mercadolivre.com.br/p/MLB51037727
@@ -35317,6 +35314,9 @@ https://www.mercadolivre.com.br/p/MLB27721787
 20º em Pebolins | Futebol De Mesa Infantil Pebolim Totó Com Placar 02 Bolinhas
 https://www.mercadolivre.com.br/p/MLB21607179
 
+20º em Pelúcias | Buba Pelúcia de Atividades Treme-Treme Zoo Elefante
+https://www.mercadolivre.com.br/p/MLB23530643
+
 20º em Pianos e Teclados | Teclado Instrumento Musical Infantil BigFun com 61 Teclas e Microfone, 16 Timbres, 10 Ritmos e Funções de Gravação e Reprodução
 https://www.mercadolivre.com.br/p/MLB80590789
 
@@ -35403,6 +35403,9 @@ https://www.mercadolivre.com.br/p/MLB79700072
 1º em Babadores | Babador de Silicone com Pega Migalhas Buba Gumy Azul
 https://www.mercadolivre.com.br/p/MLB27044593
 
+1º em Bagagem e Acessórios de Viagem | Mala de Bordo Rígida Sweet Studio Bege para Viagem, 55 cm, com Rodas Duplas e Cadeado Bege 2080
+https://www.mercadolivre.com.br/p/MLB50127419
+
 1º em Bolsas Esportivas | Bolsa De Viagem Mala Transversal Academia Unisex Resistente Cor Rosa Liso
 https://www.mercadolivre.com.br/p/MLB29242476
 
@@ -35447,9 +35450,6 @@ https://www.mercadolivre.com.br/p/MLB27951245
 
 1º em Indumentária Laboral e Escolar | Lanterna Tática Militar T9 Mais Forte Do Mundo Potente Led Recarregável - Allume Iluminação Decorativa
 https://www.mercadolivre.com.br/p/MLB70041714
-
-1º em Kits de Bolsas | Kit Bolsas Feminina Sacola Transversal Tira Colo Carteira Cor Verde Militar
-https://www.mercadolivre.com.br/p/MLB65183403
 
 1º em Lanternas | Lanterna Tatica LED Mais Forte do Mundo 1000m Potente Zoom Telescópico Alto Brilho Resistente Agua Sitio Fazenda APEGASHOP
 https://www.mercadolivre.com.br/p/MLB80613939
@@ -35549,6 +35549,9 @@ https://www.mercadolivre.com.br/p/MLB80244522
 
 2º em Bolsas Táticas | Mochila Tática Militar Grande Masculina Reforçada Resistente Preto Liso
 https://www.mercadolivre.com.br/p/MLB75060545
+
+2º em Bonés, Chapéus e Boinas | Viseira Turbante Feminina Dupla Face Proteção Solar Uv50+ Luxo Praia Piscina Férias Verão Marca Lemon Shark Cor Marrom Escuro e Preto
+https://www.mercadolivre.com.br/p/MLB80664801
 
 2º em Cachecóis e Leços | Kit 2 Un Bandana Lenço Rock Motoqueiro Cabeça Vermelho Preto Preto/vermelho Único
 https://www.mercadolivre.com.br/p/MLB73064640
@@ -35660,6 +35663,9 @@ https://www.mercadolivre.com.br/p/MLB70293905
 
 2º em Turbantes | Kit 4 Turbante Touca Feminino Elegante Turbantes E Cores Plentifull
 https://www.mercadolivre.com.br/p/MLB72875514
+
+2º em Tênis | Kappa ZENIT Masculino K135 - Padrão
+https://www.mercadolivre.com.br/p/MLB81297504
 
 2º em Véus | Véu CCB Bordado Cornely Branco Seda Cetim Verona 1,62x62cm
 https://www.mercadolivre.com.br/p/MLB45021519
@@ -35867,6 +35873,9 @@ https://www.mercadolivre.com.br/p/MLB29284583
 
 4º em Lentes de Reposição | Lentes Hotlentes Compatíveis Oakley Holbrook Proteção UV 400 Azul Agua
 https://www.mercadolivre.com.br/p/MLB54213341
+
+4º em Malas | Mala De Viagem Bordo Mão Pequena 10kg Abs Cadeado 360 Azul
+https://www.mercadolivre.com.br/p/MLB80854232
 
 4º em Malas e Bolsas | Mochila jiesipote-9242 À Prova D'água Reforçada Expansível Cor Preto
 https://www.mercadolivre.com.br/p/MLB74678961
@@ -36141,8 +36150,8 @@ https://www.mercadolivre.com.br/p/MLB63560937
 6º em Luvas | Luva Solar Flambe Proteção UV Antiderrapante Preta Tamanho G
 https://www.mercadolivre.com.br/p/MLB58582685
 
-6º em Malas e Bolsas | Mala de Bordo Rígida Sweet Studio Bege para Viagem, 55 cm, com Rodas Duplas e Cadeado Bege 2080
-https://www.mercadolivre.com.br/p/MLB50127419
+6º em Malas e Bolsas | Kit Organizador de Mala com 7 Necessaires Impermeáveis para Viagem
+https://www.mercadolivre.com.br/p/MLB51591660
 
 6º em Mangas de Compressão | Manguito Unissex Proteção Uv Lupo Sport Cor Preto Tamanho G
 https://www.mercadolivre.com.br/p/MLB56055866
@@ -36239,12 +36248,6 @@ https://www.mercadolivre.com.br/p/MLB56237185
 
 7º em Luvas Táticas | Luva Airsoft Tática Meio Dedo Paintball Militar Esporte Moto Marrom M
 https://www.mercadolivre.com.br/p/MLB72688730
-
-7º em Malas e Bolsas | Kit Organizador de Mala com 7 Necessaires Impermeáveis para Viagem
-https://www.mercadolivre.com.br/p/MLB51591660
-
-7º em Moda e calçados | Kappa ZENIT Masculino K135 - Padrão
-https://www.mercadolivre.com.br/p/MLB81297504
 
 7º em Máscara de Dormir Elétrica | Mascara De Dormir Relaxar Estudar Faixa Sem Fio Tapa Olho 3 Em 1 Fone Bluetooth Mp3 Player Mpmax
 https://www.mercadolivre.com.br/p/MLB60118684
@@ -36344,6 +36347,9 @@ https://www.mercadolivre.com.br/p/MLB67847364
 
 8º em Malas | Mala Bordo Abs Sestini 360 Essencial 2 Com Roda Removível Preto
 https://www.mercadolivre.com.br/p/MLB68292899
+
+8º em Malas e Bolsas | Necessaire Estojo Organizador Higiene Trabalho Viagem Unissex Masculino Feminino Tecido Impermeável Marca Lemon Shark Cor Preto
+https://www.mercadolivre.com.br/p/MLB75531405
 
 8º em Mangas de Compressão | Manguito Rock Bros Manga De Compressão Com Proteção Solar Preto
 https://www.mercadolivre.com.br/p/MLB56204570
@@ -36462,9 +36468,6 @@ https://www.mercadolivre.com.br/p/MLB72888208
 9º em Malas | Mala Sweet Studio Mala De Viagem Abs Bege Média M275
 https://www.mercadolivre.com.br/p/MLB81053313
 
-9º em Malas e Bolsas | Necessaire Estojo Organizador Higiene Trabalho Viagem Unissex Masculino Feminino Tecido Impermeável Marca Lemon Shark Cor Preto
-https://www.mercadolivre.com.br/p/MLB75531405
-
 9º em Mochilas | Mochila Notebook 17 Impermeável Reforçada Grande Masculina USB Escolar Trabalho Rincostar Preta Preto Liso
 https://www.mercadolivre.com.br/p/MLB58382190
 
@@ -36497,9 +36500,6 @@ https://www.mercadolivre.com.br/p/MLB44918191
 
 9º em Toalhas de Praia | Toalha Banho Praia Piscina 70x140cm Dohler Artesanalle Liso Cor Bege
 https://www.mercadolivre.com.br/p/MLB70293587
-
-10º em Acessórios de Moda | Guarda Chuva GAROA Automático Reforçado Proteção Solar Sombrinha
-https://www.mercadolivre.com.br/p/MLB55212234
 
 10º em Algemas Táticas | Algema de Dobradiça Impactus Prata Niquelado
 https://www.mercadolivre.com.br/p/MLB28806957
@@ -36678,11 +36678,11 @@ https://www.mercadolivre.com.br/p/MLB56642405
 11º em Malas | Mala de bordo 10kg ABS Rodas 360° Removíveis Londres Swiss Move Preto
 https://www.mercadolivre.com.br/p/MLB27801242
 
-11º em Malas e Bolsas | Mochila Masculina Faculdade Impermeável Resistente Grande Trabalho Escola Cor Preto Desenho Do Tecido Liso
-https://www.mercadolivre.com.br/p/MLB60709649
-
 11º em Mochilas | Mochila Masculina Reforçada Grande Resistente Notebook Impermeável Trabalho Escolar Faculdade Feminino Unissex Preto Liso Dazzore
 https://www.mercadolivre.com.br/p/MLB66275084
+
+11º em Moda e calçados | Chinelo Feminino Slim Havaianas Liso
+https://www.mercadolivre.com.br/p/MLB45474714
 
 11º em Máscaras de Dormir | Máscara de Dormir C/ Fone Bluetooth Midy, Sem Fio e Ajustável, Cinza
 https://www.mercadolivre.com.br/p/MLB25327432
@@ -36828,6 +36828,9 @@ https://www.mercadolivre.com.br/p/MLB18605733
 13º em Acessórios | Bolsa Mala Bagagem De Mao Bordo Aviao Viagem Passeio Media Cor Azul Escuro Pink
 https://www.mercadolivre.com.br/p/MLB62475698
 
+13º em Acessórios de Moda | Cinto Duplo Masculino Couro Dupla Face 2 Em 1 Preto Marrom Social 120CM
+https://www.mercadolivre.com.br/p/MLB68347781
+
 13º em Algemas Táticas | Chave Algema Invictus Militar Policia Aço Algemas Cor Prateado
 https://www.mercadolivre.com.br/p/MLB28402186
 
@@ -36873,11 +36876,11 @@ https://www.mercadolivre.com.br/p/MLB49520239
 13º em Lentes de Reposição | Lente Oakley Radar Ev Path Prizm Trail
 https://www.mercadolivre.com.br/p/MLB46182251
 
+13º em Malas e Bolsas | Mochila Masculina Faculdade Impermeável Resistente Grande Trabalho Escola Cor Preto Desenho Do Tecido Liso
+https://www.mercadolivre.com.br/p/MLB60709649
+
 13º em Mochilas | Bolsa Masculina Transversal Shoulder Bag Com Cadeado e USB 32cm
 https://www.mercadolivre.com.br/p/MLB82682421
-
-13º em Moda e calçados | Chinelo Feminino Slim Havaianas Liso
-https://www.mercadolivre.com.br/p/MLB45474714
 
 13º em Máscaras de Dormir | Kit 2 Máscara Dormir 3d Blackout Anatômica Bloqueio Luz Sono Tapa Olho Ajustável Confortável Espuma Macio Preto Regulável Viagem Anti Luz
 https://www.mercadolivre.com.br/p/MLB81564212
@@ -36902,9 +36905,6 @@ https://www.mercadolivre.com.br/p/MLB27410446
 
 14º em Acessórios | Kit Babador Semaninha Bebe Impermeavel Com 7 Un Algodão Papi Cor Verde Divertidos
 https://www.mercadolivre.com.br/p/MLB27044609
-
-14º em Acessórios de Moda | Cinto Duplo Masculino Couro Dupla Face 2 Em 1 Preto Marrom Social 120CM
-https://www.mercadolivre.com.br/p/MLB68347781
 
 14º em Balanças para Malas | Balança para Mala Unit com Trava Prateada
 https://www.mercadolivre.com.br/p/MLB37275784
@@ -36954,6 +36954,9 @@ https://www.mercadolivre.com.br/p/MLB65618792
 14º em Lanternas | Lanterna Tatica 928 Recarregavel Led 12000lm Branco Preto
 https://www.mercadolivre.com.br/p/MLB78818082
 
+14º em Malas e Bolsas | Kit Necessaire Impermeável 3 Peças Organizador Feminino Cosméticos Mala Viagem Praia Marca Lemon Shark Cor Preto
+https://www.mercadolivre.com.br/p/MLB62977995
+
 14º em Mochilas | Mochila Feminina Bolsa Escolar Reforçada Trabalho C/ Pompom Preto Estampado
 https://www.mercadolivre.com.br/p/MLB60116473
 
@@ -36983,6 +36986,9 @@ https://www.mercadolivre.com.br/p/MLB44797746
 
 15º em Acessórios | Babador Para Idoso Natural Home Care Impermeável Azul Liso Azul 35x42cm
 https://www.mercadolivre.com.br/p/MLB74724185
+
+15º em Acessórios de Moda | Óculos de Sol Ray-Ban Justin RB4165 Quadrado Preto com Lente Polarizada P3
+https://www.mercadolivre.com.br/p/MLB36154529
 
 15º em Almofadas de Viagem | Almofada De Pescoço Sonos Tradicional Para Viagem E Descanso Cor Azul-escuro
 https://www.mercadolivre.com.br/p/MLB53372747
@@ -37040,9 +37046,6 @@ https://www.mercadolivre.com.br/p/MLB61260830
 
 15º em Luvas Táticas | Luva Tática Invictus Meio Dedo Fingerless Bunker Cor Preto Tamanho Gg
 https://www.mercadolivre.com.br/p/MLB56055388
-
-15º em Malas e Bolsas | Kit Necessaire Impermeável 3 Peças Organizador Feminino Cosméticos Mala Viagem Praia Marca Lemon Shark Cor Preto
-https://www.mercadolivre.com.br/p/MLB62977995
 
 15º em Mangas de Compressão | Manguito Com Luva Lupo Protetor Solar Uv 50 Unisex Cor Preto Tamanho Ùnico
 https://www.mercadolivre.com.br/p/MLB56066010
@@ -37119,8 +37122,8 @@ https://www.mercadolivre.com.br/p/MLB51430924
 16º em Malas | Mala Samsonite Bahia Lite EXP Pequena Preta
 https://www.mercadolivre.com.br/p/MLB51430805
 
-16º em Malas e Bolsas | Mala De Viagem Sweet Studio Bordo Com Zíper Extensor Abs Rodinhas 360 Leva Na Cabine Do Avisão Resistente Preto 2090
-https://www.mercadolivre.com.br/p/MLB51230190
+16º em Malas e Bolsas | Kit Bolsas Feminina Transversal Média + Tira Colo + Carteira Cor Caramelo
+https://www.mercadolivre.com.br/p/MLB61436781
 
 16º em Suspensórios | Segura Camisa Ajustavel Cinto Elástico Masculino Social Slim Cor Preto
 https://www.mercadolivre.com.br/p/MLB27048034
@@ -37131,8 +37134,8 @@ https://www.mercadolivre.com.br/p/MLB33711079
 16º em Toalhas de Praia | Toalha Banhão Banho Gigante Karsten Unika 100% Algodão Cor Lunar
 https://www.mercadolivre.com.br/p/MLB70320024
 
-17º em Acessórios de Moda | Óculos de Sol Ray-Ban Justin RB4165 Quadrado Preto com Lente Polarizada P3
-https://www.mercadolivre.com.br/p/MLB36154529
+17º em Acessórios de Moda | Leque De Mão Grande Taichi Kung Fu Dança Festa Liso 63x34 Cm Cor Vermelho Lisa
+https://www.mercadolivre.com.br/p/MLB45649262
 
 17º em Algemas Táticas | Algema Regulável Com Chave E Pelúcia Atóxica - Rosa
 https://www.mercadolivre.com.br/p/MLB26271484
@@ -37187,6 +37190,9 @@ https://www.mercadolivre.com.br/p/MLB69748766
 
 17º em Luvas Táticas | Luva Tática Militar Em Couro Legítimo Preto Impactus Tamanho M
 https://www.mercadolivre.com.br/p/MLB58982398
+
+17º em Malas e Bolsas | Bolsa Mala De Mão 10kg Feminina De Bordo Viagem Grande Cor Rosa Fortivus
+https://www.mercadolivre.com.br/p/MLB26687615
 
 17º em Mangas de Compressão | Manguito Unissex Proteção Uv Lupo Sport Cor Preto Tamanho P
 https://www.mercadolivre.com.br/p/MLB56062072
@@ -37266,8 +37272,8 @@ https://www.mercadolivre.com.br/p/MLB75102014
 18º em Malas | Mala De Viagem Bagaggio Polipropileno Route 32kgs Preto
 https://www.mercadolivre.com.br/p/MLB75101926
 
-18º em Malas e Bolsas | Kit Bolsas Feminina Transversal Média + Tira Colo + Carteira Cor Caramelo
-https://www.mercadolivre.com.br/p/MLB61436781
+18º em Malas e Bolsas | Mala De Viagem Sweet Studio Bordo Com Zíper Extensor Abs Rodinhas 360 Leva Na Cabine Do Avisão Resistente Preto 2090
+https://www.mercadolivre.com.br/p/MLB51230190
 
 18º em Mochilas | Mochila Reforçada Masculina Resistente Grande Notebook Executiva Trabalho Viagem escolar trabalho Preto Liso
 https://www.mercadolivre.com.br/p/MLB78778707
@@ -37307,9 +37313,6 @@ https://www.mercadolivre.com.br/p/MLB39343728
 
 18º em Véus | Manta Bidim Vp50 50m X 10cm Impermeabilização Eficiente Cor Branco
 https://www.mercadolivre.com.br/p/MLB44234276
-
-19º em Acessórios de Moda | Viseira Turbante Feminina Dupla Face Proteção Solar Uv50+ Luxo Praia Piscina Férias Verão Marca Lemon Shark Cor Marrom Escuro e Preto
-https://www.mercadolivre.com.br/p/MLB80664801
 
 19º em Balanças para Malas | Balança Bagagem Digital De Mão Com Alça Pesa Mala Até 50kg Portátil Mala De Viagem
 https://www.mercadolivre.com.br/p/MLB28257648
@@ -37356,8 +37359,8 @@ https://www.mercadolivre.com.br/p/MLB76755147
 19º em Leques | Kit Leque De Mão 21cm Bambu Branco Tsuru + Capinha Oriental Cor Capinha Preta
 https://www.mercadolivre.com.br/p/MLB44667195
 
-19º em Malas e Bolsas | Bolsa Mala De Mão 10kg Feminina De Bordo Viagem Grande Cor Rosa Fortivus
-https://www.mercadolivre.com.br/p/MLB26687615
+19º em Malas e Bolsas | Kit Bolsas Feminina Sacola Transversal Tira Colo Carteira Cor Verde Militar
+https://www.mercadolivre.com.br/p/MLB65183403
 
 19º em Mangas de Compressão | 2 Par Manguito Proteção Solar Uv Protetor Braço Ciclismo Cor 2 Pares Preto Tamanho Único
 https://www.mercadolivre.com.br/p/MLB77863581
@@ -37428,9 +37431,6 @@ https://www.mercadolivre.com.br/p/MLB25877053
 20º em Lanternas | Lanterna Tática Recarregável Com Lampião Sabre De Luz LED Zoom Power Bank B-Max BM-8553 | Lanterna Militar Potente USB-C Luz Vermelha Base Magnética Visor De Carga À Prova D'Água Alumínio Camping
 https://www.mercadolivre.com.br/p/MLB75431920
 
-20º em Malas e Bolsas | Mala De Viagem Bordo Mão Pequena 10kg Abs Cadeado 360 Azul
-https://www.mercadolivre.com.br/p/MLB80854232
-
 20º em Mochilas | Mochila Masculina Reforçada Para Notebook 17 Polegadas Preta Escolar Viagem Executiva Impermeável Expansível Até 38 Litros
 https://www.mercadolivre.com.br/p/MLB80776826
 
@@ -37467,7 +37467,7 @@ https://www.mercadolivre.com.br/p/MLB39567336
 20º em Óculos | Óculos de Sol Retro OC-B1 Redondo em Acetato com Proteção UV
 https://www.mercadolivre.com.br/p/MLB51228873
 
-== Casa, Móveis e Decoração (6734) ==
+== Casa, Móveis e Decoração (6733) ==
 
 1º em Accesórios de Instalação | Ralo De Fundo Inox Para Piscina De Alvenaria 50mm Great Pool
 https://www.mercadolivre.com.br/p/MLB70523768
@@ -37564,9 +37564,6 @@ https://www.mercadolivre.com.br/p/MLB85344899
 
 1º em Armadilhas de Baratas | Raid Armadilha Para Matar Baratas Caixa C/6 Iscas
 https://www.mercadolivre.com.br/p/MLB20711284
-
-1º em Armazenamento de Condimentos | Porta Temperos Condimentos 9 Unidades Potes Vidro Base Giratória Preto Organizador Cozinha Dosador Sólar
-https://www.mercadolivre.com.br/p/MLB66067381
 
 1º em Armazenamento e Organização | Kit 10 Pote De Vidro Marmita Hermético 370ml Freezer Vitrex
 https://www.mercadolivre.com.br/p/MLB78457348
@@ -37838,8 +37835,8 @@ https://www.mercadolivre.com.br/p/MLB65560669
 1º em Carteiras Escolares | Kit 10 Cadeiras Iso Fixa Escola Escritório Igreja Resistente Preto
 https://www.mercadolivre.com.br/p/MLB63650769
 
-1º em Casa e decoração | Lava Roupas Líquido Omo Lavanderia Profissional Lavagem 7 L
-https://www.mercadolivre.com.br/p/MLB17001072
+1º em Casa e decoração | Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Pink Liso
+https://www.mercadolivre.com.br/p/MLB59866601
 
 1º em Casas para Aves | Casinha Comedouro Para Pássaros Madeira Pinus Aves 33x30cm Cru
 https://www.mercadolivre.com.br/p/MLB75881535
@@ -38011,6 +38008,9 @@ https://www.mercadolivre.com.br/p/MLB73441346
 
 1º em Cubos de Gelo Reutilizáveis | KIT 6 Gelo Gel Artificial Reutilizável Rígido 500ml Gelotech Cooler Caixa Térmica Isopor Transporte Alimentos Bebidas
 https://www.mercadolivre.com.br/p/MLB42112817
+
+1º em Cuidado da Casa e Lavanderia | Lava Roupas Líquido Omo Lavanderia Profissional Lavagem 7 L
+https://www.mercadolivre.com.br/p/MLB17001072
 
 1º em Câmeras de Segurança | Câmera Inteligente Full HD iM5 SC com MicroSD 32GB Branca Intelbras
 https://www.mercadolivre.com.br/p/MLB23772724
@@ -38603,6 +38603,9 @@ https://www.mercadolivre.com.br/p/MLB26668168
 1º em Pinças de Cozinha | Pegador 45cm P/Carne/Churrasco/Pinça Inox Tramontina Gigante
 https://www.mercadolivre.com.br/p/MLB26864744
 
+1º em Piscina Inflável | Piscina Inflável Redonda 1400 Litros PVC 1.83 x 1.83m Kit Reparo Válvula Drenagem Wiki Maxi Toys
+https://www.mercadolivre.com.br/p/MLB82682796
+
 1º em Piscinas Estruturais | Piscina Infantil Quadrada Estrutural Pvc 400 Litros - Mor
 https://www.mercadolivre.com.br/p/MLB9900673
 
@@ -38975,8 +38978,8 @@ https://www.mercadolivre.com.br/p/MLB43954645
 1º em Travesseiros | Kit C/2 Travesseiros Luxo Matelado Fibra Antialérgica 50x70
 https://www.mercadolivre.com.br/p/MLB62705555
 
-1º em Têxteis de Casa e Decoração | Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Pink Liso
-https://www.mercadolivre.com.br/p/MLB59866601
+1º em Utensílios de Preparação | Kit 12 Utensílios De Silicone Com Cabo De Madeira - Marca Aristus Com Alta Resistência, Durável E Com Design Moderno, Perfeito Para Sua Cozinha Cor Cinza
+https://www.mercadolivre.com.br/p/MLB57662272
 
 1º em Utensílios para Confeitaria | Kit 4 Cortadores de Biscoito Natalino Molde Papai Noel Feliz Natal Carimbo Marcador para Cookies Bolachas Massa Decorada Confeitaria Forminhas de Natal para Biscoitos Artesanais e Decoração Natalina
 https://www.mercadolivre.com.br/p/MLB63541885
@@ -39016,9 +39019,6 @@ https://www.mercadolivre.com.br/p/MLB37699805
 
 1º em Válvulas para Irrigação | Kit C/30 Gotejadores Irrigador De Planta Acoplável Garrafa
 https://www.mercadolivre.com.br/p/MLB22269317
-
-1º em Árvores de Natal | Árvore De Natal Pinheiro Canadense Luxo 180 Cm 800 Galhos Verde Premium Greycom 1,80M 800 Galhos Decoração 5 Bolas De Brinde
-https://www.mercadolivre.com.br/p/MLB81086171
 
 1º em Árvores de Natal | Árvore de Natal Pinheiro Canadense Luxo 210 cm Realista, Cheia e Verde Greycom Com 800 Galhos e 5 Bolas De Brinde
 https://www.mercadolivre.com.br/p/MLB81243184
@@ -39500,6 +39500,9 @@ https://www.mercadolivre.com.br/p/MLB74581305
 2º em Cuias para Chimarrão | Cuia Térmica Stanley Classic Mate 236ml Aço Inox Bebidas Matte Black Liso
 https://www.mercadolivre.com.br/p/MLB73654517
 
+2º em Cuidado da Casa e Lavanderia | Amaciante Downy Concentrado Brisa de Verão 3L Rende 12L
+https://www.mercadolivre.com.br/p/MLB16086214
+
 2º em Cuidados com o Calçado | Percarbonato De Sódio 100% Puro Tira Manchas Alvejante - 1kg Calisul
 https://www.mercadolivre.com.br/p/MLB75542419
 
@@ -39761,8 +39764,8 @@ https://www.mercadolivre.com.br/p/MLB40338251
 2º em Isqueiros de Cozinha | Mini Maçarico Isqueiro Regulagem De Alta Propulsão Portátil
 https://www.mercadolivre.com.br/p/MLB65343755
 
-2º em Jardim e Ar Livre | Piscina Inflável Redonda 1400 Litros PVC 1.83 x 1.83m Kit Reparo Válvula Drenagem Wiki Maxi Toys
-https://www.mercadolivre.com.br/p/MLB82682796
+2º em Jardim e Ar Livre | Raquete Elétrica Mata Mosquito Mosca Pernilongo Dengue Insetos Bateria Recarregavel Bivolt - Crowley
+https://www.mercadolivre.com.br/p/MLB57484425
 
 2º em Jarras | Jarra Vidro Borossilicato 1,1 Litros Tampa Hermética Agua Suco Transparente Sólar
 https://www.mercadolivre.com.br/p/MLB75003347
@@ -40147,9 +40150,6 @@ https://www.mercadolivre.com.br/p/MLB26330479
 
 2º em Roçadeiras e Aparadores | Aparador De Grama Elétrico Bipartido Apb1000t Com Diâmetro De Corte De 280 Mm 1000 W Tramontina
 https://www.mercadolivre.com.br/p/MLB45956491
-
-2º em Sabão para Roupas | Sabão Líquido Omo Lavagem Perfeita 3l
-https://www.mercadolivre.com.br/p/MLB17001015
 
 2º em Sabões em Barra | Sabão De Coco Em Barra Para Roupas Finas Delicadas
 https://www.mercadolivre.com.br/p/MLB36363685
@@ -40850,8 +40850,8 @@ https://www.mercadolivre.com.br/p/MLB28368671
 3º em Cuias para Chimarrão | Cuia Térmica de Aço Inoxidável X-Matte Amadeirada para Mate e Tererê
 https://www.mercadolivre.com.br/p/MLB68092903
 
-3º em Cuidado da Casa e Lavanderia | Amaciante Downy Concentrado Brisa de Verão 3L Rende 12L
-https://www.mercadolivre.com.br/p/MLB16086214
+3º em Cuidado da Casa e Lavanderia | Sabão Líquido Omo Lavagem Perfeita 3l
+https://www.mercadolivre.com.br/p/MLB17001015
 
 3º em Cuidados com o Calçado | Percarbonato De Sódio Calisul 2kg Tira manchas Roupas Brancas e Coloridas Tamanho Familia
 https://www.mercadolivre.com.br/p/MLB45800340
@@ -41078,9 +41078,6 @@ https://www.mercadolivre.com.br/p/MLB62897485
 3º em Isqueiros de Cozinha | Mini Maçarico Portatil Recarregavel Controle Chama Sem Gás
 https://www.mercadolivre.com.br/p/MLB23501145
 
-3º em Jardim e Ar Livre | Raquete Elétrica Mata Mosquito Mosca Pernilongo Dengue Insetos Bateria Recarregavel Bivolt - Crowley
-https://www.mercadolivre.com.br/p/MLB57484425
-
 3º em Jarras | Kit 2 Jarras de Vidro 1 Litro com Tampa Plástica Branca e Alça, Jarra Transparente Canelada para Água, Suco, Chá Gelado, Geladeira e Mesa Posta, Design Elegante
 https://www.mercadolivre.com.br/p/MLB84166897
 
@@ -41158,9 +41155,6 @@ https://www.mercadolivre.com.br/p/MLB22640079
 
 3º em Mangueiras | Mangueira Tramontina 5mts Ats Antitorção + Kit Famastil Cor Vermelho
 https://www.mercadolivre.com.br/p/MLB29014702
-
-3º em Mangueiras e Complementos | Mangueira Jardim 30 Metros Com Esguicho Trançada Mangueira Jardim 30m Metros Reforçada Flexível 7/16 Mangueira De Jardim 30 Metros Irrigação Quintal Poço Lavagem Durável
-https://www.mercadolivre.com.br/p/MLB28989259
 
 3º em Mantas Decorativas | Manta Para Sofá Gigante Decorativa Naellartesanato 2,40x1,80 Cor Caramelo Mesclado
 https://www.mercadolivre.com.br/p/MLB37683899
@@ -41813,9 +41807,6 @@ https://www.mercadolivre.com.br/p/MLB44031383
 4º em Bandejas para Germinação | Kit 3 Bandeja Sementeira Para Produção De Mudas 64 Células
 https://www.mercadolivre.com.br/p/MLB44429426
 
-4º em Banheiros | Chuveiro Elétrico Intense Fame Eletrônica 7800W Branco Ajuste de Temperatura
-https://www.mercadolivre.com.br/p/MLB37882219
-
 4º em Bases e Colchões Massageadores | Colchão Magnético Queen Com Controle Massageador E Energia Bio Quântica + Base Box + Cabeceira Cor Vermelho Vinho
 https://www.mercadolivre.com.br/p/MLB63514432
 
@@ -42041,8 +42032,8 @@ https://www.mercadolivre.com.br/p/MLB29275184
 4º em Cortinas e Persianas | Cortina Blackout Liso 2,00 X 1,80 Blecaute Bloqueia 100% Cor Gelo
 https://www.mercadolivre.com.br/p/MLB29233965
 
-4º em Cozinha | Kit 12 Utensílios De Silicone Com Cabo De Madeira - Marca Aristus Com Alta Resistência, Durável E Com Design Moderno, Perfeito Para Sua Cozinha Cor Cinza
-https://www.mercadolivre.com.br/p/MLB57662272
+4º em Cozinha | Porta Temperos Condimentos 9 Unidades Potes Vidro Base Giratória Preto Organizador Cozinha Dosador Sólar
+https://www.mercadolivre.com.br/p/MLB66067381
 
 4º em Cremalheiras para Portões | Kit Cremalheira para Portão Automático de 4 Metros em Nylon e Aço Galvanizado, 600 kg
 https://www.mercadolivre.com.br/p/MLB56476012
@@ -42289,6 +42280,9 @@ https://www.mercadolivre.com.br/p/MLB65282154
 
 4º em Isqueiros de Cozinha | Maçarico portátil recarregável ultra chama 1000 graus Caerus
 https://www.mercadolivre.com.br/p/MLB21850556
+
+4º em Jardim e Ar Livre | Bendita Canfora Bravir 30 Tabletes Multiuso Odorizante Ambiente
+https://www.mercadolivre.com.br/p/MLB22780317
 
 4º em Jarras | Jarra De Vidro Borossilicato 1.5 Litros Transparente Tampa Inox Hermetico Suco Vinho Água Refrigerante Marca Decorales
 https://www.mercadolivre.com.br/p/MLB82603171
@@ -43319,6 +43313,9 @@ https://www.mercadolivre.com.br/p/MLB12576597
 5º em Elétricos | Cortador Grama Saída Lateral 1800w Sl350 Trapp Cor Verde/Preto
 https://www.mercadolivre.com.br/p/MLB10445942
 
+5º em Enfeites e Decoração da Casa | Cascata de LED 400 Luzes Branco Frio 10m com 8 Funções para Decoração
+https://www.mercadolivre.com.br/p/MLB62311864
+
 5º em Enfeites para Árvores | Kit 24 Bolas Bolinhas 5cm Para Árvore De Natal Lisa Glitter E Fosca Enfeite Natalino Decoração Luxo Cor Dourado
 https://www.mercadolivre.com.br/p/MLB78238751
 
@@ -43469,8 +43466,8 @@ https://www.mercadolivre.com.br/p/MLB84033628
 5º em Isqueiros de Cozinha | Mini Maçarico a Gás Portátil Recarregável Com Regulador De Chamas
 https://www.mercadolivre.com.br/p/MLB21499076
 
-5º em Jardim e Ar Livre | Bendita Canfora Bravir 30 Tabletes Multiuso Odorizante Ambiente
-https://www.mercadolivre.com.br/p/MLB22780317
+5º em Jardim e Ar Livre | Mangueira Jardim 30 Metros Com Esguicho Trançada Mangueira Jardim 30m Metros Reforçada Flexível 7/16 Mangueira De Jardim 30 Metros Irrigação Quintal Poço Lavagem Durável
+https://www.mercadolivre.com.br/p/MLB28989259
 
 5º em Jardins Verticais | Muro Inglês Jardim Artificial Vertical 3x1 Metros Ficus Realista Folhagem Decoração Painel Marca Hibo
 https://www.mercadolivre.com.br/p/MLB50043230
@@ -45077,6 +45074,9 @@ https://www.mercadolivre.com.br/p/MLB81449424
 6º em Tábuas de Corte | Tábua De Corte Antibacteriana Para Carnes Legumes Anti-mofo Cor Verde Retangular Decorales
 https://www.mercadolivre.com.br/p/MLB63569308
 
+6º em Têxteis de Casa e Decoração | Passadeira Corredor 1,00x0,60 Tapete Super Peludo Beira De Cama Sala Quarto Cinza Texfine
+https://www.mercadolivre.com.br/p/MLB29805618
+
 6º em Têxteis de Cozinha | Pano de Prato Atoalhado Atacado Laune Gourmet Kit com 5 peças cor Branco Desenho Sortidos Laune Haus
 https://www.mercadolivre.com.br/p/MLB24329681
 
@@ -46133,9 +46133,6 @@ https://www.mercadolivre.com.br/p/MLB82602131
 7º em Travessas e Assadeiras | Conjunto 3 Assadeiras Ovais Vidro Opalino Branco 600ml 1L 1,8L Travessa Refratária Forno E Micro-ondas Kit Forma De Assar E Servir Lasanha Carne Frango Pudim Torta Mesa Posta Pequena Média Grande
 https://www.mercadolivre.com.br/p/MLB85683006
 
-7º em Têxteis de Casa e Decoração | Passadeira Corredor 1,00x0,60 Tapete Super Peludo Beira De Cama Sala Quarto Cinza Texfine
-https://www.mercadolivre.com.br/p/MLB29805618
-
 7º em Têxteis de Cozinha | Pano de Prato Atacado Com 10 Peças Branco Estampado Neves 100% Algodão 35x60cm
 https://www.mercadolivre.com.br/p/MLB24304535
 
@@ -46538,8 +46535,8 @@ https://www.mercadolivre.com.br/p/MLB35650421
 8º em Elétricos | Cortador Grama 2500 Watts Corte 48cm Mc50e Trapp Cor Verde/Preto
 https://www.mercadolivre.com.br/p/MLB10445947
 
-8º em Enfeites e Decoração da Casa | Cascata de LED 400 Luzes Branco Frio 10m com 8 Funções para Decoração
-https://www.mercadolivre.com.br/p/MLB62311864
+8º em Enfeites e Decoração da Casa | Árvore De Natal Pinheiro Canadense Luxo 180 Cm 800 Galhos Verde Premium Greycom 1,80M 800 Galhos Decoração 5 Bolas De Brinde
+https://www.mercadolivre.com.br/p/MLB81086171
 
 8º em Enroladores para Mangueiras | Enrolador Para Mangueira At 45 M Kala 297259
 https://www.mercadolivre.com.br/p/MLB24675342
@@ -57671,7 +57668,7 @@ https://www.mercadolivre.com.br/p/MLB66209317
 20º em Árvores de Natal | Árvore De Natal 1.80 Metros 1000 Galhos Grande Tradicional Luxo Cor Verde PREMIUM Sambalelê
 https://www.mercadolivre.com.br/p/MLB82052875
 
-== Celulares e Telefones (551) ==
+== Celulares e Telefones (550) ==
 
 1º em Acessórios | Bateria Para Linha Ts Intelbras 2,4v/600mah Aaa
 https://www.mercadolivre.com.br/p/MLB27707510
@@ -57784,9 +57781,6 @@ https://www.mercadolivre.com.br/p/MLB7979276
 1º em Ventiladores para Celulares | Cooler Para Celular RGB Gamer Magnético Placa Peltier Resfriador Com Clipe
 https://www.mercadolivre.com.br/p/MLB77449777
 
-1º em VoIP | Roteador Huawei AX2S WiFi 6 Mesh+ Banda Dupla AX1500 com Controle Parental e 4 Antenas Externas
-https://www.mercadolivre.com.br/p/MLB36213556
-
 1º em VoIP | HUAWEI WiFi AX2S Roteador Sem Fio, HarmonyOS Mesh+, Wi-Fi 6 5 GHz, Controle Parental, Adaptação Automática WAN/LAN
 https://www.mercadolivre.com.br/p/MLB20704214
 
@@ -57853,9 +57847,6 @@ https://www.mercadolivre.com.br/p/MLB67710595
 2º em Displays e LCD | Tela Compatível A02 A12 A125 M12 Top + Brinde / Frontal Display Lcd Touch Módulo 4 STORE PREMIUM
 https://www.mercadolivre.com.br/p/MLB59011092
 
-2º em Displays e LCD | Tela Compatível Moto G05 Moto G15 Moto G15 Power Moto E15 Top + Brinde / Frontal Display Lcd Touch Módulo 4 STORE PREMIUM
-https://www.mercadolivre.com.br/p/MLB55023017
-
 2º em Falantes Externos | Caixa de Som Bluetooth - JBL Grip - 16W RMS, AI Sound Boost, Luz Ambiente, Auracast, IP68 e até 14h de Bateria com Playtime Boost - Preta
 https://www.mercadolivre.com.br/p/MLB59802579
 
@@ -57874,8 +57865,8 @@ https://www.mercadolivre.com.br/p/MLB64970548
 2º em Microfones Alto-falantes | Microfone Ptt Radio Px 4 Pinos Voyager
 https://www.mercadolivre.com.br/p/MLB35161880
 
-2º em Peças para Celular | Kit Chave Precisão Profissional 115 Peças Magnético Manutenção Celular Notebook Jogo Compacta Multiuso Compatível Com iPhone Computador Vídeo Game Tablet Philips FendaTorx Y Nixzen
-https://www.mercadolivre.com.br/p/MLB62110990
+2º em Peças para Celular | Tela VIVID HD+ para iPhone 11 + Brinde | A2111 A2221 A2223 | Módulo Display LCD Frontal Touch Screen Compatível com iphone | DCY
+https://www.mercadolivre.com.br/p/MLB79164269
 
 2º em Placas de Carregamento | Placa Carga Conector Compatível Galaxy A03 Core (a032) Turbo
 https://www.mercadolivre.com.br/p/MLB45823581
@@ -57946,6 +57937,9 @@ https://www.mercadolivre.com.br/p/MLB47814270
 3º em Celulares | Smartphone Motorola Moto G06 - 256gb 4gb Ram e Camera 50mp Com Ai Bateria De 5200 Mah Tela 6.9 - Bege
 https://www.mercadolivre.com.br/p/MLB55762063
 
+3º em Celulares e Telefones | Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto
+https://www.mercadolivre.com.br/p/MLB54961556
+
 3º em Câmeras Internas | Flex Câmera Frontal Selfie Compatível iPhone XR Pklk Premium
 https://www.mercadolivre.com.br/p/MLB45738168
 
@@ -57969,6 +57963,9 @@ https://www.mercadolivre.com.br/p/MLB76430355
 
 3º em Microfones Alto-falantes | Microfone Rádio PTT ASX com Botão PTT e Conector de 4 Pinos
 https://www.mercadolivre.com.br/p/MLB45572047
+
+3º em Peças para Celular | Kit Chave Precisão Profissional 115 Peças Magnético Manutenção Celular Notebook Jogo Compacta Multiuso Compatível Com iPhone Computador Vídeo Game Tablet Philips FendaTorx Y Nixzen
+https://www.mercadolivre.com.br/p/MLB62110990
 
 3º em Placas de Carregamento | Placa Conector Carga Compatível Moto G8 Power Lite Turbo
 https://www.mercadolivre.com.br/p/MLB45377956
@@ -58081,9 +58078,6 @@ https://www.mercadolivre.com.br/p/MLB83511569
 4º em Microfones Alto-falantes | Microfone Sem Fio Ulanzi J12 iPhone iPad Lightning 2 Mics
 https://www.mercadolivre.com.br/p/MLB34728802
 
-4º em Peças para Celular | Tela VIVID HD+ para iPhone 11 + Brinde | A2111 A2221 A2223 | Módulo Display LCD Frontal Touch Screen Compatível com iphone | DCY
-https://www.mercadolivre.com.br/p/MLB79164269
-
 4º em Protetores de Câmeras | Película Para iPhone 17 Pro Proteção De Lente Câmera Alumínio e Vidro 9H Qualidade Premium 4k 17 PRO AZUL
 https://www.mercadolivre.com.br/p/MLB76409900
 
@@ -58140,9 +58134,6 @@ https://www.mercadolivre.com.br/p/MLB80289380
 
 5º em Cartões de Memória | Cartão de Memória M2XT MicroSDXC 64GB Classe 10, com 100 MB/s para Câmeras, Drones e Celulares
 https://www.mercadolivre.com.br/p/MLB78860222
-
-5º em Celulares | Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto
-https://www.mercadolivre.com.br/p/MLB54961556
 
 5º em Celulares e Smartphones | iPhone 17 de 256 GB - Lavanda - Distribuidor Autorizado
 https://www.mercadolivre.com.br/p/MLB1055308835
@@ -58434,6 +58425,9 @@ https://www.mercadolivre.com.br/p/MLB61678816
 
 8º em Flash para Celulares | Luz Led Iluminação Fotográfica Selfie Noturna Com Clip Portátil Celular E Notebook Reunião Videoconferencia Online Fotos E Videos Preto
 https://www.mercadolivre.com.br/p/MLB76538852
+
+8º em Peças para Celular | Tela Compatível Moto G05 Moto G15 Moto G15 Power Moto E15 Top + Brinde / Frontal Display Lcd Touch Módulo 4 STORE PREMIUM
+https://www.mercadolivre.com.br/p/MLB55023017
 
 8º em Placas de Carregamento | Placa Flex Carga Conector Compatível Moto E6s Turbo Premium
 https://www.mercadolivre.com.br/p/MLB65597597
@@ -59326,7 +59320,7 @@ https://www.mercadolivre.com.br/p/MLB81703832
 20º em Óculos de Realidade Virtual | Óculos De Realidade Virtual Rayneo Air4 Pro Avançado Preto
 https://www.mercadolivre.com.br/p/MLB66763004
 
-== Construção (1527) ==
+== Construção (1528) ==
 
 1º em Acabamentos | Verniz Spray Aerosol Para Pintura, Madeira, Artesanato 350ml Cor Incolor Fosco
 https://www.mercadolivre.com.br/p/MLB44644011
@@ -59816,6 +59810,9 @@ https://www.mercadolivre.com.br/p/MLB46359018
 
 2º em Dobradiças | Kit 6 Dobradiças de Porta Aço Inoxidável 304 Rolamento Axial 4" Reforçadas 200kg Porta Pesada Maciça Madeira Janela Esquadria Duas Portas Parafusos Alta Durabilidade Suave Silenciosa - Prata
 https://www.mercadolivre.com.br/p/MLB85109339
+
+2º em Elétricos | Chuveiro Elétrico Intense Fame Eletrônica 7800W Branco Ajuste de Temperatura
+https://www.mercadolivre.com.br/p/MLB37882219
 
 2º em Energia | Extensão Elétrica 3 Metros com 3 Tomada Bivolt Branco Bestcon
 https://www.mercadolivre.com.br/p/MLB61671883
@@ -63909,7 +63906,7 @@ https://www.mercadolivre.com.br/p/MLB29630525
 20º em Válvulas de Descarga | Docol Base Valvula Descarga.11/2 Acabamento Fosco Cor Dourad
 https://www.mercadolivre.com.br/p/MLB62811951
 
-== Câmeras e Acessórios (673) ==
+== Câmeras e Acessórios (672) ==
 
 1º em Acessórios e Peças | 1 Kit Hélices Para Drone L900 Pro Se / Pro Se Hd / Se Max
 https://www.mercadolivre.com.br/p/MLB29423531
@@ -63970,9 +63967,6 @@ https://www.mercadolivre.com.br/p/MLB29234269
 
 1º em Disparadores de Flashes | Rádio Flash Godox Xpro-c Canon Multi Ttl Transmissor Xpro
 https://www.mercadolivre.com.br/p/MLB29257772
-
-1º em Drones | Mini Drone Neo Duple Câmera Hd Evita Obstáculos 2 Baterias Cinza
-https://www.mercadolivre.com.br/p/MLB66112774
 
 1º em Drones e Acessórios | Mini Drone E88 Profissionals Câmeras Fpv Wi-fi Fotografia Aérea Camera Hd Com Controle Remoto Cor Preto
 https://www.mercadolivre.com.br/p/MLB67710481
@@ -65930,7 +65924,7 @@ https://www.mercadolivre.com.br/p/MLB50204560
 20º em Áudio e Vídeo | Cabo Coaxial Bipolar 80% Flexivel Intelbras Caixa 100 Metros
 https://www.mercadolivre.com.br/p/MLB23340120
 
-== Eletrodomésticos (2161) ==
+== Eletrodomésticos (2163) ==
 
 1º em Adaptadores para Purificadores | Adaptador Para Purificador Filtro De Água 1/2 1/4 Universal
 https://www.mercadolivre.com.br/p/MLB75205885
@@ -65952,9 +65946,6 @@ https://www.mercadolivre.com.br/p/MLB82066851
 
 1º em Aquecedores de Água | Aquecedor Eletrico Lorenzetti 5500w
 https://www.mercadolivre.com.br/p/MLB36720596
-
-1º em Ar e Ventilação | Ventilador De Mesa 30cm Super Power 60w Preto 127v 6 Pás
-https://www.mercadolivre.com.br/p/MLB18932156
 
 1º em Ares Condicionados | Ar Condicionado Split LG Inverter Smart Ai 12000 Btus Frio Branco
 https://www.mercadolivre.com.br/p/MLB64486812
@@ -66031,6 +66022,9 @@ https://www.mercadolivre.com.br/p/MLB23997577
 1º em Cortina de Ar | Cortina De Ar 120cm Agratto Acda120i-02 Alta Vazão Branco
 https://www.mercadolivre.com.br/p/MLB66337046
 
+1º em Cuidado Pessoal | Lizze Extreme 480 Chapinha Profissional
+https://www.mercadolivre.com.br/p/MLB44463715
+
 1º em Cuidado Pessoal | Escova Rotativa Ceramica Tourmaline Ion Golden Rose ERB-01 Mondial
 https://www.mercadolivre.com.br/p/MLB40161724
 
@@ -66064,8 +66058,8 @@ https://www.mercadolivre.com.br/p/MLB62102233
 1º em Dobradiças | Dobradiça Tampa Freezer Horizontal Consul 004197305
 https://www.mercadolivre.com.br/p/MLB29249660
 
-1º em Eletrodomésticos | Liquidificador Turbo Power Mondial 550W - L-99 FB
-https://www.mercadolivre.com.br/p/MLB15578948
+1º em Eletrodomésticos | Ventilador De Mesa 30cm Super Power 60w Preto 127v 6 Pás
+https://www.mercadolivre.com.br/p/MLB18932156
 
 1º em Eletroválvulas | Válvula Entrada Água Lavadora Brastemp Bwk12 Bwk14
 https://www.mercadolivre.com.br/p/MLB35152613
@@ -66075,6 +66069,9 @@ https://www.mercadolivre.com.br/p/MLB72913352
 
 1º em Escovas | kit 8 Mop Escova Para Xiaomi Robô S40 Pro/ H50 / H50 Pro / X20 Pro /X20 Max / S20+/ X10+ / X20+ / S10+
 https://www.mercadolivre.com.br/p/MLB74944907
+
+1º em Espumadores de Leite | Mini Mixer Elétrico Recarregável USB 3 Velocidades – Espumador de Leite Profissional em Aço Inoxidável – Misturador Portátil para Cappuccino, Café, Matcha, Shakes e Ovos
+https://www.mercadolivre.com.br/p/MLB80559379
 
 1º em Facas Elétricas | Faca Elétrica Black & Decker 120w Lâmina Aço Inoxidável Inox Cor Preto
 https://www.mercadolivre.com.br/p/MLB38527421
@@ -66121,6 +66118,9 @@ https://www.mercadolivre.com.br/p/MLB62929682
 1º em Frigobares | Geladeira Electrolux Cycle Defrost 240L Degelo Prático Uma Porta Branca RE31 127v
 https://www.mercadolivre.com.br/p/MLB6077910
 
+1º em Fritadeiras | Air Fryer Oven Britânia 11L 8 Funções 1800W Painel Digital BAF11A
+https://www.mercadolivre.com.br/p/MLB62391404
+
 1º em Gases Refrigerantes | Gás Refrigerante R134a zak 750g
 https://www.mercadolivre.com.br/p/MLB47901862
 
@@ -66148,11 +66148,11 @@ https://www.mercadolivre.com.br/p/MLB39017004
 1º em Lava-Louças | Lava Louças Brastemp 8 Serviços Preta - BLF08AE Preto
 https://www.mercadolivre.com.br/p/MLB27237304
 
-1º em Lavadores | Tanquinho Colormaq 15kg Branco
-https://www.mercadolivre.com.br/p/MLB25676946
+1º em Lavadores | Tanquinho de Lavar Roupa 10Kg Britânia Semiautomático BLR03
+https://www.mercadolivre.com.br/p/MLB35339892
 
-1º em Lavadores | Máquina De Lavar Branca Consul 12kg Com Dosagem Econômica E Cor Branco 110v
-https://www.mercadolivre.com.br/p/MLB59322248
+1º em Lavadores | Máquina de Lavar Electrolux 15kg Branca Essential Care com Cesto Inox e Jet&Clean LED15
+https://www.mercadolivre.com.br/p/MLB19037310
 
 1º em Lâminas | Faca Preta 6 Lâminas do Liquidificador Philips Walita Ri2240
 https://www.mercadolivre.com.br/p/MLB34228495
@@ -66226,6 +66226,9 @@ https://www.mercadolivre.com.br/p/MLB25707533
 1º em Máquinas de Lavar | Máquina De Lavar Automática Consul Hasta 12kg Branco
 https://www.mercadolivre.com.br/p/MLB59322254
 
+1º em Máquinas de Secar | Tanquinho Colormaq 15kg Branco
+https://www.mercadolivre.com.br/p/MLB25676946
+
 1º em Máquinas de Secar | Tanquinho Colormaq 15kg Prateado
 https://www.mercadolivre.com.br/p/MLB26876402
 
@@ -66267,6 +66270,9 @@ https://www.mercadolivre.com.br/p/MLB34724631
 
 1º em Para Ventiladores | Hélice Para Ventilador Britânia Protect 30cm 6 Pás Turbo
 https://www.mercadolivre.com.br/p/MLB65712137
+
+1º em Pequenos Eletrodomésticos | Liquidificador Turbo Power Mondial 550W - L-99 FB
+https://www.mercadolivre.com.br/p/MLB15578948
 
 1º em Peças e Acessórios | Hélice 30cm 6 Pás Ventilador 30h / Protect 30 Six Britânia
 https://www.mercadolivre.com.br/p/MLB30207099
@@ -66484,8 +66490,8 @@ https://www.mercadolivre.com.br/p/MLB66286826
 2º em Cortina de Ar | Cortina De Ar 90cm Agratto Acda90i-02 Duas Velocidades Branco
 https://www.mercadolivre.com.br/p/MLB66351988
 
-2º em Cuidado Pessoal | Lizze Extreme 480 Chapinha Profissional
-https://www.mercadolivre.com.br/p/MLB44463715
+2º em Cuidado Pessoal | Chapinha Lizze Profissional 480 Extreme
+https://www.mercadolivre.com.br/p/MLB8736693
 
 2º em De Ar | Air Fryer Oven Philco 16L Digital com Visor PAF16C
 https://www.mercadolivre.com.br/p/MLB66787599
@@ -66528,6 +66534,9 @@ https://www.mercadolivre.com.br/p/MLB26335091
 
 2º em Ferro de Passar | Ferro A Seco Black+decker cor preto prateado Vfa1110tm2
 https://www.mercadolivre.com.br/p/MLB15553602
+
+2º em Filtro de Água | Purificador de Água Gelada Fria e Natural Elétrico Compacto Eletrônico placa Filtro refil 6 meses ou 3000l Painel Touch Bivolt Cinza PE12G Electrolux
+https://www.mercadolivre.com.br/p/MLB24804661
 
 2º em Filtros | 2x Filtro Desodorizador Ar Compatível Electrolux Dq90x Ib54s
 https://www.mercadolivre.com.br/p/MLB56647325
@@ -66589,8 +66598,8 @@ https://www.mercadolivre.com.br/p/MLB50017556
 2º em Lava-Louças | Lava-Louça 8 Serviços Branca com Programa Lava & Seca 50 min (LB08E Electrolux
 https://www.mercadolivre.com.br/p/MLB49745602
 
-2º em Lavadores | Tanquinho de Lavar Roupa 10Kg Britânia Semiautomático BLR03
-https://www.mercadolivre.com.br/p/MLB35339892
+2º em Lavadores | Mangueira Entrada Água Máquina Lavar 2,00 Metros Universal
+https://www.mercadolivre.com.br/p/MLB62078116
 
 2º em Lâminas | Kit Lâmina Para Liquidificador Oster de 4 Pás Com Base e Anéis de Vedação
 https://www.mercadolivre.com.br/p/MLB62387151
@@ -66685,8 +66694,8 @@ https://www.mercadolivre.com.br/p/MLB19765771
 2º em Para Cafeteiras | Jarra Cafeteira Mondial Dolce Arome 18 C-30 15 Xícaras C-30
 https://www.mercadolivre.com.br/p/MLB49341422
 
-2º em Pequenos Eletrodomésticos | Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1
-https://www.mercadolivre.com.br/p/MLB22511808
+2º em Pequenos Eletrodomésticos | Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza
+https://www.mercadolivre.com.br/p/MLB21672188
 
 2º em Pequenos Eletrodomésticos | Fritadeira Elétrica Air Fryer Quad Fry Elgin 4,2 L, 1400w
 https://www.mercadolivre.com.br/p/MLB50376945
@@ -66886,8 +66895,8 @@ https://www.mercadolivre.com.br/p/MLB50374350
 3º em Cooktop | Fogão de Mesa Elétrico INMA de 2 Bocas para Camping e Viagem, em Inox
 https://www.mercadolivre.com.br/p/MLB47366628
 
-3º em Cuidado Pessoal | Chapinha Lizze Profissional 480 Extreme
-https://www.mercadolivre.com.br/p/MLB8736693
+3º em Cuidado Pessoal | Prancha Cerâmica Taiff Profissional 180° Preto
+https://www.mercadolivre.com.br/p/MLB27747316
 
 3º em De Óleo | Fritadeira Sem Óleo Air Fryer 4L, Mondial, 1500W - AFN-40-BI
 https://www.mercadolivre.com.br/p/MLB19635461
@@ -67075,14 +67084,11 @@ https://www.mercadolivre.com.br/p/MLB27622803
 3º em Para Ventiladores | Hélice Do Ventilador Britânia 30cm 6 Pás Cinza
 https://www.mercadolivre.com.br/p/MLB29421647
 
-3º em Pequenos Eletrodomésticos | Chaleira Elétrica 1,8l Ferve Água Rápido Inox Café Chá Inox
-https://www.mercadolivre.com.br/p/MLB70393569
+3º em Pequenos Eletrodomésticos | Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1
+https://www.mercadolivre.com.br/p/MLB22511808
 
 3º em Peças e Acessórios | Refil Para Purificador De Água CPB33AF Cinza Consul
 https://www.mercadolivre.com.br/p/MLB27373392
-
-3º em Peças e Acessórios | Refil Filtro IBBL Protection CZ+7 para Purificador Due e FR600 com 7 Etapas
-https://www.mercadolivre.com.br/p/MLB27686543
 
 3º em Peças e Acessórios | 30x Lâmpada Led Bolinha 3w 3000k Quente Festão Varal Bivolt
 https://www.mercadolivre.com.br/p/MLB50008992
@@ -67120,8 +67126,8 @@ https://www.mercadolivre.com.br/p/MLB63783127
 3º em Pés Niveladores | Pé Máquina Lava E Seca Geladeira Antivibração LK SPORTS 4un
 https://www.mercadolivre.com.br/p/MLB60857062
 
-3º em Refrigeração | Geladeira Electrolux Frost Free 320L Duplex Inox Look (TF38S)
-https://www.mercadolivre.com.br/p/MLB57348431
+3º em Refrigeração | Geladeira Consul Frost Free 455 Litros Duplex Branca - CRM53MB
+https://www.mercadolivre.com.br/p/MLB54245085
 
 3º em Refrigeração | Geladeira Brastemp Frost Free Inverse 500 Litros Branca - BRE66A
 https://www.mercadolivre.com.br/p/MLB65312129
@@ -67225,8 +67231,8 @@ https://www.mercadolivre.com.br/p/MLB23406093
 4º em Batedeiras | Batedeira Planetaria Britania 900w Bbp900a
 https://www.mercadolivre.com.br/p/MLB66584656
 
-4º em Bebedouros e Purificadores | Purificador Electrolux Eletrônico Compacto Experience Pure 4x Digital Cinza (PE12G) - Bivolt
-https://www.mercadolivre.com.br/p/MLB24804661
+4º em Bebedouros e Purificadores | Refil Filtro IBBL Protection CZ+7 para Purificador Due e FR600 com 7 Etapas
+https://www.mercadolivre.com.br/p/MLB27686543
 
 4º em Bocais | Bocal para Piso de Reposição para Aspirador Philco PAS4000V/PAS4000
 https://www.mercadolivre.com.br/p/MLB36258065
@@ -67270,8 +67276,8 @@ https://www.mercadolivre.com.br/p/MLB20573421
 4º em Cortina de Ar | Cortina de Ar 150cm Komeco Com Controle Remoto G5
 https://www.mercadolivre.com.br/p/MLB80255727
 
-4º em Cuidado Pessoal | Prancha Cerâmica Taiff Profissional 180° Preto
-https://www.mercadolivre.com.br/p/MLB27747316
+4º em Cuidado Pessoal | Prancha de cabelo Gama Italy Eleganza Plus
+https://www.mercadolivre.com.br/p/MLB7975820
 
 4º em Cuidado Pessoal | Prancha Alisadora Mondial Golden Rose/Preto Bivolt P-20
 https://www.mercadolivre.com.br/p/MLB14180098
@@ -67336,8 +67342,8 @@ https://www.mercadolivre.com.br/p/MLB18640231
 4º em Fornos | Forno Elétrico 60L Family Grill Inox Mondial Preto/Inox 1800W FRN-60-BI
 https://www.mercadolivre.com.br/p/MLB65261045
 
-4º em Fornos e Fogões | Micro-ondas Electrolux Efficient 20L Branco Função Descongelar e Receitas Pré-Programadas (ME20B)
-https://www.mercadolivre.com.br/p/MLB76780230
+4º em Fornos e Fogões | Micro-ondas Brastemp 32L Branco com Menu Gourmet - BMS46AB
+https://www.mercadolivre.com.br/p/MLB19119107
 
 4º em Freezers | Freezer Horizontal 142l Inverter Bivolt Branco Midea
 https://www.mercadolivre.com.br/p/MLB65348994
@@ -67381,8 +67387,8 @@ https://www.mercadolivre.com.br/p/MLB38511662
 4º em Lava-Louças | Lava-Louças Brastemp 15 Serviços Branca - BLF61AB
 https://www.mercadolivre.com.br/p/MLB44389359
 
-4º em Lavadores | Mangueira Entrada Água Máquina Lavar 2,00 Metros Universal
-https://www.mercadolivre.com.br/p/MLB62078116
+4º em Lavadores | Máquina De Lavar Branca Consul 12kg Com Dosagem Econômica E Cor Branco 110v
+https://www.mercadolivre.com.br/p/MLB59322248
 
 4º em Lavadores | Lava E Seca Samsung Wd11m Com Digital Inverter Inox 11kg Cor Inox look
 https://www.mercadolivre.com.br/p/MLB19055866
@@ -67404,6 +67410,9 @@ https://www.mercadolivre.com.br/p/MLB67510042
 
 4º em Marmitas Elétricas | Marmita Elétrica Preta Bivolt Portátil Doméstica 110/220v Veicular 12/24v Lancheira 1.5l Com Divisórias Esquenta Rápido Refeições Práticas Trabalho Casa Carro Caminhão Viagem Faculdade Woosh
 https://www.mercadolivre.com.br/p/MLB37955040
+
+4º em Micro-ondas | Micro-ondas Electrolux Efficient 20L Branco Função Descongelar e Receitas Pré-Programadas (ME20B)
+https://www.mercadolivre.com.br/p/MLB76780230
 
 4º em Mixers | Mixer Vertical Elgin Turbo Chef 3 em 1 200W
 https://www.mercadolivre.com.br/p/MLB18709030
@@ -67489,8 +67498,8 @@ https://www.mercadolivre.com.br/p/MLB37987609
 4º em Para a Casa | Extratora de Sujeira Portátil WAP Spot Cleaner W3 Borrifa Esfrega e Extrai 1450W de Potência e Bico de Autolimpeza
 https://www.mercadolivre.com.br/p/MLB26797982
 
-4º em Pequenos Eletrodomésticos | Air Fryer Oven Britânia 11L 8 Funções 1800W Painel Digital BAF11A
-https://www.mercadolivre.com.br/p/MLB62230579
+4º em Pequenos Eletrodomésticos | Chaleira Elétrica 1,8l Ferve Água Rápido Inox Café Chá Inox
+https://www.mercadolivre.com.br/p/MLB70393569
 
 4º em Peças e Acessórios | Lampada Led Pera Smart Inteligente Wi Fi 2.4ghz Alexa Google 10w Rgb 2700k/6500k Branco Quente/neutro/frio E27 Cod: 290028177 Avant Neo
 https://www.mercadolivre.com.br/p/MLB21617190
@@ -67537,8 +67546,8 @@ https://www.mercadolivre.com.br/p/MLB68440160
 4º em Puxadores | Suporte Puxador Da Porta De Baixo Geladeira Electrolux Tf51
 https://www.mercadolivre.com.br/p/MLB29475185
 
-4º em Refrigeração | Geladeira Consul Frost Free 455 Litros Duplex Branca - CRM53MB
-https://www.mercadolivre.com.br/p/MLB54245085
+4º em Refrigeração | Geladeira Electrolux Frost Free 320L Duplex Inox Look (TF38S)
+https://www.mercadolivre.com.br/p/MLB57348431
 
 4º em Refrigeração | Geladeira Brastemp Inteligente 512L Bivolt - BRM62A
 https://www.mercadolivre.com.br/p/MLB65568637
@@ -67726,9 +67735,6 @@ https://www.mercadolivre.com.br/p/MLB46053391
 5º em Fornos | Forno Elétrico 52l Family Grill Inox Mondial 1800w Frn-52-bi
 https://www.mercadolivre.com.br/p/MLB68022762
 
-5º em Fornos e Fogões | Micro-ondas Brastemp 32L Branco com Menu Gourmet - BMS46AB
-https://www.mercadolivre.com.br/p/MLB19119107
-
 5º em Freezers | Freezer Horizontal Midea Inverter 198L Bivolt Branco com 3 Funções
 https://www.mercadolivre.com.br/p/MLB65736881
 
@@ -67764,9 +67770,6 @@ https://www.mercadolivre.com.br/p/MLB71544579
 
 5º em Lava-Louças | Lava Louças 8 Serviços Branco Touch Plus Midea
 https://www.mercadolivre.com.br/p/MLB57719746
-
-5º em Lavadores | Máquina de Lavar Electrolux 15kg Branca Essential Care com Cesto Inox e Jet&Clean LED15
-https://www.mercadolivre.com.br/p/MLB19037310
 
 5º em Liquidificadores | Liquidificador Oster 1400 Full 1400W 3,2L
 https://www.mercadolivre.com.br/p/MLB16602519
@@ -67861,8 +67864,8 @@ https://www.mercadolivre.com.br/p/MLB26831404
 5º em Para a Casa | Aspirador Vertical WAP POWER SPEED MAX CI10 3 EM 1 1600W 220V
 https://www.mercadolivre.com.br/p/MLB62021470
 
-5º em Pequenos Eletrodomésticos | Mini Mixer Elétrico Recarregável USB 3 Velocidades – Espumador de Leite Profissional em Aço Inoxidável – Misturador Portátil para Cappuccino, Café, Matcha, Shakes e Ovos
-https://www.mercadolivre.com.br/p/MLB80559379
+5º em Pequenos Eletrodomésticos | Cozedor de Ovos Elétrico Micgeek a Vapor para 7 Ovos com Desligamento Automático
+https://www.mercadolivre.com.br/p/MLB77835608
 
 5º em Pequenos Eletrodomésticos | Fritadeira Elétrica AFON-12L-BG Forno Oven 12 Litros Preto Mondial
 https://www.mercadolivre.com.br/p/MLB44117615
@@ -67884,9 +67887,6 @@ https://www.mercadolivre.com.br/p/MLB18085706
 
 5º em Prateleiras | Grade Prateleira Gelopar 54x45 Gptu 40 + 4 Suportes
 https://www.mercadolivre.com.br/p/MLB46001823
-
-5º em Preparação de Alimentos | Cozedor de Ovos Elétrico Micgeek a Vapor para 7 Ovos com Desligamento Automático
-https://www.mercadolivre.com.br/p/MLB77835608
 
 5º em Preparação de Bebidas | Liquidificador Philco 1200W 3L 12 Velocidades Preto PH900
 https://www.mercadolivre.com.br/p/MLB15578941
@@ -72804,9 +72804,6 @@ https://www.mercadolivre.com.br/p/MLB24348866
 2º em Dissipadores | Dissipador De Calor Alumínio Para Ssd Nvme M.2 2280 Jonsbo
 https://www.mercadolivre.com.br/p/MLB27361923
 
-2º em Drones e Acessórios | Dli E99 Drone Com Hd Camera Mini 2.4 Ghz Profissional Cor Cinza
-https://www.mercadolivre.com.br/p/MLB62326881
-
 2º em Efeitos e Luzes | Lâmpada Fluorescente Negra 36W E27 EX Decor Luz Neon
 https://www.mercadolivre.com.br/p/MLB47093417
 
@@ -73055,6 +73052,9 @@ https://www.mercadolivre.com.br/p/MLB51383565
 
 3º em Divisores de Frequência | Processador Crossover De Áudio Digital Taramps Pro 2.4s Som
 https://www.mercadolivre.com.br/p/MLB50247509
+
+3º em Drones e Acessórios | Drone Profissional GT8 4K Ultra HD Câmera Dupla FPV Controle Com Display 2 Baterias Recarregáveis GPS Sensor Obstáculos Motor Brushless Dobrável Estável Alta Distância
+https://www.mercadolivre.com.br/p/MLB73225147
 
 3º em Equalizadores | Balanceador Equalizador Ativo De Bateria 3s 4s 5a - Placa De Balanceador Para Placa Bms Lítio Lifepo4 Lifepo4 Lítio Tensão Operação 2.7-4.5v Alta Precisão 5mv Tipo De Bateria Dupla
 https://www.mercadolivre.com.br/p/MLB74957153
@@ -73308,8 +73308,8 @@ https://www.mercadolivre.com.br/p/MLB49294570
 4º em Divisores de Frequência | Processador de Áudio Digital Stetsom STX2436BT com Bluetooth TOP
 https://www.mercadolivre.com.br/p/MLB22317614
 
-4º em Drones e Acessórios | Drone Profissional GT8 4K Ultra HD Câmera Dupla FPV Controle Com Display 2 Baterias Recarregáveis GPS Sensor Obstáculos Motor Brushless Dobrável Estável Alta Distância
-https://www.mercadolivre.com.br/p/MLB73225147
+4º em Drones e Acessórios | Mini Drone Neo Duple Câmera Hd Evita Obstáculos 2 Baterias Cinza
+https://www.mercadolivre.com.br/p/MLB66112774
 
 4º em Equalizadores | Equalizador Digital VEDO de 31 Bandas Bluetooth para Palco e Estúdio
 https://www.mercadolivre.com.br/p/MLB79476280
@@ -73593,6 +73593,9 @@ https://www.mercadolivre.com.br/p/MLB29834591
 5º em Pick-ups e Toca-discos para DJ | Toca Disco Bandeja de DJ Polyvox XTD67 Correia cor preto
 https://www.mercadolivre.com.br/p/MLB29546166
 
+5º em Pilhas e Carregadores | Kit 24 Unidades Pilhas Baterias Alcalina 3A Aaa Palito Elgin
+https://www.mercadolivre.com.br/p/MLB19850243
+
 5º em Processadores de Efeitos | Amplificador de fone de ouvido Behringer Ha8000 V2 de 8 canais
 https://www.mercadolivre.com.br/p/MLB44720390
 
@@ -73811,9 +73814,6 @@ https://www.mercadolivre.com.br/p/MLB24089526
 
 6º em Pick-ups e Toca-discos para DJ | Audio-Technica AT-LP60x-BK Cor preta
 https://www.mercadolivre.com.br/p/MLB26839097
-
-6º em Pilhas e Carregadores | Kit 24 Unidades Pilhas Baterias Alcalina 3A Aaa Palito Elgin
-https://www.mercadolivre.com.br/p/MLB19850243
 
 6º em Pilhas e Carregadores | 4 Unidades Pilhas Baterias Alcalinas Comum 2a Aa Lr6 1,5v Elgin
 https://www.mercadolivre.com.br/p/MLB24114603
@@ -76229,6 +76229,9 @@ https://www.mercadolivre.com.br/p/MLB27047522
 1º em Campainhas e Buzinas | Buzina Patinho Bicicleta Guidão Bike Moto Infantil Decorativa Luz Led Hélice Borracha Resistente Fixação Universal Fácil Instalação Ponte Lar Utilidades
 https://www.mercadolivre.com.br/p/MLB67707664
 
+1º em Canecas e Copos Térmicos | Copo Térmico Gigante 1,2l Inox Com Tampa E Inox Canudo Cor Branco Cor Pura / Material Fosco
+https://www.mercadolivre.com.br/p/MLB61994227
+
 1º em Caneleira | Caneleira Infantil (7-12 Anos) S/ Tornozeleira Progne Sports - Futebol Futsal Society - Cor Preto Tamanho UN
 https://www.mercadolivre.com.br/p/MLB56069786
 
@@ -77369,9 +77372,6 @@ https://www.mercadolivre.com.br/p/MLB57673381
 2º em Mochilas de Montanhismo | Mochila Pequena Para Trilha Caminhada Feminina Masculina 10l Cor Violeta
 https://www.mercadolivre.com.br/p/MLB24858585
 
-2º em Mochilas de Montanhismo | Mochila Cut Logo Letter Fila
-https://www.mercadolivre.com.br/p/MLB57006624
-
 2º em Mochilas para Acampamento | Mochila Tática Militar Impermeável Reforçada Bolsa Grande Viagem Trilha Assault Resistente Bandeira Utilizzei
 https://www.mercadolivre.com.br/p/MLB53177773
 
@@ -77530,9 +77530,6 @@ https://www.mercadolivre.com.br/p/MLB63812059
 
 2º em Sacos de Dormir | Colchonete Camping Casal Colchao 190x130 Dobrável C/ Sacola Transporte Hezzo Hometech Colchão P Barraca Acampamento Pesca Trilhas Praia Viagem Retiro Colchonete Casal Camping
 https://www.mercadolivre.com.br/p/MLB76405138
-
-2º em Sacos de Dormir e Colchões | Colchão Casal inflavel Com Inflador Acoplado Camping Mor Azul
-https://www.mercadolivre.com.br/p/MLB22983247
 
 2º em Sapatilhas | Sapatênis Masculino Casual Pgd Fibertech 170422 Pegada
 https://www.mercadolivre.com.br/p/MLB45553569
@@ -77801,9 +77798,6 @@ https://www.mercadolivre.com.br/p/MLB29436575
 3º em Campainhas e Buzinas | Buzina Campainha Sino Sininho Trim Trim Pedal Pulse Barulho Alto Para Bike Bicicicleta Mtb Speed Bmx Praia Estrada Mobilete Cor Preto Com Abraçadeira Para Fixar Guidão Alerta Sinalizador
 https://www.mercadolivre.com.br/p/MLB47041637
 
-3º em Camping, Caça e Pesca | Copo Térmico Gigante 1,2l Inox Com Tampa E Inox Canudo Branco
-https://www.mercadolivre.com.br/p/MLB61994227
-
 3º em Caneleiras | Caneleira Muay Thai Protetor Canela Profissional Legendary Cor Azul/dourado Tamanho M
 https://www.mercadolivre.com.br/p/MLB65781360
 
@@ -77944,9 +77938,6 @@ https://www.mercadolivre.com.br/p/MLB79777869
 
 3º em Esferas BBs | Chumbinho Slug 5,5mm 1,31g 20 Grains Caça 125 Pcs - Maxshot
 https://www.mercadolivre.com.br/p/MLB60058820
-
-3º em Esportes e Fitness | Proteína Max Titanium Whey Pro Concetrado em pó sabor Morango x 1kg
-https://www.mercadolivre.com.br/p/MLB6087971
 
 3º em Esportes e fitness | Whey Protein Concentrado 1kg Morango Dark Lab
 https://www.mercadolivre.com.br/p/MLB40182325
@@ -78917,6 +78908,9 @@ https://www.mercadolivre.com.br/p/MLB67079535
 4º em Straps | Straps Monster Par Academia Costas Punho Musculação Luva Cor Preto Be Stronger
 https://www.mercadolivre.com.br/p/MLB26804267
 
+4º em Suplementos | Proteína Adaptogen Science Tasty Whey Gourmet em pó sabor Doce de leite x 900g
+https://www.mercadolivre.com.br/p/MLB19592776
+
 4º em Suportes | Suporte Saco De Pancada Boxe Muay Thai Reforçado P/ Parede
 https://www.mercadolivre.com.br/p/MLB42948991
 
@@ -79157,6 +79151,9 @@ https://www.mercadolivre.com.br/p/MLB43427773
 5º em Campainhas | Buzina Fon Fon Amarela Bicicleta Infantil Amarelo
 https://www.mercadolivre.com.br/p/MLB27073237
 
+5º em Camping, Caça e Pesca | Lanterna Mais Forte Do Mundo Recarregável Tática Potente T9 - Apfer
+https://www.mercadolivre.com.br/p/MLB59160016
+
 5º em Canecas e Copos Térmicos | Copo Térmico para Cerveja Stanley Pint Adventure Pomelo 354ml
 https://www.mercadolivre.com.br/p/MLB64381167
 
@@ -79271,8 +79268,8 @@ https://www.mercadolivre.com.br/p/MLB58944534
 5º em Espelhos Retrovisores | Par Espelho Retrovisor Guidão Bicicleta Urbana Com Refletor
 https://www.mercadolivre.com.br/p/MLB27051405
 
-5º em Esportes e fitness | Proteína Adaptogen Science Tasty Whey Gourmet em pó sabor Doce de leite x 900g
-https://www.mercadolivre.com.br/p/MLB19592776
+5º em Esportes e fitness | Proteína Max Titanium Whey Pro Concetrado em pó sabor Morango x 1kg
+https://www.mercadolivre.com.br/p/MLB6087971
 
 5º em Esteira Ergometrica | Esteira Elétrica Ergométrica 150KG Antuvi Dobrável Profissional Atualização Completa C/3,0Hp Motor Silencioso+10% Inclinação,C/Tela Led+Monitor De Frequência Cardíaca,Ajuste De Velocidade,Para Casa
 https://www.mercadolivre.com.br/p/MLB81441746
@@ -79813,9 +79810,6 @@ https://www.mercadolivre.com.br/p/MLB63227656
 
 6º em Campainhas e Buzinas | Buzina Bicicleta Jumbinho Bike Marítima Corneta Extra-forte
 https://www.mercadolivre.com.br/p/MLB34684555
-
-6º em Camping, Caça e Pesca | Lanterna Mais Forte Do Mundo Recarregável Tática Potente T9 - Apfer
-https://www.mercadolivre.com.br/p/MLB59160016
 
 6º em Caneleira | Caneleira de Futebol Fé em Deus que Ele é Justo Profix Sports - Tamanho P
 https://www.mercadolivre.com.br/p/MLB57144357
@@ -81046,6 +81040,9 @@ https://www.mercadolivre.com.br/p/MLB45519004
 
 8º em Cambios Traseiros | Cambio Traseiro Paco 6V Bike Com Gancheira Preto Roldanas Vermelhas
 https://www.mercadolivre.com.br/p/MLB29503354
+
+8º em Camping, Caça e Pesca | Colchão Casal inflavel Com Inflador Acoplado Camping Mor Azul
+https://www.mercadolivre.com.br/p/MLB22983247
 
 8º em Caneleiras | Caneleira Classic Powerface Muay Thai E Kickboxing - Maximum Cor Branco Tamanho G
 https://www.mercadolivre.com.br/p/MLB60673305
@@ -85151,8 +85148,8 @@ https://www.mercadolivre.com.br/p/MLB27507279
 16º em Racks de Parede | Suporte Eqmax Prancha Surf, Skate, Wakeboard Para Parede
 https://www.mercadolivre.com.br/p/MLB44598232
 
-16º em Rapel, Montanhismo e Escalada | Mochila Hidratação Tática Com Refil D'água 3 Litros Bicicleta Térmica Bike Ciclismo Trilha Corrida Tumblr Cor Preto
-https://www.mercadolivre.com.br/p/MLB51166911
+16º em Rapel, Montanhismo e Escalada | Mini Bag Olympikus Cor Cinza
+https://www.mercadolivre.com.br/p/MLB41507349
 
 16º em Raqueteiras | Bolsa Lateral Raqueteira Beach Tennis Preta Alma Genius
 https://www.mercadolivre.com.br/p/MLB45515941
@@ -85912,6 +85909,9 @@ https://www.mercadolivre.com.br/p/MLB43400432
 
 18º em Quilhas | Kit Chave De Quilha De Surf + 12 Parafuso Fcs + Raspador Preto
 https://www.mercadolivre.com.br/p/MLB74579595
+
+18º em Rapel, Montanhismo e Escalada | Mochila Hidratação Tática Com Refil D'água 3 Litros Bicicleta Térmica Bike Ciclismo Trilha Corrida Tumblr Cor Preto
+https://www.mercadolivre.com.br/p/MLB51166911
 
 18º em Raqueteiras | Raqueteira Babolat Wimbledon X6 Cinza E Marrom
 https://www.mercadolivre.com.br/p/MLB42051314
@@ -86753,8 +86753,8 @@ https://www.mercadolivre.com.br/p/MLB66540145
 20º em Pádel e Beach Tennis | Raquete Beach Tennis Carbono 18k Total Evolution Golden Cor Dourado Ano 2026 | Leve E Equilibrada
 https://www.mercadolivre.com.br/p/MLB45488571
 
-20º em Rapel, Montanhismo e Escalada | Mini Bag Olympikus Cor Cinza
-https://www.mercadolivre.com.br/p/MLB41507349
+20º em Rapel, Montanhismo e Escalada | Mochila Cut Logo Letter Fila
+https://www.mercadolivre.com.br/p/MLB57006624
 
 20º em Rapel, Montanhismo e Escalada | Refil Bolsa 3 Litros Mochila Hidratação Reservatório Água Trilha Bike Ciclismo Tumblr
 https://www.mercadolivre.com.br/p/MLB51229286
@@ -87061,8 +87061,8 @@ https://www.mercadolivre.com.br/p/MLB81253928
 1º em Extração | Kit Extrator Saca Parafuso Quebrado Danificado Enferrujado 3 A 22mm - 6 Peças Aço Carbono Resistente - Estojo Incluso
 https://www.mercadolivre.com.br/p/MLB63218703
 
-1º em Ferramentas | Parafusadeira Furadeira De Impacto A Bateria 21V 3/8” Bivolt 1400 Rpm Com Acessórios E Maleta TB-21PZW The Black Tools
-https://www.mercadolivre.com.br/p/MLB60012839
+1º em Ferramentas | Lavadora de Alta Pressão Kärcher Compacta 1.500 PSI 1400W 300L/h com Aplicador de Detergente e Lança Regulável
+https://www.mercadolivre.com.br/p/MLB25371983
 
 1º em Ferramentas Manuais | Kit Ferramentas 46 Peças Jogo Chaves Catraca Soquetes Allen Torx Fenda Phillips Quicko Maleta Completa Manual Mecânico Manutenção Casa Carro Oficina Profissional ajustes e reparos diversos montagens
 https://www.mercadolivre.com.br/p/MLB79915624
@@ -87210,6 +87210,9 @@ https://www.mercadolivre.com.br/p/MLB75620053
 
 1º em Medidores de Pressão | Filtro Eliminador de Água e Óleo com Manômetro Regulador Pressão Compressor 1/4 150 Psi Evotek Ferramentas
 https://www.mercadolivre.com.br/p/MLB47887984
+
+1º em Medições e Instrumentação | Kit Eletrica Chave Teste Digital + Caneta Detectora Tensão 1
+https://www.mercadolivre.com.br/p/MLB24669291
 
 1º em Micrômetros | Plastigage Flexigauge | Verde 0.025mm/0.076mm 1 Unid
 https://www.mercadolivre.com.br/p/MLB72221243
@@ -87532,8 +87535,8 @@ https://www.mercadolivre.com.br/p/MLB62023113
 2º em Extratores de Parafusos | Kit Extrator Saca Tirar Retirar Parafuso Quebrado Danificado Enferrujado Espanado Aço Carbono Resistente Profissional Estojo Incluso Sestafe
 https://www.mercadolivre.com.br/p/MLB79826220
 
-2º em Ferramentas | Lavadora de Alta Pressão Compacta WAP WL 1800 1400W 1500PSI 360L/h 127V
-https://www.mercadolivre.com.br/p/MLB53768796
+2º em Ferramentas | Parafusadeira Furadeira De Impacto A Bateria 21V 3/8” Bivolt 1400 Rpm Com Acessórios E Maleta TB-21PZW The Black Tools
+https://www.mercadolivre.com.br/p/MLB60012839
 
 2º em Ferramentas Industriais | 10pcs. Imã Super Forte 10x2 Redondo Pastilha 10mm X 2mm N35
 https://www.mercadolivre.com.br/p/MLB29789180
@@ -87646,8 +87649,8 @@ https://www.mercadolivre.com.br/p/MLB53190169
 2º em Medidores de Ângulos | Régua Template Mede Multi Ângulos Ferramenta Profissional
 https://www.mercadolivre.com.br/p/MLB24318898
 
-2º em Medições e Instrumentação | Kit Eletrica Chave Teste Digital + Caneta Detectora Tensão 1
-https://www.mercadolivre.com.br/p/MLB24669291
+2º em Medições e Instrumentação | Multímetro Digital Profissional Lcd Iluminado Portátil Multifunções Ac Dc Bip Com Bateria
+https://www.mercadolivre.com.br/p/MLB71650391
 
 2º em Micrômetros | Micrometro Mecanico De 0mm A 25mm, Precisao De 0,01mm MFL
 https://www.mercadolivre.com.br/p/MLB25392135
@@ -87883,9 +87886,6 @@ https://www.mercadolivre.com.br/p/MLB41353715
 3º em Caixas de Meia Esquadria | Kit Gabarito Caixa Meia Esquadria com Serrote para Cortes 45° e 90° em Madeira
 https://www.mercadolivre.com.br/p/MLB75831607
 
-3º em Caixas e Organizadores | Caixa de Ferramentas Plástica Metasul Tática com Bandeja Removível de 18,3"
-https://www.mercadolivre.com.br/p/MLB19857897
-
 3º em Carburadores | Carburador Roçadeira 43/52cc P/ Toyama Vulcan Tekna Branco
 https://www.mercadolivre.com.br/p/MLB70351444
 
@@ -87976,11 +87976,11 @@ https://www.mercadolivre.com.br/p/MLB25741842
 3º em Extratores para Polia | Extrator Universal de Pivô e Terminal de Direção para Veículos Leves
 https://www.mercadolivre.com.br/p/MLB67751964
 
-3º em Ferramentas | Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo
-https://www.mercadolivre.com.br/p/MLB30144703
+3º em Ferramentas | Lavadora de Alta Pressão Compacta WAP WL 1800 1400W 1500PSI 360L/h 127V
+https://www.mercadolivre.com.br/p/MLB53768796
 
-3º em Ferramentas Manuais | Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm Cromada Profissional Tkch12 The Black Tools
-https://www.mercadolivre.com.br/p/MLB65763694
+3º em Ferramentas Manuais | Pistola Fixação Finca Pino Ação Direta Pregos Epi Maleta Pinador Pregador Grampeador Rebitador De Prego Pressão Manual Ferramenta Para Drywal Gesso Concreto Aço Parede Forro PVC Grampo Smarter Tools
+https://www.mercadolivre.com.br/p/MLB55824605
 
 3º em Ferramentas Pneumáticas | Ferramenta Pinador Pneumático MTX Profissional - Pinos 10-50mm
 https://www.mercadolivre.com.br/p/MLB21994726
@@ -88095,9 +88095,6 @@ https://www.mercadolivre.com.br/p/MLB62480018
 
 3º em Medidores de PH | Medidor de pH Kasvi Fita 0-14 Analógico Resolução 1 pH 150 Tiras
 https://www.mercadolivre.com.br/p/MLB26716401
-
-3º em Medições e Instrumentação | Multímetro Digital Profissional Lcd Iluminado Portátil Multifunções Ac Dc Bip Com Bateria
-https://www.mercadolivre.com.br/p/MLB71650391
 
 3º em Micro Retíficas | Mini Retifica Profissional Lixadeira Completa Acessório 57x1 3
 https://www.mercadolivre.com.br/p/MLB66803025
@@ -88342,6 +88339,9 @@ https://www.mercadolivre.com.br/p/MLB62844106
 4º em Caixas de Meia Esquadria | Caixa Meia Esquadria Gabarito Corta Em Ângulos Com Serra
 https://www.mercadolivre.com.br/p/MLB24692683
 
+4º em Caixas e Organizadores | Caixa de Ferramentas Plástica Metasul Tática com Bandeja Removível de 18,3"
+https://www.mercadolivre.com.br/p/MLB19857897
+
 4º em Caixas para Massa | Caixa De Massa Masseira 20l Plástico Reforçada Pedreiro Obra
 https://www.mercadolivre.com.br/p/MLB26319174
 
@@ -88462,14 +88462,14 @@ https://www.mercadolivre.com.br/p/MLB75949743
 4º em Estações de Solda | Estação De Solda E Retrabalho Ar Quente Yaxun 881d
 https://www.mercadolivre.com.br/p/MLB22570421
 
-4º em Ferramentas | Lavadora de Alta Pressão Kärcher Compacta 1.500 PSI 1400W 300L/h com Aplicador de Detergente e Lança Regulável
-https://www.mercadolivre.com.br/p/MLB25371983
+4º em Ferramentas | Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo
+https://www.mercadolivre.com.br/p/MLB30144703
 
 4º em Ferramentas Industriais | Ímã Neodímio Pesca Magnetica 200kg Anti Corrosão Com Corda 20m Super Forte + Mosquetão Inox Rio Lago Metais
 https://www.mercadolivre.com.br/p/MLB61666764
 
-4º em Ferramentas Manuais | Pistola Fixação Finca Pino Ação Direta Pregos Epi Maleta Pinador Pregador Grampeador Rebitador De Prego Pressão Manual Ferramenta Para Drywal Gesso Concreto Aço Parede Forro PVC Grampo Smarter Tools
-https://www.mercadolivre.com.br/p/MLB55824605
+4º em Ferramentas Manuais | Jogo De Chave Boca E Estrela Combinada 12 Pçs Aço 6-22 Mm Cromada Profissional Tkch12 The Black Tools
+https://www.mercadolivre.com.br/p/MLB65763694
 
 4º em Ferramentas Pneumáticas | Pistola De Pintura Automotiva Alta Pressão Hvlp Cor Azul 1.4mm WWSoldas
 https://www.mercadolivre.com.br/p/MLB20351250
@@ -89476,6 +89476,9 @@ https://www.mercadolivre.com.br/p/MLB70364934
 6º em Medidores Digitais | Medidor Digital Pressão P/ Pneus Mdp 151 Vonder
 https://www.mercadolivre.com.br/p/MLB65916503
 
+6º em Medições e Instrumentação | Paquímetro Digital 150mm Ferramenta Medição Profissional Função Zero Display Lcd Acompanha Bateria Resolução 0.01mm Ideal Para Medições Com Alta Precisão Em Industrias Oficinas E Manutenções
+https://www.mercadolivre.com.br/p/MLB70235795
+
 6º em Micro Retíficas | Micro Retífica Portátil Sem Fio Recarregável USB-C com 3 Velocidades e Kit de 76 Acessórios para Gravação em Madeira, Polimento de Metal e Acabamento de Impressão 3D JEROCLEAN PRO-RP2076 Mini Retifica
 https://www.mercadolivre.com.br/p/MLB79449763
 
@@ -89877,9 +89880,6 @@ https://www.mercadolivre.com.br/p/MLB24688353
 
 7º em Medidores de Distância | Trena a Laser Digital Mileseey X5 40m, Profissional Com Display Iluminado
 https://www.mercadolivre.com.br/p/MLB66906658
-
-7º em Medições e Instrumentação | Paquímetro Digital 150mm Ferramenta Medição Profissional Função Zero Display Lcd Acompanha Bateria Resolução 0.01mm Ideal Para Medições Com Alta Precisão Em Industrias Oficinas E Manutenções
-https://www.mercadolivre.com.br/p/MLB70235795
 
 7º em Micro Retíficas | Philco Prt180 120 mini retifica acessórios com eixo flexível frequência 50 potência 180 W
 https://www.mercadolivre.com.br/p/MLB29696917
@@ -96096,9 +96096,9 @@ https://www.mercadolivre.com.br/p/MLB46451696
 20º em Topos de Bolo | Topo De Bolo Feliz Aniversário Balão Topper Pink Feliz Aniversário
 https://www.mercadolivre.com.br/p/MLB75946110
 
-== Games (587) ==
+== Games (588) ==
 
-1º em Acessórios para PC Gaming | Controle Sem Fio Sony DualSense para PlayStation 5 Cor Branco CFI-ZCT1W
+1º em Acessórios para PC Gaming | Controle Sem Fio Sony Dualsense Para Playstation 5 Cor Branco
 https://www.mercadolivre.com.br/p/MLB33997846
 
 1º em Acessórios para PC Gaming | Controle Sem Fio GameSir T4 Nova Lite Hall Effect Multiplataforma Bluetooth Dongle Usb-C Azul Escuro
@@ -96143,6 +96143,9 @@ https://www.mercadolivre.com.br/p/MLB39135034
 1º em Conectores de Carga | Kit Placa Usb Controle Ps4 Jds-040 + Cabo Flat 12 Vias
 https://www.mercadolivre.com.br/p/MLB29039064
 
+1º em Conectores de Carga | Kit 2 Placas Usb Para Controle Ps4 Jds-055 050 + 2 Cabos Flat 12 Vias
+https://www.mercadolivre.com.br/p/MLB29043771
+
 1º em Consoles | Nintendo Switch Console Oled 64gb + Super Mario Bros Wonder
 https://www.mercadolivre.com.br/p/MLB58623212
 
@@ -96178,6 +96181,9 @@ https://www.mercadolivre.com.br/p/MLB44885058
 
 1º em Games | Sony PlayStation Store Gift Card R$ 150 (Digital)
 https://www.mercadolivre.com.br/p/MLB50196682
+
+1º em HDs | SSD Kingston NV3 1 TB M.2 NVMe PCIe 4.0 x4 para PC e PS5
+https://www.mercadolivre.com.br/p/MLB50957106
 
 1º em Headsets | Headset Gamer HyperX Cloud III de 53mm com Microfone e Áudio DTS para PC, PS5 e Xbox
 https://www.mercadolivre.com.br/p/MLB27673837
@@ -96221,8 +96227,8 @@ https://www.mercadolivre.com.br/p/MLB29441562
 1º em Para Xbox | Joystick sem fio Bluetooth azul claro Sony CFI-ZCT1W Ps5
 https://www.mercadolivre.com.br/p/MLB62003274
 
-1º em Peças para Consoles | SSD Kingston NV3 1 TB M.2 NVMe PCIe 4.0 x4 para PC e PS5
-https://www.mercadolivre.com.br/p/MLB50957106
+1º em Peças para Consoles | SSD Kingston NV3 1TB M.2 2280 PCIe 4.0 NVMe 6000 MB/s
+https://www.mercadolivre.com.br/p/MLB39766120
 
 1º em Placas Reset | Kit Placa Reset Cabo Flat Ps2 Slim 9000x Botão Liga Desliga
 https://www.mercadolivre.com.br/p/MLB29038348
@@ -96305,8 +96311,8 @@ https://www.mercadolivre.com.br/p/MLB65405815
 2º em Cartões Pré-pagos | Razer Gold Digital R$ 10 (Digital)
 https://www.mercadolivre.com.br/p/MLB51959599
 
-2º em Consoles | Console PlayStation 5 Slim Digital - Pacote Astro Bot e Gran Turismo 7 - Branco
-https://www.mercadolivre.com.br/p/MLB57081243
+2º em Consoles | Controle Playstation Dualshock 4 Sony Cor Preto Ps4
+https://www.mercadolivre.com.br/p/MLB10312330
 
 2º em Coolers | Cooler Interno De Alta Performance Compatível Com Ps4 Slim Cinza
 https://www.mercadolivre.com.br/p/MLB73974884
@@ -96317,8 +96323,8 @@ https://www.mercadolivre.com.br/p/MLB48381101
 2º em Estojos para Controles | Kit 8 Grip Analógico PS5, PS4, PS3, Xbox One, Xbox Series X/S, Nintendo Switch Pro, Xbox 360 Controle Diversos
 https://www.mercadolivre.com.br/p/MLB69429172
 
-2º em Fliperamas e Arcade | Kit 2 Placas Usb Para Controle Ps4 Jds-055 050 + 2 Cabos Flat 12 Vias
-https://www.mercadolivre.com.br/p/MLB29043771
+2º em Fliperamas e Arcade | Botão Arcade PBS-29 Amarelo de 23mm para Fliperama
+https://www.mercadolivre.com.br/p/MLB44332508
 
 2º em Fontes de Alimentação | Dock Estação de Carregamento para 4 Joy-Con do Nintendo Switch
 https://www.mercadolivre.com.br/p/MLB51891155
@@ -96350,8 +96356,8 @@ https://www.mercadolivre.com.br/p/MLB23494570
 2º em Gamepads e Joysticks | Controlador sem fio Dualsense Rhythm Blue
 https://www.mercadolivre.com.br/p/MLB64369047
 
-2º em Games | Razer Gold Digital R$ 30 (digital)
-https://www.mercadolivre.com.br/p/MLB51757399
+2º em Games | Controle Sem Fio Joystick REDFIN Bluetooth Compatível Para Ps4 Videogame Tv Samsung Pc P4 Ps 4 Manete Pc Gamer Tv Smart Controle Bluetooth Celular Headset Sem Fio Com P2 Marca Redfin
+https://www.mercadolivre.com.br/p/MLB39960346
 
 2º em Headsets | Apple AirPods Pro 3
 https://www.mercadolivre.com.br/p/MLB54106888
@@ -96410,6 +96416,9 @@ https://www.mercadolivre.com.br/p/MLB78803997
 2º em Super Nintendo | Controle Nintendo Switch Pro
 https://www.mercadolivre.com.br/p/MLB15009014
 
+2º em Video Games | The Legend Of Zelda: Ocarina Of Time - Edição padrão
+https://www.mercadolivre.com.br/p/MLB82276953
+
 2º em Volantes | Volante Gamer Logitech G920 Driving Force Xbox e PC Preto
 https://www.mercadolivre.com.br/p/MLB21794558
 
@@ -96455,8 +96464,8 @@ https://www.mercadolivre.com.br/p/MLB78781587
 3º em Carregadores para Controles | Base Carregamento Controle compatível Para Ps5 Dock Suporte Duplo
 https://www.mercadolivre.com.br/p/MLB37292490
 
-3º em Consoles | Controle Playstation Dualshock 4 Sony Cor Preto Ps4
-https://www.mercadolivre.com.br/p/MLB10312330
+3º em Consoles | Console PlayStation 5 Slim Digital - Pacote Astro Bot e Gran Turismo 7 - Branco
+https://www.mercadolivre.com.br/p/MLB57081243
 
 3º em Coolers | Cooler Externo Para Ps5 Fat Usb Led3 Fan Resfriamento - Dobe Cor Branco
 https://www.mercadolivre.com.br/p/MLB44817383
@@ -96464,8 +96473,8 @@ https://www.mercadolivre.com.br/p/MLB44817383
 3º em Estojos para Controles | Mochila Transporte PS5 Flatshop Resistente Preto Compatível Controle Dualsense
 https://www.mercadolivre.com.br/p/MLB62760736
 
-3º em Fliperamas e Arcade | Botão Arcade PBS-29 Amarelo de 23mm para Fliperama
-https://www.mercadolivre.com.br/p/MLB44332508
+3º em Fliperamas e Arcade | 2 Conectores De Entrada Hdmi Compatíveis Com Ps4 Fat Phat
+https://www.mercadolivre.com.br/p/MLB29038872
 
 3º em Fones | Headset Com Fio Havit Gamer Gamenote Fuxi-h5d Fuxi H5
 https://www.mercadolivre.com.br/p/MLB63653157
@@ -96479,8 +96488,11 @@ https://www.mercadolivre.com.br/p/MLB49851461
 3º em Gamepads e Joysticks | Controle Sem Fio Manete Bluetooth Joystick Para Tv Smart Samsung Vídeo Game Celular com P2
 https://www.mercadolivre.com.br/p/MLB58013437
 
-3º em Games | Controle Sem Fio Joystick REDFIN Bluetooth Compatível Para Ps4 Videogame Tv Samsung Pc P4 Ps 4 Manete Pc Gamer Tv Smart Controle Bluetooth Celular Headset Sem Fio Com P2 Marca Redfin
-https://www.mercadolivre.com.br/p/MLB39960346
+3º em Games | Razer Gold Digital R$ 30 (digital)
+https://www.mercadolivre.com.br/p/MLB51757399
+
+3º em HDs | HD Externo 500gb Seagate Expansion STEA500400 2.5 Usb 3.0
+https://www.mercadolivre.com.br/p/MLB6085397
 
 3º em Headsets | Headset Hp Call Center Dhe-8009 194r3aa conexão P3
 https://www.mercadolivre.com.br/p/MLB20250483
@@ -96545,9 +96557,6 @@ https://www.mercadolivre.com.br/p/MLB67562690
 3º em Suportes de Fones de Ouvido | Suporte Fone De Ouvido Headset Headphone Gamer Rgb Led Base Apoio De Mesa Para Setup Gamer Suporte Universal Iluminação Reativa Ao Som Música Organizador Stand Para Fone Escritório Pc Notebook
 https://www.mercadolivre.com.br/p/MLB73949597
 
-3º em Video Games | The Legend Of Zelda: Ocarina Of Time - Edição padrão
-https://www.mercadolivre.com.br/p/MLB82276953
-
 3º em Volantes | Volante Logitech G923 TrueForce Com Pedais PS5 PS4 PC
 https://www.mercadolivre.com.br/p/MLB61497252
 
@@ -96602,9 +96611,6 @@ https://www.mercadolivre.com.br/p/MLB73899985
 4º em Estojos para Controles | Capa de controle Ps5 Spiderman Play Station 5
 https://www.mercadolivre.com.br/p/MLB64488538
 
-4º em Fliperamas e Arcade | 2 Conectores De Entrada Hdmi Compatíveis Com Ps4 Fat Phat
-https://www.mercadolivre.com.br/p/MLB29038872
-
 4º em Fones | Fone de Ouvido TWS Esportivo, JBL Endurance Race 2, JBL Pure Bass, IP68, TwistLock, até 48h de Bateria, ANC, Smart Ambient, 4 Microfones e App JBL Headphones, Azul
 https://www.mercadolivre.com.br/p/MLB45782470
 
@@ -96620,8 +96626,8 @@ https://www.mercadolivre.com.br/p/MLB45601006
 4º em Game Cube | Adaptador Ugreen Mini Hdmi Para Hdmi Ultra Hd 4k 22cm
 https://www.mercadolivre.com.br/p/MLB22331520
 
-4º em Games | Controle Joystick Sem Fio Sony Playstation 5 Midnight Black Preto
-https://www.mercadolivre.com.br/p/MLB18010993
+4º em Games | Nintendo Gift Card eShop R$ 50 (Digital)
+https://www.mercadolivre.com.br/p/MLB32333269
 
 4º em Headsets | Fone de Ouvido Gamer Bluetooth H’Maston SNS12 RGB com Microfone Estéreo
 https://www.mercadolivre.com.br/p/MLB43263467
@@ -96746,8 +96752,8 @@ https://www.mercadolivre.com.br/p/MLB78224184
 5º em Gamepads e Joysticks | Controle Sem Fio 8bitdo Ultimate 2 Gatilhos Hall Tmr Pro Cor Branco
 https://www.mercadolivre.com.br/p/MLB47856355
 
-5º em Games | Nintendo Gift Card eShop R$ 50 (Digital)
-https://www.mercadolivre.com.br/p/MLB32333269
+5º em Games | Controle Joystick Sem Fio Sony Playstation 5 Midnight Black Preto
+https://www.mercadolivre.com.br/p/MLB18010993
 
 5º em Headsets | AirPods 4 com Cancelamento Ativo de Ruído
 https://www.mercadolivre.com.br/p/MLB40520105
@@ -96770,8 +96776,8 @@ https://www.mercadolivre.com.br/p/MLB49166338
 5º em PS Vita | Case PS Vita Preto Proteção Anti Impacto para Console Sony PSVita
 https://www.mercadolivre.com.br/p/MLB36317751
 
-5º em Peças para Consoles | Ssd Kingston Nv3 500gb M.2 2280 Nvme Pcie 4.0 5000mb/s
-https://www.mercadolivre.com.br/p/MLB39410080
+5º em Peças para Consoles | Hd Externo 500gb 2.5'' Usb 3.1 Slim Usb-c Para Computador Notebook Consoles Pholex
+https://www.mercadolivre.com.br/p/MLB65607994
 
 5º em PlayStation 1 | Cartão de memória SanDisk SDSQXCD-128G-GN6MA Extreme Pro com adaptador SD 128GB
 https://www.mercadolivre.com.br/p/MLB21300156
@@ -96809,6 +96815,9 @@ https://www.mercadolivre.com.br/p/MLB55584698
 6º em Coolers | Base Carregador Cooler Para Ps5 Slim Fat Suporte Controles Branco
 https://www.mercadolivre.com.br/p/MLB78948859
 
+6º em Fliperamas e Arcade | Mini Maquina Garra Divertida Pega Bolinhas Pelucia Dm Toys
+https://www.mercadolivre.com.br/p/MLB38713431
+
 6º em Fones | Headset Gamer V-Shield RGB USB Com Microfone Flexível Som Imersivo Conforto Prolongado Para PC Notebook
 https://www.mercadolivre.com.br/p/MLB66024483
 
@@ -96817,9 +96826,6 @@ https://www.mercadolivre.com.br/p/MLB29247827
 
 6º em Fontes de Alimentação | Fonte de alimentação Sony ADP-240ar para Playstation 4 Cuh
 https://www.mercadolivre.com.br/p/MLB50316685
-
-6º em HDs | Hd Externo 500gb 2.5'' Usb 3.1 Slim Usb-c Para Computador Notebook Consoles Pholex
-https://www.mercadolivre.com.br/p/MLB65607994
 
 6º em Headsets | Fones de ouvido Samsung By Akg Original Type C Note 20 S20 Ultra White
 https://www.mercadolivre.com.br/p/MLB21905531
@@ -96860,8 +96866,8 @@ https://www.mercadolivre.com.br/p/MLB77833030
 6º em Para Xbox | Hd Externo 2tb Seagate Expansion Portátil Usb 3.0 Preto
 https://www.mercadolivre.com.br/p/MLB21710812
 
-6º em Peças para Consoles | HD Externo 500gb Seagate Expansion STEA500400 2.5 Usb 3.0
-https://www.mercadolivre.com.br/p/MLB6085397
+6º em Peças para Consoles | Ssd Kingston Nv3 500gb M.2 2280 Nvme Pcie 4.0 5000mb/s
+https://www.mercadolivre.com.br/p/MLB39410080
 
 6º em PlayStation 1 | Cartão De Memória 64gb Para Fotográficas Drones Celular Câmeras De Segurança Notebook Wi-fi Micro Sd Classe 10 Ultra 100mb/s
 https://www.mercadolivre.com.br/p/MLB77369607
@@ -96872,8 +96878,8 @@ https://www.mercadolivre.com.br/p/MLB62958868
 6º em Skins | Skin Para Ps4 Fat Spider Man Miles MOD0001
 https://www.mercadolivre.com.br/p/MLB43981611
 
-6º em Video Games | Grand Theft Auto VI: Ultimate Edition (XBOX Series X|S) (Digital)
-https://www.mercadolivre.com.br/p/MLB82608411
+6º em Video Games | Minecraft Java & Bedrock PC (Digital)
+https://www.mercadolivre.com.br/p/MLB51132333
 
 6º em Video Games | The Legend of Zelda: Ocarina of Time - Nintendo Switch 2 (Digital)
 https://www.mercadolivre.com.br/p/MLB80016895
@@ -96910,9 +96916,6 @@ https://www.mercadolivre.com.br/p/MLB86230632
 
 7º em Estojos para Controles | Grip Borrachinha Para Analógico Controle Dualsense Ps5 Branco
 https://www.mercadolivre.com.br/p/MLB75177172
-
-7º em Fliperamas e Arcade | Mini Maquina Garra Divertida Pega Bolinhas Pelucia Dm Toys
-https://www.mercadolivre.com.br/p/MLB38713431
 
 7º em Fontes de Alimentação | Base Dock para Nintendo Switch e Switch OLED com Adaptador HDMI 4K e USB 3.0
 https://www.mercadolivre.com.br/p/MLB61764723
@@ -96958,6 +96961,9 @@ https://www.mercadolivre.com.br/p/MLB15314489
 
 7º em Protetores de Tela | Película Vidro Temperado 9H Para Nintendo Switch 2 Sutefor FOF
 https://www.mercadolivre.com.br/p/MLB57437442
+
+7º em Video Games | Grand Theft Auto VI: Ultimate Edition (XBOX Series X|S) (Digital)
+https://www.mercadolivre.com.br/p/MLB82608411
 
 7º em Video Games | The Adventures Of Elliot The Millennium Tales - Ns2
 https://www.mercadolivre.com.br/p/MLB69327026
@@ -97384,9 +97390,6 @@ https://www.mercadolivre.com.br/p/MLB26206806
 
 12º em Video Games | Red dead Redemption 2 - PS4 Mídia Física Lacrado
 https://www.mercadolivre.com.br/p/MLB14807280
-
-12º em Video Games | Minecraft Java & Bedrock PC (Digital)
-https://www.mercadolivre.com.br/p/MLB51132333
 
 12º em Volantes | Mini Volante Controle Ps4 Playstation Jogos Corrida Vermelho
 https://www.mercadolivre.com.br/p/MLB26500528
@@ -103294,13 +103297,10 @@ https://www.mercadolivre.com.br/p/MLB50941125
 20º em Óculos de Segurança | Óculos Proteção Formol Gases Ácidos Químico Pintura Veneno Lente Transparente
 https://www.mercadolivre.com.br/p/MLB52349881
 
-== Informática (2183) ==
+== Informática (2182) ==
 
 1º em Acessórios | Cabo Usb Para Impressora Universal Alta Velocidade Gurumania
 https://www.mercadolivre.com.br/p/MLB69356251
-
-1º em Acessórios para Notebook | Mochila Masculina Grande Notebook Impermeável Reforçada Woosh
-https://www.mercadolivre.com.br/p/MLB25980994
 
 1º em Adaptadores | Adaptador USB A macho para USB C fêmea Otg Vhex
 https://www.mercadolivre.com.br/p/MLB52919969
@@ -103445,9 +103445,6 @@ https://www.mercadolivre.com.br/p/MLB62424358
 
 1º em Componentes Eletrônicos | Fonte Para Impressora Térmica Bematech Mp-4200th 24v Bivolt
 https://www.mercadolivre.com.br/p/MLB51283227
-
-1º em Componentes para PC | SSD Kingston NV3 1TB M.2 2280 PCIe 4.0 NVMe 6000 MB/s
-https://www.mercadolivre.com.br/p/MLB39766120
 
 1º em Computadores | Computador Completo Intel Core I5, 8gb Ram, Ssd 240gb, Monitor 19 Led, Windows 10 Pro - Bluepc Plus Cdbp-plu101
 https://www.mercadolivre.com.br/p/MLB71909304
@@ -103707,8 +103704,8 @@ https://www.mercadolivre.com.br/p/MLB36700033
 1º em Placas de Vídeo | Placa gráfica Gigabyte Radeon Rx 9050 Gaming Oc 8gb Gddr6
 https://www.mercadolivre.com.br/p/MLB77247350
 
-1º em Portáteis e Acessórios | Mini Ventilador Portátil Basike de 3 Velocidades Recarregável com USB
-https://www.mercadolivre.com.br/p/MLB58147143
+1º em Portáteis e Acessórios | Suporte Para Notebook e Macbook de Alumínio Dobrável Prateado Ajuste de Altura e Inclinação Confortáve Base Antiderrapante Portátil Articulado Reforçado Ergonomico Universal Para 14 a 20 Polegadas
+https://www.mercadolivre.com.br/p/MLB27065699
 
 1º em Projetores e Telas | Telão De Projeção 120 Polegadas Tela Lona Retroprojetores
 https://www.mercadolivre.com.br/p/MLB64715739
@@ -103764,6 +103761,9 @@ https://www.mercadolivre.com.br/p/MLB54201060
 1º em Suportes para Fones de Ouvido | Suporte Fone Ouvido Headset Mesa Gancho Setup Gamer Ajustavel
 https://www.mercadolivre.com.br/p/MLB67436635
 
+1º em Tablets | Tablet Samsung Galaxy Tab A11+, 128gb, 6gb Ram, Tela De 11 , Câmera Traseira 8mp, Wifi, Android 16
+https://www.mercadolivre.com.br/p/MLB64090053
+
 1º em Tablets e Acessórios | Power Bank Basike 20000mAh Preto, Carga Rápida 22.5W para iPhone e Samsung, Com Cabos Embutidos e Display
 https://www.mercadolivre.com.br/p/MLB50592250
 
@@ -103793,6 +103793,9 @@ https://www.mercadolivre.com.br/p/MLB26520302
 
 1º em Tubetes Protetores de Emendas | Tubete Protetor De Emenda Fibra Óptica 60mm Pacote 100 Pçs - Link+
 https://www.mercadolivre.com.br/p/MLB47543813
+
+1º em Ventiladores Portáteis | Mini Ventilador Portátil Basike de 3 Velocidades Recarregável com USB
+https://www.mercadolivre.com.br/p/MLB58147143
 
 1º em Ventiladores Portáteis | Mini Ventilador Portátil Basike com Bateria 5000mAh e Rotação 60°
 https://www.mercadolivre.com.br/p/MLB58335452
@@ -104118,7 +104121,7 @@ https://www.mercadolivre.com.br/p/MLB66472510
 2º em Pen Drives | Pendrive Sandisk Cruzer Blade 32gb 2.0 Preto E Vermelho
 https://www.mercadolivre.com.br/p/MLB6078536
 
-2º em Periféricos para PC | Logitech Mk235 ABNT2 Português Teclado E Mouse Grafite Preto
+2º em Periféricos para PC | Kit Teclado E Mouse Sem Fio Logitech Mk235 Abnt2 Cinza Grafite
 https://www.mercadolivre.com.br/p/MLB18610706
 
 2º em Pilhas BIOS e CMOS | Bateria Moura Estacionária 12V 18Ah Selada VRLA 12MVA-18
@@ -104151,9 +104154,6 @@ https://www.mercadolivre.com.br/p/MLB22492221
 2º em Porta CDs | Estojo Capa Caixa Box Porta Dvd Transparente - Pcte C/ 10 Un
 https://www.mercadolivre.com.br/p/MLB29419273
 
-2º em Portáteis e Acessórios | Suporte Para Notebook e Macbook de Alumínio Dobrável Prateado Ajuste de Altura e Inclinação Confortáve Base Antiderrapante Portátil Articulado Reforçado Ergonomico Universal Para 14 a 20 Polegadas
-https://www.mercadolivre.com.br/p/MLB27065699
-
 2º em Processadores | Processador AMD Ryzen 7 5700X 3.4GHz (4.6GHz Max Turbo) AM4
 https://www.mercadolivre.com.br/p/MLB19159879
 
@@ -104181,17 +104181,14 @@ https://www.mercadolivre.com.br/p/MLB42038735
 2º em Suportes | Suporte De Mesa Para Tv/monitor De 17 Até 30 Preto Nb F80
 https://www.mercadolivre.com.br/p/MLB15248175
 
-2º em Suportes e Mesas | Suporte de Alumínio Ajustável Dobrável para Notebook
-https://www.mercadolivre.com.br/p/MLB68244387
-
 2º em Suportes para Fones de Ouvido | Suporte De Mesa Para Headset Fone De Ouvido Headphone Gamer
 https://www.mercadolivre.com.br/p/MLB72902227
 
 2º em Suprimentos de Impressão | Papel Fotográfico Adesivo A4 Branco Glossy Masterprint 130g Com 50 Folhas
 https://www.mercadolivre.com.br/p/MLB20849917
 
-2º em Tablets e Acessórios | Tablet Xiaomi Redmi Pad 2 256GB com 8GB RAM Wi-Fi e Tela de 11" Cinza
-https://www.mercadolivre.com.br/p/MLB50747611
+2º em Tablets e Acessórios | Carregador Portátil 20000mAh Bahrein Power Bank Universal Power Bank Carga Rápida Com Display Bahrein Compatível Com Todos Celulares Iphone Android IOS apple xiaomi Samsung Motorola
+https://www.mercadolivre.com.br/p/MLB24099360
 
 2º em Teclados | Teclado Sem Fio Logitech K250 Bluetooth Abnt2 - Grafite
 https://www.mercadolivre.com.br/p/MLB54534462
@@ -104331,7 +104328,7 @@ https://www.mercadolivre.com.br/p/MLB67497116
 3º em Computadores | Computador Completo Intel Core i5, 16GB RAM, SSD 256GB, Monitor 20" LED, Windows 10 Pro, Bivolt, Preto - BluePC Office CDBP-OFF100
 https://www.mercadolivre.com.br/p/MLB38526875
 
-3º em Conectividade e Redes | Adaptador WiFi 6 USB 3.0 Dual Band 2.4/5 GHz - Gigabit Alta Velocidade para Computador PC Notebook Jogos - Placa de Rede WiFi Adaptador Ethernet USB RJ45 RTL8812BU Compatível com Mac Windows Linux
+3º em Conectividade e Redes | Adaptador WiFi 6 USB 3.0 Dual Band 2.4/5 GHz - Alta Velocidade para Computador PC Notebook Jogos - Placa de Rede WiFi Adaptador USB RTL8812BU Compatível com Mac Windows Linux
 https://www.mercadolivre.com.br/p/MLB81886747
 
 3º em Conectores | Conector Dc Jack Para Positivo Master N4340 N4350
@@ -104580,11 +104577,8 @@ https://www.mercadolivre.com.br/p/MLB79782660
 3º em Suportes para Fones de Ouvido | Suporte Para Fone De Ouvido Headset Gamer Para Mesa Ibox
 https://www.mercadolivre.com.br/p/MLB46554408
 
-3º em Tablets | Tablet Positivo Vision TAB 7 - Processador Octa-Core 3GB RAM 64GB Armazenamento Tela 7” IPS Bateria 3100mAh, Android 14 Go, Wi-fi - Preto
-https://www.mercadolivre.com.br/p/MLB39201871
-
-3º em Tablets e Acessórios | Carregador Portátil 20000mAh Bahrein Power Bank Universal Power Bank Carga Rápida Com Display Bahrein Compatível Com Todos Celulares Iphone Android IOS apple xiaomi Samsung Motorola
-https://www.mercadolivre.com.br/p/MLB24099360
+3º em Tablets e Acessórios | Tablet Xiaomi Redmi Pad 2 256GB com 8GB RAM Wi-Fi e Tela de 11" Cinza
+https://www.mercadolivre.com.br/p/MLB50747611
 
 3º em Teclados | Teclado Logitech Qwerty K120 For Business Cinza Português Brasil
 https://www.mercadolivre.com.br/p/MLB77552570
@@ -104730,7 +104724,7 @@ https://www.mercadolivre.com.br/p/MLB77920870
 4º em Coletores de Dados | Coletor De Dados PDA Goldensky Q500 Android 14 Teclado 64gb
 https://www.mercadolivre.com.br/p/MLB65479617
 
-4º em Componentes para PC | Processador AMD Ryzen 5 5500 3.6GHz 4.2GHz Max Turbo Cache 16MB AM4
+4º em Componentes para PC | Processador AMD Ryzen 5 5500 Boxed 100-100000457BOX AM4 Zen 3 6 Núcleos 12 Threads 3,6GHz Boost 4,2GHz Cache 19MB TDP 65W DDR4 3200 MT/s PCIe 3.0 Desbloqueado Cooler Wraith Stealth Sem Vídeo Integrado
 https://www.mercadolivre.com.br/p/MLB19444510
 
 4º em Conectividade e Redes | Repetidor De Sinal Wifi Roteador Wireless Amplificador Potente Sem Fio Turbo Cor Branco 1800mbps Longo Alcance Internet Porta Ethernet Casa Escritório Configuração Fácil Marca Fergusom
@@ -104928,6 +104922,9 @@ https://www.mercadolivre.com.br/p/MLB29563538
 4º em Placas de Som | Adaptador De Áudio Hrebos Ad-258 Audiosplit Usb Fone/mic
 https://www.mercadolivre.com.br/p/MLB66998893
 
+4º em Portáteis e Acessórios | Mochila Viagem Executiva Grande Notebook Feminina Masculina
+https://www.mercadolivre.com.br/p/MLB25980994
+
 4º em Processadores | Processador AMD Ryzen 7 5700 4.6GHz 8 Núcleos 16 Threads AM4
 https://www.mercadolivre.com.br/p/MLB31054937
 
@@ -104985,8 +104982,8 @@ https://www.mercadolivre.com.br/p/MLB56554577
 4º em Tablets | Samsung Galaxy Tab A11 Ee
 https://www.mercadolivre.com.br/p/MLB62627337
 
-4º em Tablets e Acessórios | Tablet Samsung Galaxy Tab A11+, 128gb, 6gb Ram, Tela De 11 , Câmera Traseira 8mp, Wifi, Android 16
-https://www.mercadolivre.com.br/p/MLB64090053
+4º em Tablets e Acessórios | Tablet Positivo Vision TAB 7 - Processador Octa-Core 3GB RAM 64GB Armazenamento Tela 7” IPS Bateria 3100mAh, Android 14 Go, Wi-fi - Preto
+https://www.mercadolivre.com.br/p/MLB39201871
 
 4º em Tablets e Acessórios | Carregador Power Bank sem fio Samsung | Potência de 45 W | 20.000 mAh | Cor bege | Carregamento super rápido 2.0
 https://www.mercadolivre.com.br/p/MLB38617889
@@ -105320,6 +105317,9 @@ https://www.mercadolivre.com.br/p/MLB45967231
 
 5º em Placas-Mãe | Placa Mãe Revenger Intel 4 Geração Ddr3 M.2 G-h81/m LGA 1150 Preto
 https://www.mercadolivre.com.br/p/MLB23757339
+
+5º em Portáteis e Acessórios | Suporte de Alumínio Ajustável Dobrável para Notebook
+https://www.mercadolivre.com.br/p/MLB68244387
 
 5º em Processadores | Processador Intel Core i5-6500 Gamer 3.6GHz 4 Núcleos Gráfica Integrada LGA 1151
 https://www.mercadolivre.com.br/p/MLB8847471
